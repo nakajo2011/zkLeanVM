@@ -1,0 +1,23 @@
+[package]
+name = "rec_aggregation"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+prox-gaps-conjecture = ["lean_prover/prox-gaps-conjecture"]
+
+[dependencies]
+tracing.workspace = true
+include_dir.workspace = true
+sub_protocols.workspace = true
+lean_vm.workspace = true
+lean_compiler.workspace = true
+lean_prover.workspace = true
+backend.workspace = true
+parallel.workspace = true
+postcard.workspace = true
+serde.workspace = true
+rand.workspace = true
