@@ -1,0 +1,76 @@
+0 599 {'gas': 599, 'steps': 192, 'bytes': 495, 'cls': {'JUMP': 2, 'DUP': 27, 'PUSH': 54, 'ALU': 82, 'SWAP': 27}}
+1 599 {'gas': 599, 'steps': 192, 'bytes': 495, 'cls': {'JUMP': 2, 'DUP': 27, 'PUSH': 54, 'ALU': 82, 'SWAP': 27}}
+2 596 {'gas': 596, 'steps': 191, 'bytes': 474, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 26, 'DUP': 32, 'ALU': 82}}
+3 596 {'gas': 596, 'steps': 191, 'bytes': 474, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 26, 'DUP': 32, 'ALU': 82}}
+4 596 {'gas': 596, 'steps': 191, 'bytes': 474, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 26, 'DUP': 32, 'ALU': 82}}
+5 593 {'gas': 593, 'steps': 190, 'bytes': 473, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 25, 'DUP': 32, 'ALU': 82}}
+6 593 {'gas': 593, 'steps': 190, 'bytes': 473, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 25, 'DUP': 32, 'ALU': 82}}
+7 593 {'gas': 593, 'steps': 190, 'bytes': 473, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 25, 'DUP': 32, 'ALU': 82}}
+8 590 {'gas': 590, 'steps': 189, 'bytes': 472, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 24, 'DUP': 32, 'ALU': 82}}
+9 590 {'gas': 590, 'steps': 189, 'bytes': 472, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 24, 'DUP': 32, 'ALU': 82}}
+10 590 {'gas': 590, 'steps': 189, 'bytes': 472, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 24, 'DUP': 32, 'ALU': 82}}
+11 590 {'gas': 590, 'steps': 189, 'bytes': 472, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 24, 'DUP': 32, 'ALU': 82}}
+12 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+13 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+14 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+15 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+16 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+17 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+18 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+19 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+20 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+21 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+22 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+23 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+24 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+25 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+26 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+27 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+28 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+29 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+30 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+31 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+32 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+33 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+34 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+35 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+36 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+37 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+38 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+39 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+40 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+41 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+42 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+43 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+44 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+45 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+46 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+47 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+48 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+49 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+50 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+51 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+52 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+53 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+54 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+55 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+56 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+57 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+58 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+59 587 {'gas': 587, 'steps': 188, 'bytes': 471, 'cls': {'JUMP': 2, 'PUSH': 49, 'SWAP': 23, 'DUP': 32, 'ALU': 82}}
+let be := and(shr(96, b), 0xffffffff00000000ffffffff00000000ffffffff)
+let ae := and(shr(96, a), 0xffffffff00000000ffffffff00000000ffffffff)
+let s := add(shr(96, b), shr(96, a))
+let ao := and(0xffffffff00000000ffffffff00000000ffffffff, shr(128, a))
+let bo := and(shr(128, b), 0xffffffff00000000ffffffff00000000ffffffff)
+let cross := add(mul(ao, be), mul(bo, ae))
+let odd := mul(ao, bo)
+let c5 := and(shr(64, cross), 0xffffffffffffffff)
+let c7 := and(0xffffffffffffffff, cross)
+let c3 := and(0xffffffffffffffff, shr(128, cross))
+let even := mul(ae, be)
+let W := add(shr(64, even), odd)
+let c2 := add(shr(192, even), shr(128, odd))
+let c8 := and(0xffffffffffffffff, even)
+let c6 := and(W, 0xffffffffffffffff)
+out := or(shl(160, mod(sub(add(shl(1, add(c2, add(add(sub(0x3f800000800000000, c5), c8), c7))), 0xfe000002), and(0xffffffff, shr(64, s))), 0x7f000001)), or(shl(192, mod(sub(add(shl(1, add(shr(192, cross), c6)), 0xfe000002), and(shr(96, s), 0xffffffff)), 0x7f000001)), or(mod(sub(add(shl(1, add(shl(128, add(c8, sub(0x3f800000800000000, c6))), and(cross, 0xffffffffffffffff00000000000000000000000000000000))), 0xfe00000200000000000000000000000000000000), and(0xffffffff00000000000000000000000000000000, shl(96, s))), 0x7f00000100000000000000000000000000000000), or(shl(96, mod(sub(add(shl(1, add(sub(0x3f800000800000000, c7), sub(shr(64, W), shl(64, c2)))), 0xfe000002), and(0xffffffff, s)), 0x7f000001)), shl(224, mod(sub(add(0xfe000003, shl(1, add(sub(0x3f800000800000000, c8), add(mul(shr(224, b), shr(224, a)), c5)))), shr(128, s)), 0x7f000001))))))

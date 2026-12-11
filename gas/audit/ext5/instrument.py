@@ -26,4 +26,6 @@ patch(E, '''function _squarePacked(uint256 a) private pure returns (uint256 out)
 patch('src/field/KoalaBearPackedField.sol', '''function eq(uint256 a, uint256 pointValue) internal pure returns (uint256 out) {
         assembly ("memory-safe") {''', [('a', 7), ('pointValue', 8)])
 patch('src/leanvm/LeanVmAirLinear.sol', 'function cubeE(a) -> out {', [('a', 9)], count=2)
+# round 3 (w/r3-mul): the copy of mulAdd inlined into LeanVmPolynomial.hornerFrom
+patch('src/leanvm/LeanVmPolynomial.sol', 'function mulAdd(a, b, c) -> out {', [('a', 10), ('b', 11), ('c', 12)])
 print('instrumented', dst)

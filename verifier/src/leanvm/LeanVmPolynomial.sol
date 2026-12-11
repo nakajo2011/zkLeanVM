@@ -48,29 +48,83 @@ library LeanVmPolynomial {
     /// @dev Horner's rule continued from `acc`:
     /// values[0] + x (values[1] + ... + x (values[n-1] + x acc)).
     /// The loop walks pointers: no bounds checks, and the early return keeps it out of line.
+    /// The step is KoalaBearExt5.mulAdd(acc, x, value), copied into the loop as a Yul function
+    /// (solc inlines it: one call site) so no call/return or argument shuffling per step; the
+    /// test r3mul/R3MulDiff.t.sol checks it against the library function.
     function hornerFrom(uint256[] memory values, uint256 x, uint256 acc)
         internal
         pure
         returns (uint256)
     {
-        if (values.length == 0) return acc;
-        uint256 first;
-        uint256 at;
         assembly ("memory-safe") {
-            first := add(values, 32)
-            at := add(first, shl(5, mload(values)))
-            if iszero(acc) {
-                at := sub(at, 32)
-                acc := mload(at)
+            function mulAdd(a, b, c) -> out {
+                let ae := and(shr(96, a), 0xffffffff00000000ffffffff00000000ffffffff)
+                let ao := and(0xffffffff00000000ffffffff00000000ffffffff, shr(128, a))
+                let bo := and(0xffffffff00000000ffffffff00000000ffffffff, shr(128, b))
+                let be := and(shr(96, b), 0xffffffff00000000ffffffff00000000ffffffff)
+                let cross :=
+                    add(
+                        and(0x00000000ffffffff00000000ffffffff00000000000000000000000000000000, c),
+                        add(mul(ao, be), mul(ae, bo))
+                    )
+                let c1 := shr(192, cross)
+                let even := mul(ae, be)
+                let c8 := and(0xffffffffffffffff, even)
+                let c7 := and(0xffffffffffffffff, cross)
+                let odd :=
+                    add(
+                        and(0x000000000000000000000000ffffffff00000000ffffffff0000000000000000, shr(32, c)),
+                        mul(bo, ao)
+                    )
+                let c2 := add(shr(128, odd), shr(192, even))
+                let W := add(odd, shr(64, even))
+                let c4 := sub(shr(64, W), shl(64, c2))
+                let c6 := and(0xffffffffffffffff, W)
+                let c5 := and(shr(64, cross), 0xffffffffffffffff)
+                out := or(
+                    or(
+                        or(
+                            mod(
+                                add(
+                                    and(0xffffffffffffffff00000000000000000000000000000000, cross),
+                                    shl(128, add(c8, sub(0x3f800000800000000, c6)))
+                                ),
+                                0x7f00000100000000000000000000000000000000
+                            ),
+                            shl(
+                                160,
+                                mod(add(c7, add(c8, add(c2, sub(0x3f800000800000000, c5)))), 0x7f000001)
+                            )
+                        ),
+                        shl(96, mod(add(sub(0x3f800000800000000, c7), c4), 0x7f000001))
+                    ),
+                    or(
+                        shl(192, mod(add(c6, c1), 0x7f000001)),
+                        shl(
+                            224,
+                            mod(
+                                add(
+                                    sub(0x3f800000800000000, c8),
+                                    add(c5, add(shr(224, c), mul(shr(224, a), shr(224, b))))
+                                ),
+                                0x7f000001
+                            )
+                        )
+                    )
+                )
             }
-        }
-        while (at != first) {
-            uint256 value;
-            assembly ("memory-safe") {
-                at := sub(at, 32)
-                value := mload(at)
+            let first := add(values, 32)
+            let at := add(first, shl(5, mload(values)))
+            if iszero(eq(at, first)) {
+                if iszero(acc) {
+                    at := sub(at, 32)
+                    acc := mload(at)
+                }
+                for { } iszero(eq(at, first)) { } {
+                    at := sub(at, 32)
+                    acc := mulAdd(acc, x, mload(at))
+                }
             }
-            acc = EF.mulAdd(acc, x, value);
         }
         return acc;
     }
