@@ -5,6 +5,7 @@ import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
 import { LeanVmGroupedExecution as Grouped } from "./LeanVmGroupedExecution.sol";
 import { LeanVmTwoCommitmentExecution as Core } from "./LeanVmTwoCommitmentExecution.sol";
 import { LeanVmConstraints } from "./LeanVmConstraints.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 import { LeanVmGroupedTerminalVerifier as Terminal } from "./LeanVmGroupedTerminalVerifier.sol";
 
 /// @dev The first part of the grouped terminal verification, deployed apart from the terminal
@@ -54,18 +55,22 @@ contract LeanVmExecutionClaims {
         info[0] = 1_313_817_649;
         info[1] = 2;
         uint256 at = 8;
-        for (uint256 i; i < lift.length; ++i) {
-            info[at++] = lift[i];
-        }
-        for (uint256 i; i < 8; ++i) {
-            info[at++] = capacity[i];
-        }
-        for (uint256 i; i < spark.length; ++i) {
-            info[at++] = spark[i];
-        }
-        for (uint256 i; i < 8; ++i) {
-            require(proof.applicationRoot[i] < MODULUS, "PUBLIC_INPUT_RANGE");
-            info[at++] = proof.applicationRoot[i];
+        // info has 8 + lift + 8 + spark + 8 slots, filled in that order, so at < info.length
+        // at every write and the loop indices stay below their own array's length.
+        unchecked {
+            for (uint256 i; i < lift.length; ++i) {
+                U.put(info, at++, U.at(lift, i));
+            }
+            for (uint256 i; i < 8; ++i) {
+                U.put(info, at++, capacity[i]);
+            }
+            for (uint256 i; i < spark.length; ++i) {
+                U.put(info, at++, U.at(spark, i));
+            }
+            for (uint256 i; i < 8; ++i) {
+                require(proof.applicationRoot[i] < MODULUS, "PUBLIC_INPUT_RANGE");
+                U.put(info, at++, proof.applicationRoot[i]);
+            }
         }
         require(at == info.length, "PUBLIC_MEMORY_LAYOUT");
     }

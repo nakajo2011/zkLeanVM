@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
 import { LeanVmTranscript as Transcript } from "./LeanVmTranscript.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 library LeanVmPolynomial {
     using Transcript for Transcript.State;
@@ -22,16 +23,21 @@ library LeanVmPolynomial {
 
     function reverse(uint256[] memory values) internal pure returns (uint256[] memory out) {
         out = new uint256[](values.length);
-        for (uint256 i; i < values.length; ++i) {
-            out[i] = values[values.length - 1 - i];
+        // i < values.length = out.length, so values.length - 1 - i is in [0, length).
+        unchecked {
+            for (uint256 i; i < values.length; ++i) {
+                U.put(out, i, U.at(values, values.length - 1 - i));
+            }
         }
     }
 
     function expand(uint256 value, uint256 count) internal pure returns (uint256[] memory point) {
         point = new uint256[](count);
-        for (uint256 i; i < count; ++i) {
-            point[i] = value;
-            value = EF.square(value);
+        unchecked {
+            for (uint256 i; i < count; ++i) {
+                U.put(point, i, value); // i < count = point.length
+                value = EF.square(value);
+            }
         }
     }
 
@@ -143,9 +149,12 @@ library LeanVmPolynomial {
         if (rounds == 0) return (point, target);
         for (uint256 i; i < rounds; ++i) {
             uint256[] memory coefficients = state.readExtension(transcript, degree + 1);
+            // readExtension returned degree + 1 >= 1 values; j < coefficients.length.
             uint256 sum = coefficients[0];
-            for (uint256 j; j < coefficients.length; ++j) {
-                sum = EF.add(sum, coefficients[j]);
+            unchecked {
+                for (uint256 j; j < coefficients.length; ++j) {
+                    sum = EF.add(sum, U.at(coefficients, j));
+                }
             }
             require(sum == target, "SUMCHECK_IDENTITY");
             state.checkPow(transcript, powBits);
@@ -190,16 +199,24 @@ library LeanVmPolynomial {
         pure
         returns (uint256 out, uint256 equality)
     {
-        require(offset <= y.length && x.length == y.length - offset, "NEXT_DIM");
+        unchecked {
+            // The subtraction runs only when offset <= y.length.
+            require(offset <= y.length && x.length == y.length - offset, "NEXT_DIM");
+        }
         equality = ONE;
         uint256 product = ONE;
-        for (uint256 i; i < x.length; ++i) {
-            uint256 xy = Packed.mul(x[i], y[offset + i]);
-            uint256 xOnly = EF.sub(x[i], xy);
-            uint256 yOnly = EF.sub(y[offset + i], xy);
+        // offset + i < offset + x.length = y.length (required above).
+        for (uint256 i; i < x.length;) {
+            uint256 xi = U.at(x, i);
+            uint256 yi;
+            unchecked { yi = U.at(y, offset + i); }
+            uint256 xy = Packed.mul(xi, yi);
+            uint256 xOnly = EF.sub(xi, xy);
+            uint256 yOnly = EF.sub(yi, xy);
             out = EF.add(Packed.mul(xOnly, out), Packed.mul(equality, yOnly));
             equality = Packed.mul(equality, EF.sub(ONE, EF.add(xOnly, yOnly)));
             product = Packed.mul(product, xy);
+            unchecked { ++i; }
         }
         out = EF.add(out, product);
     }

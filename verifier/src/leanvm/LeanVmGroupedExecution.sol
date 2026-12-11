@@ -9,6 +9,7 @@ import { LeanVmGroupedLogUp as Grouped } from "./LeanVmGroupedLogUp.sol";
 import { LeanVmTwoCommitmentExecution as Core } from "./LeanVmTwoCommitmentExecution.sol";
 import { LeanVmConstraints } from "./LeanVmConstraints.sol";
 import { LeanVmWhirRounds } from "./LeanVmWhirRounds.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev Experimental grouped LogUp execution mode. The mode observation binds the
 /// inverse group width, three commitments and four-bit batching work before challenges.
@@ -33,8 +34,13 @@ library LeanVmGroupedExecution {
 
     function consecutive(uint256 start, uint256 count) private pure returns (uint256[] memory out) {
         out = new uint256[](count);
-        for (uint256 i; i < count; ++i) {
-            out[i] = start + i;
+        // The last value is computed checked first (same Panic as before on overflow); then
+        // start + i <= start + count - 1 cannot overflow and i < count = out.length.
+        if (count != 0) start + (count - 1);
+        unchecked {
+            for (uint256 i; i < count; ++i) {
+                U.put(out, i, start + i);
+            }
         }
     }
 

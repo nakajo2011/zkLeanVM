@@ -30,7 +30,10 @@ library LeanVmWhirFolding {
     function fold16(bytes calldata row, uint256 offset, uint256 ptr, bool baseLeaf)
         internal pure returns (uint256 out)
     {
-        require(offset <= row.length && (baseLeaf ? 64 : 320) <= row.length - offset, "FOLD_ROW");
+        unchecked {
+            // The subtraction runs only when offset <= row.length.
+            require(offset <= row.length && (baseLeaf ? 64 : 320) <= row.length - offset, "FOLD_ROW");
+        }
         if (baseLeaf) {
             uint256 w0;
             uint256 w1;
