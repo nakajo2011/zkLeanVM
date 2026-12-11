@@ -6,6 +6,7 @@ import { LeanVmTwoCommitmentExecution as Execution } from "./LeanVmTwoCommitment
 import { LeanVmGroupedExecution as Grouped } from "./LeanVmGroupedExecution.sol";
 import { LeanVmExecutionClaims } from "./LeanVmExecutionClaims.sol";
 import { LeanVmWhirRounds } from "./LeanVmWhirRounds.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev Experimental terminal grouped LogUp verifier. The program a proof is checked against is
 /// an argument, so one deployment serves every program and WHIR profile.
@@ -77,18 +78,22 @@ contract LeanVmGroupedTerminalVerifier {
         info[0] = 1_313_817_649;
         info[1] = 2;
         uint256 at = 8;
-        for (uint256 i; i < lift.length; ++i) {
-            info[at++] = lift[i];
-        }
-        for (uint256 i; i < 8; ++i) {
-            info[at++] = capacity[i];
-        }
-        for (uint256 i; i < spark.length; ++i) {
-            info[at++] = spark[i];
-        }
-        for (uint256 i; i < 8; ++i) {
-            require(proof.applicationRoot[i] < MODULUS, "PUBLIC_INPUT_RANGE");
-            info[at++] = proof.applicationRoot[i];
+        // info has 8 + lift + 8 + spark + 8 slots, filled in that order, so at < info.length
+        // at every write and the loop indices stay below their own array's length.
+        unchecked {
+            for (uint256 i; i < lift.length; ++i) {
+                U.put(info, at++, U.at(lift, i));
+            }
+            for (uint256 i; i < 8; ++i) {
+                U.put(info, at++, capacity[i]);
+            }
+            for (uint256 i; i < spark.length; ++i) {
+                U.put(info, at++, U.at(spark, i));
+            }
+            for (uint256 i; i < 8; ++i) {
+                require(proof.applicationRoot[i] < MODULUS, "PUBLIC_INPUT_RANGE");
+                U.put(info, at++, proof.applicationRoot[i]);
+            }
         }
         require(at == info.length, "PUBLIC_MEMORY_LAYOUT");
     }

@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 
 import { KeccakChallenger } from "../transcript/KeccakChallenger.sol";
 import { KoalaBearExt5 } from "../field/KoalaBearExt5.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev The raw transcript contains LE-u32 scalars in padded eight-scalar blocks.
 /// The Keccak transcript observes the actual protocol scalar count before padding.
@@ -226,9 +227,12 @@ library LeanVmTranscript {
     function digest(uint256[] memory limbs) internal pure returns (bytes32 result) {
         require(limbs.length == 8, "DIGEST_LENGTH");
         uint256 packed;
-        for (uint256 i; i < 8; ++i) {
-            require(limbs[i] < 1 << 30, "DIGEST_LIMB");
-            packed = (packed << 30) | limbs[i];
+        unchecked {
+            for (uint256 i; i < 8; ++i) {
+                uint256 limb = U.at(limbs, i); // i < 8 = limbs.length (required above)
+                require(limb < 1 << 30, "DIGEST_LIMB");
+                packed = (packed << 30) | limb;
+            }
         }
         result = bytes32(packed << 16);
     }

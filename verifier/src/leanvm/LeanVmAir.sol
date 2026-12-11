@@ -5,6 +5,7 @@ import { KoalaBearExt5 as E } from "../field/KoalaBearExt5.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
 import { LeanVmAirLinear as Linear } from "./LeanVmAirLinear.sol";
 import { LeanVmPoseidonAirConstants as C } from "./LeanVmPoseidonAirConstants.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @notice Evaluates the three LeanVM AIRs at extension-field column evaluations.
 /// @dev Every word uses KoalaBearExt5's packed encoding. Alpha powers are already
@@ -279,8 +280,13 @@ library LeanVmAir {
         }
     }
 
+    /// @dev Each constraint set calls _zero a fixed number of times (straight-line code with
+    /// constant loop bounds), equal to its _start(count); _finish still checks index == length.
     function _zero(Evaluator memory e, uint256 value) private pure {
-        e.values[e.index++] = value;
+        uint256[] memory values = e.values;
+        unchecked {
+            U.put(values, e.index++, value);
+        }
     }
 
     function _bool(Evaluator memory e, uint256 value) private pure {
@@ -326,18 +332,40 @@ library LeanVmAir {
         returns (uint256[5] memory result)
     {
         uint256[9] memory product;
-        for (uint256 i; i < 5; ++i) {
-            for (uint256 j; j < 5; ++j) {
-                product[i + j] = product[i + j].add(a[i].mul(b[j]));
-            }
+        uint256 pa;
+        uint256 pb;
+        uint256 pp;
+        assembly ("memory-safe") {
+            pa := a
+            pb := b
+            pp := product
         }
-        for (uint256 k = 8; k >= 5; --k) {
-            product[k - 5] = product[k - 5].add(product[k]);
-            product[k - 3] = product[k - 3].sub(product[k]);
+        // Constant bounds: i, j < 5 index a and b; i + j <= 8 and k - 5, k - 3, k <= 8 for
+        // 5 <= k <= 8 index product[9].
+        unchecked {
+            for (uint256 i; i < 5; ++i) {
+                uint256 ai = _word(pa, i);
+                for (uint256 j; j < 5; ++j) {
+                    _setWord(pp, i + j, _word(pp, i + j).add(ai.mul(_word(pb, j))));
+                }
+            }
+            for (uint256 k = 8; k >= 5; --k) {
+                uint256 top = _word(pp, k);
+                _setWord(pp, k - 5, _word(pp, k - 5).add(top));
+                _setWord(pp, k - 3, _word(pp, k - 3).sub(top));
+            }
         }
         for (uint256 i; i < 5; ++i) {
             result[i] = product[i];
         }
+    }
+
+    function _word(uint256 base, uint256 index) private pure returns (uint256 value) {
+        assembly ("memory-safe") { value := mload(add(base, shl(5, index))) }
+    }
+
+    function _setWord(uint256 base, uint256 index, uint256 value) private pure {
+        assembly ("memory-safe") { mstore(add(base, shl(5, index)), value) }
     }
 
     function _constant(bytes memory values, uint256 index) private pure returns (uint256 value) {

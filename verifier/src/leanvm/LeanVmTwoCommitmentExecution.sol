@@ -8,6 +8,7 @@ import { LeanVmPackedPolynomial as PackedPoly } from "./LeanVmPackedPolynomial.s
 import { LeanVmWhir as Whir } from "./LeanVmWhir.sol";
 import { LeanVmAir as Air } from "./LeanVmAir.sol";
 import { LeanVmLogUp as LogUp } from "./LeanVmLogUp.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 library LeanVmTwoCommitmentExecution {
     using Transcript for Transcript.State;
@@ -180,7 +181,10 @@ library LeanVmTwoCommitmentExecution {
         returns (uint256)
     {
         EF.validatePacked(value);
-        require(at <= encoded.length && 5 <= encoded.length - at, "FIXED_PROGRAM_OBSERVATION");
+        // `at <= length` is tested first, so the subtraction cannot wrap.
+        unchecked {
+            require(at <= encoded.length && 5 <= encoded.length - at, "FIXED_PROGRAM_OBSERVATION");
+        }
         assembly ("memory-safe") {
             let destination := add(add(encoded, 32), shl(5, at))
             mstore(destination, shr(224, value))
@@ -189,7 +193,9 @@ library LeanVmTwoCommitmentExecution {
             mstore(add(destination, 96), and(shr(128, value), 0xffffffff))
             mstore(add(destination, 128), and(shr(96, value), 0xffffffff))
         }
-        return at + 5;
+        unchecked {
+            return at + 5; // at + 5 <= encoded.length
+        }
     }
 
     /// @dev Canonical Rust-compatible observation of the two application-supplied
@@ -249,11 +255,15 @@ library LeanVmTwoCommitmentExecution {
     ) internal pure returns (uint256[] memory out) {
         require(start + length <= prefix.length, "FIXED_PROGRAM_PREFIX");
         out = new uint256[](length + point.length);
-        for (uint256 i; i < length; ++i) {
-            out[i] = prefix[start + i];
-        }
-        for (uint256 i; i < point.length; ++i) {
-            out[length + i] = point[i];
+        // start + i < start + length <= prefix.length (checked above, no wrap); out has
+        // length + point.length slots, which the allocation already summed checked.
+        unchecked {
+            for (uint256 i; i < length; ++i) {
+                U.put(out, i, U.at(prefix, start + i));
+            }
+            for (uint256 i; i < point.length; ++i) {
+                U.put(out, length + i, U.at(point, i));
+            }
         }
     }
 
@@ -262,10 +272,16 @@ library LeanVmTwoCommitmentExecution {
         pure
         returns (uint256)
     {
-        require(at <= publicMemory.length && 5 <= publicMemory.length - at, "FIXED_PROGRAM_MEMORY");
-        for (uint256 i; i < 5; ++i) {
-            uint256 coefficient = (value >> (224 - 32 * i)) & 0xffffffff;
-            require(publicMemory[at++] == coefficient, "FIXED_PROGRAM_MEMORY");
+        // The require proves at + 5 <= publicMemory.length, so the five reads are in range
+        // (the subtraction runs only when at <= length).
+        unchecked {
+            require(
+                at <= publicMemory.length && 5 <= publicMemory.length - at, "FIXED_PROGRAM_MEMORY"
+            );
+            for (uint256 i; i < 5; ++i) {
+                uint256 coefficient = (value >> (224 - 32 * i)) & 0xffffffff;
+                require(U.at(publicMemory, at++) == coefficient, "FIXED_PROGRAM_MEMORY");
+            }
         }
         return at;
     }
