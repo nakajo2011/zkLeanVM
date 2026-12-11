@@ -1,0 +1,32 @@
+| # | file:function | leanvm total | % | own | glue | field | xmss total | % |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | LeanVmAirLinear.sol:partialRounds | 636,039 | 9.9 | 600,699 | 13,268 | 22,072 | 635,646 | 8.9 |
+| 2 | LeanVmPolynomial.sol:hornerFrom | 351,572 | 5.5 | 51,036 | 11,685 | 288,851 | 366,471 | 5.1 |
+| 3 | LeanVmWhir.sol:groupWeightShared | 343,444 | 5.3 | 58,361 | 65,316 | 219,767 | 342,033 | 4.8 |
+| 4 | LeanVmMerkle.sol:_openCanonicalThree | 299,456 | 4.7 | 291,416 | 8,040 | 0 | 399,086 | 5.6 |
+| 5 | LeanVmMerkle.sol:_openCanonicalBatch | 248,670 | 3.9 | 236,164 | 12,506 | 0 | 232,628 | 3.3 |
+| 6 | LeanVmWhir.sol:statementCommon | 234,261 | 3.6 | 22,666 | 40,937 | 170,658 | 234,261 | 3.3 |
+| 7 | LeanVmWhirFolding.sol:_dotBaseRadix80 | 227,100 | 3.5 | 227,100 | 0 | 0 | 381,528 | 5.4 |
+| 8 | LeanVmWhirFolding.sol:_evaluateFinalRow16 | 210,826 | 3.3 | 205,165 | 5,661 | 0 | 233,618 | 3.3 |
+| 9 | LeanVmTranscript.sol:readExtension | 172,098 | 2.7 | 124,899 | 47,199 | 0 | 172,035 | 2.4 |
+| 10 | LeanVmWhirWeight.sol:rangeSum | 155,204 | 2.4 | 26,764 | 33,914 | 94,526 | 146,275 | 2.1 |
+| 11 | LeanVmWhirArithmetic.sol:mulForms | 148,044 | 2.3 | 124,722 | 23,322 | 0 | 217,248 | 3.1 |
+| 12 | LeanVmWhirArithmetic.sol:evaluatePair | 142,740 | 2.2 | 113,490 | 29,250 | 0 | 208,254 | 2.9 |
+| 13 | LeanVmPolynomial.sol:nextAndEq | 120,095 | 1.9 | 6,059 | 16,462 | 97,574 | 116,546 | 1.6 |
+| 14 | LeanVmGroupedLogUp.sol:section | 119,568 | 1.9 | 29,109 | 51,837 | 38,622 | 119,605 | 1.7 |
+| 15 | LeanVmAirLinear.sol:fullRoundPair | 110,783 | 1.7 | 106,647 | 4,136 | 0 | 110,783 | 1.6 |
+| 16 | LeanVmWhirFolding.sol:fold16 | 105,041 | 1.6 | 36,343 | 17,939 | 50,759 | 172,285 | 2.4 |
+| 17 | LeanVmMerkle.sol:_hashRows | 104,463 | 1.6 | 103,617 | 846 | 0 | 144,681 | 2.0 |
+| 18 | LeanVmPolynomial.sol:hornerBaseAllEqual | 102,731 | 1.6 | 98,201 | 4,530 | 0 | 102,759 | 1.4 |
+| 19 | LeanVmWhirArithmetic.sol:evaluateBaseEq | 96,526 | 1.5 | 56,628 | 9,712 | 30,186 | 138,586 | 1.9 |
+| 20 | LeanVmGroupedExecution.sol:claim | 94,772 | 1.5 | 6,234 | 88,465 | 73 | 94,592 | 1.3 |
+| 21 | LeanVmPolynomial.sol:sumcheck | 94,633 | 1.5 | 30,404 | 36,201 | 28,028 | 94,557 | 1.3 |
+| 22 | LeanVmGroupedTerminalVerifier.sol:verify | 93,781 | 1.5 | 5,760 | 88,021 | 0 | 93,678 | 1.3 |
+| 23 | LeanVmWhirWeight.sol:selector | 89,514 | 1.4 | 43,340 | 39,514 | 6,660 | 84,145 | 1.2 |
+| 24 | LeanVmGroupedExecution.sol:open | 89,014 | 1.4 | 2,997 | 86,017 | 0 | 108,673 | 1.5 |
+| 25 | -:<entry> | 86,349 | 1.3 | 0 | 86,349 | 0 | 86,280 | 1.2 |
+| 26 | LeanVmTranscript.sol:observe | 83,745 | 1.3 | 82,372 | 1,373 | 0 | 83,745 | 1.2 |
+| 27 | LeanVmWhir.sol:powBaseMany | 83,490 | 1.3 | 81,877 | 1,613 | 0 | 93,087 | 1.3 |
+| 28 | LeanVmGroupedLogUp.sol:fractions | 82,407 | 1.3 | 25,661 | 42,314 | 14,432 | 82,408 | 1.2 |
+| 29 | LeanVmPackedPolynomial.sol:eqPolynomial | 80,878 | 1.3 | 10,459 | 6,266 | 64,153 | 79,820 | 1.1 |
+| 30 | LeanVmGroupedTerminalVerifier.sol:publicNodeInfo | 76,540 | 1.2 | 25,427 | 51,113 | 0 | 76,540 | 1.1 |
