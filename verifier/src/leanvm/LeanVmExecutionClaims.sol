@@ -4,21 +4,22 @@ pragma solidity ^0.8.28;
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
 import { LeanVmGroupedExecution as Grouped } from "./LeanVmGroupedExecution.sol";
 import { LeanVmTwoCommitmentExecution as Core } from "./LeanVmTwoCommitmentExecution.sol";
-import { LeanVmConstraints } from "./LeanVmConstraints.sol";
+import { ILeanVmConstraints } from "./ILeanVmCallees.sol";
 import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
+import { ILeanVmExecutionClaims } from "./ILeanVmTerminal.sol";
 import { LeanVmGroupedTerminalVerifier as Terminal } from "./LeanVmGroupedTerminalVerifier.sol";
 
 /// @dev The first part of the grouped terminal verification, deployed apart from the terminal
 /// verifier so that each contract fits the code size limit. Independent of the proved program:
 /// the caller passes the program and the proof, the arguments of the terminal `verify`.
-contract LeanVmExecutionClaims {
+contract LeanVmExecutionClaims is ILeanVmExecutionClaims {
     uint256 internal constant PUBLIC_MEMORY_OFFSET = 4096;
     uint256 internal constant PUBLIC_MEMORY_LENGTH = 256;
     uint256 internal constant MODULUS = 2_130_706_433;
 
-    LeanVmConstraints internal immutable CONSTRAINTS;
+    ILeanVmConstraints internal immutable CONSTRAINTS;
 
-    constructor(LeanVmConstraints constraints) {
+    constructor(ILeanVmConstraints constraints) {
         CONSTRAINTS = constraints;
     }
 

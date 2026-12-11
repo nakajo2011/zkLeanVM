@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
-import { KoalaBearExt5Shared as Shared } from "../field/KoalaBearExt5Shared.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
 
 /// @dev Prepared evaluation of eq([x,x^2,...], point), with x in the base field.
@@ -19,15 +18,15 @@ library LeanVmWhirArithmetic {
             uint256 r = point[offset + 2 * i];
             uint256 s = point[offset + 2 * i + 1];
             uint256 rs = Packed.mul(r, s);
-            uint256 twiceRs = Shared.add(rs, rs);
-            uint256 twiceR = Shared.add(r, r);
-            uint256 twiceS = Shared.add(s, s);
+            uint256 twiceRs = EF.add(rs, rs);
+            uint256 twiceR = EF.add(r, r);
+            uint256 twiceS = EF.add(s, s);
             // ((1-r)+(2r-1)x) * ((1-s)+(2s-1)x^2).
-            uint256 a = Shared.add(Shared.sub(Shared.sub(ONE, r), s), rs);
-            uint256 b = Shared.sub(Shared.add(twiceR, s), Shared.add(ONE, twiceRs));
-            uint256 c = Shared.sub(Shared.add(twiceS, r), Shared.add(ONE, twiceRs));
-            uint256 d = Shared.add(
-                Shared.sub(Shared.sub(Shared.add(twiceRs, twiceRs), twiceR), twiceS), ONE
+            uint256 a = EF.add(EF.sub(EF.sub(ONE, r), s), rs);
+            uint256 b = EF.sub(EF.add(twiceR, s), EF.add(ONE, twiceRs));
+            uint256 c = EF.sub(EF.add(twiceS, r), EF.add(ONE, twiceRs));
+            uint256 d = EF.add(
+                EF.sub(EF.sub(EF.add(twiceRs, twiceRs), twiceR), twiceS), ONE
             );
             uint256 ptr;
             assembly ("memory-safe") { ptr := add(add(cache, 32), mul(i, 160)) }
@@ -140,8 +139,8 @@ library LeanVmWhirArithmetic {
         }
         if (variables & 1 != 0) {
             uint256 r = cache[cache.length - 1];
-            uint256 term = Shared.add(
-                Shared.sub(ONE, r), EF.mulBase(Shared.sub(Shared.add(r, r), ONE), current)
+            uint256 term = EF.add(
+                EF.sub(ONE, r), EF.mulBase(EF.sub(EF.add(r, r), ONE), current)
             );
             out = variables == 1 ? term : Packed.mul(out, term);
         }

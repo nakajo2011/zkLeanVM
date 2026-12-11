@@ -3,18 +3,18 @@ pragma solidity ^0.8.28;
 
 import { LeanVmTwoCommitmentExecution as Execution } from "./LeanVmTwoCommitmentExecution.sol";
 import { LeanVmGroupedExecution as Grouped } from "./LeanVmGroupedExecution.sol";
-import { LeanVmExecutionClaims } from "./LeanVmExecutionClaims.sol";
-import { LeanVmWhirRounds } from "./LeanVmWhirRounds.sol";
+import { ILeanVmExecutionClaims } from "./ILeanVmTerminal.sol";
+import { ILeanVmWhirRounds } from "./ILeanVmCallees.sol";
 
 /// @dev Experimental terminal grouped LogUp verifier. The program a proof is checked against is
 /// an argument, so one deployment serves every program and WHIR profile.
 contract LeanVmGroupedTerminalVerifier {
     /// @dev Two parts of the verification that live in contracts of their own. They hold
     /// nothing specific to a program, so any deployment of them serves.
-    LeanVmExecutionClaims internal immutable EXECUTION_CLAIMS;
-    LeanVmWhirRounds internal immutable WHIR_ROUNDS;
+    ILeanVmExecutionClaims internal immutable EXECUTION_CLAIMS;
+    ILeanVmWhirRounds internal immutable WHIR_ROUNDS;
 
-    constructor(LeanVmExecutionClaims executionClaims, LeanVmWhirRounds whirRounds) {
+    constructor(ILeanVmExecutionClaims executionClaims, ILeanVmWhirRounds whirRounds) {
         EXECUTION_CLAIMS = executionClaims;
         WHIR_ROUNDS = whirRounds;
     }
@@ -48,7 +48,7 @@ contract LeanVmGroupedTerminalVerifier {
     /// Only the `Claimed` and `Layout` heads, whose memory form differs, are allocated.
     function claimProof() private view returns (Grouped.Claimed memory claimed) {
         address target = address(EXECUTION_CLAIMS);
-        bytes4 selector = LeanVmExecutionClaims.claimProof.selector;
+        bytes4 selector = ILeanVmExecutionClaims.claimProof.selector;
         assembly ("memory-safe") {
             let raw := mload(0x40)
             mstore(raw, selector)

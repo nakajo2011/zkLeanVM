@@ -1,0 +1,9 @@
+{"step_upstream100zk": {"valid_same": true, "cases": 1902, "openings_len": 84320, "orig_accepts": 198, "divergences": 0, "orig_outcomes": {"0x": 1704, "accept": 198}}}
+{"xmss_n12_demo90n3g24": {"valid_same": true, "cases": 1901, "openings_len": 111430, "orig_accepts": 213, "divergences": 0, "orig_outcomes": {"0x": 1688, "accept": 213}}}
+{"xmss_n1_demo90n3": {"valid_same": true, "cases": 1901, "openings_len": 102568, "orig_accepts": 226, "divergences": 0, "orig_outcomes": {"0x": 1675, "accept": 226}}}
+{"xmss_n3_upstream100zk": {"valid_same": true, "cases": 1902, "openings_len": 82310, "orig_accepts": 175, "divergences": 0, "orig_outcomes": {"0x": 1727, "accept": 175}}}
+{"xmss_n5_upstream100": {"valid_same": true, "cases": 1902, "openings_len": 83450, "orig_accepts": 192, "divergences": 0, "orig_outcomes": {"0x": 1710, "accept": 192}}}
+{"xmss_n6_demo90n2": {"valid_same": true, "cases": 1902, "openings_len": 132732, "orig_accepts": 178, "divergences": 0, "orig_outcomes": {"0x": 1724, "accept": 178}}}
+{"GroupedLogupKeccakPow28T6": {"valid_same": true, "cases": 1902, "openings_len": 83930, "orig_accepts": 201, "divergences": 0, "orig_outcomes": {"0x": 1701, "accept": 201}}}
+{"xmss_terminal": {"valid_same": true, "cases": 1901, "openings_len": 103768, "orig_accepts": 172, "divergences": 0, "orig_outcomes": {"0x": 1729, "accept": 172}}}
+{"total_cases": 15213, "ok": true, "n_accept_div": 0, "n_revdata_div": 0}

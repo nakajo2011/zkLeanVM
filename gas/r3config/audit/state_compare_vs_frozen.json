@@ -1,0 +1,1218 @@
+{
+ "step_upstream100zk": {
+  "gas": [
+   6622621,
+   6441731,
+   -180890
+  ],
+  "keccak_count": [
+   2399,
+   2399
+  ],
+  "keccak_bytes": [
+   185033,
+   185033
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2353
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2353
+   }
+  ],
+  "op_delta": {
+   "ADD": -1068,
+   "AND": -1543,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 212,
+   "DUP10": 1351,
+   "DUP11": -542,
+   "DUP12": -597,
+   "DUP13": 693,
+   "DUP14": -186,
+   "DUP15": 502,
+   "DUP16": -433,
+   "DUP2": 624,
+   "DUP3": -1503,
+   "DUP4": 246,
+   "DUP5": -955,
+   "DUP6": -1342,
+   "DUP7": -73,
+   "DUP8": 1125,
+   "DUP9": -866,
+   "EQ": -124,
+   "GT": 71,
+   "ISZERO": -1849,
+   "JUMP": -1664,
+   "JUMPDEST": -2078,
+   "JUMPI": -1867,
+   "LT": -117,
+   "MLOAD": -9453,
+   "MSTORE": -387,
+   "MUL": 177,
+   "NOT": -5397,
+   "OR": -126,
+   "POP": -639,
+   "PUSH0": -833,
+   "PUSH1": -4778,
+   "PUSH12": -751,
+   "PUSH14": 230,
+   "PUSH15": -37,
+   "PUSH17": -3104,
+   "PUSH19": -426,
+   "PUSH2": -13023,
+   "PUSH20": -41,
+   "PUSH24": 219,
+   "PUSH25": -37,
+   "PUSH28": 535,
+   "PUSH29": 1603,
+   "PUSH30": 640,
+   "PUSH31": 421,
+   "PUSH32": 6724,
+   "PUSH4": -1563,
+   "PUSH8": -5,
+   "SHL": -6751,
+   "SHR": 209,
+   "SUB": 243,
+   "SWAP1": -2166,
+   "SWAP10": -272,
+   "SWAP11": -121,
+   "SWAP12": -171,
+   "SWAP13": 57,
+   "SWAP14": -35,
+   "SWAP15": -37,
+   "SWAP16": -35,
+   "SWAP2": -3350,
+   "SWAP3": -471,
+   "SWAP4": 157,
+   "SWAP5": -30,
+   "SWAP6": -1025,
+   "SWAP7": 636,
+   "SWAP8": 505,
+   "SWAP9": -110
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2293,
+   2293
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 86
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 104
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13760,
+   13760
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   102340,
+   102340
+  ],
+  "ok": true
+ },
+ "xmss_n12_demo90n3g24": {
+  "gas": [
+   7674125,
+   7461931,
+   -212194
+  ],
+  "keccak_count": [
+   3109,
+   3109
+  ],
+  "keccak_bytes": [
+   236700,
+   236700
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 3063
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 3063
+   }
+  ],
+  "op_delta": {
+   "ADD": -1349,
+   "AND": -1584,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 227,
+   "DUP10": 1793,
+   "DUP11": -1072,
+   "DUP12": -696,
+   "DUP13": 933,
+   "DUP14": -125,
+   "DUP15": 620,
+   "DUP16": -853,
+   "DUP2": 1853,
+   "DUP3": -1377,
+   "DUP4": -191,
+   "DUP5": -1520,
+   "DUP6": -1551,
+   "DUP7": -624,
+   "DUP8": 1087,
+   "DUP9": -666,
+   "EQ": -124,
+   "GT": 138,
+   "ISZERO": -1916,
+   "JUMP": -1931,
+   "JUMPDEST": -2409,
+   "JUMPI": -2001,
+   "LT": -184,
+   "MLOAD": -11825,
+   "MSTORE": -388,
+   "MUL": 174,
+   "NOT": -6662,
+   "OR": -126,
+   "POP": -800,
+   "PUSH0": -834,
+   "PUSH1": -3749,
+   "PUSH12": -740,
+   "PUSH14": 230,
+   "PUSH15": -44,
+   "PUSH17": -3123,
+   "PUSH19": -445,
+   "PUSH2": -16393,
+   "PUSH20": -38,
+   "PUSH24": 219,
+   "PUSH25": -44,
+   "PUSH28": 753,
+   "PUSH29": 1615,
+   "PUSH30": 752,
+   "PUSH31": 440,
+   "PUSH32": 8075,
+   "PUSH4": -1903,
+   "PUSH8": -5,
+   "SHL": -7148,
+   "SHR": 206,
+   "SUB": 240,
+   "SWAP1": -2908,
+   "SWAP10": -343,
+   "SWAP11": -135,
+   "SWAP12": -309,
+   "SWAP13": 57,
+   "SWAP14": -42,
+   "SWAP15": -44,
+   "SWAP16": -42,
+   "SWAP2": -4450,
+   "SWAP3": -1333,
+   "SWAP4": -165,
+   "SWAP5": 63,
+   "SWAP6": -1218,
+   "SWAP7": 831,
+   "SWAP8": 528,
+   "SWAP9": -143
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2947,
+   2947
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 106
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 124
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13696,
+   13696
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   129348,
+   129348
+  ],
+  "ok": true
+ },
+ "xmss_n1_demo90n3": {
+  "gas": [
+   7368706,
+   7164039,
+   -204667
+  ],
+  "keccak_count": [
+   2860,
+   2860
+  ],
+  "keccak_bytes": [
+   219171,
+   219171
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2814
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2814
+   }
+  ],
+  "op_delta": {
+   "ADD": -1243,
+   "AND": -1539,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 223,
+   "DUP10": 1594,
+   "DUP11": -903,
+   "DUP12": -694,
+   "DUP13": 897,
+   "DUP14": -156,
+   "DUP15": 596,
+   "DUP16": -700,
+   "DUP2": 1650,
+   "DUP3": -1405,
+   "DUP4": -208,
+   "DUP5": -1406,
+   "DUP6": -1352,
+   "DUP7": -600,
+   "DUP8": 1029,
+   "DUP9": -570,
+   "EQ": -124,
+   "GT": 126,
+   "ISZERO": -1904,
+   "JUMP": -1880,
+   "JUMPDEST": -2373,
+   "JUMPI": -1977,
+   "LT": -172,
+   "MLOAD": -11346,
+   "MSTORE": -388,
+   "MUL": 201,
+   "NOT": -6348,
+   "OR": -126,
+   "POP": -794,
+   "PUSH0": -828,
+   "PUSH1": -3890,
+   "PUSH12": -743,
+   "PUSH14": 230,
+   "PUSH15": -41,
+   "PUSH17": -3093,
+   "PUSH19": -442,
+   "PUSH2": -15608,
+   "PUSH20": -38,
+   "PUSH24": 219,
+   "PUSH25": -41,
+   "PUSH28": 714,
+   "PUSH29": 1612,
+   "PUSH30": 704,
+   "PUSH31": 437,
+   "PUSH32": 7725,
+   "PUSH4": -1786,
+   "PUSH8": -5,
+   "SHL": -6968,
+   "SHR": 233,
+   "SUB": 267,
+   "SWAP1": -2776,
+   "SWAP10": -326,
+   "SWAP11": -129,
+   "SWAP12": -260,
+   "SWAP13": 57,
+   "SWAP14": -39,
+   "SWAP15": -41,
+   "SWAP16": -39,
+   "SWAP2": -4172,
+   "SWAP3": -1269,
+   "SWAP4": -134,
+   "SWAP5": 35,
+   "SWAP6": -1130,
+   "SWAP7": 758,
+   "SWAP8": 474,
+   "SWAP9": -139
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2797,
+   2797
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 103
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 121
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13696,
+   13696
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   120484,
+   120484
+  ],
+  "ok": true
+ },
+ "xmss_n3_upstream100zk": {
+  "gas": [
+   6573921,
+   6394016,
+   -179905
+  ],
+  "keccak_count": [
+   2332,
+   2332
+  ],
+  "keccak_bytes": [
+   180678,
+   180678
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2286
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2286
+   }
+  ],
+  "op_delta": {
+   "ADD": -1068,
+   "AND": -1538,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 166,
+   "DUP10": 1370,
+   "DUP11": -510,
+   "DUP12": -600,
+   "DUP13": 670,
+   "DUP14": -166,
+   "DUP15": 456,
+   "DUP16": -424,
+   "DUP2": 543,
+   "DUP3": -1498,
+   "DUP4": 307,
+   "DUP5": -903,
+   "DUP6": -1342,
+   "DUP7": -39,
+   "DUP8": 1120,
+   "DUP9": -894,
+   "EQ": -124,
+   "GT": 71,
+   "ISZERO": -1849,
+   "JUMP": -1664,
+   "JUMPDEST": -2083,
+   "JUMPI": -1867,
+   "LT": -117,
+   "MLOAD": -9453,
+   "MSTORE": -387,
+   "MUL": 182,
+   "NOT": -5280,
+   "OR": -126,
+   "POP": -644,
+   "PUSH0": -834,
+   "PUSH1": -4716,
+   "PUSH12": -751,
+   "PUSH14": 230,
+   "PUSH15": -37,
+   "PUSH17": -3098,
+   "PUSH19": -426,
+   "PUSH2": -12956,
+   "PUSH20": -41,
+   "PUSH24": 219,
+   "PUSH25": -37,
+   "PUSH28": 535,
+   "PUSH29": 1602,
+   "PUSH30": 640,
+   "PUSH31": 421,
+   "PUSH32": 6607,
+   "PUSH4": -1558,
+   "PUSH8": -5,
+   "SHL": -6745,
+   "SHR": 214,
+   "SUB": 248,
+   "SWAP1": -2115,
+   "SWAP10": -272,
+   "SWAP11": -121,
+   "SWAP12": -168,
+   "SWAP13": 57,
+   "SWAP14": -35,
+   "SWAP15": -37,
+   "SWAP16": -35,
+   "SWAP2": -3291,
+   "SWAP3": -429,
+   "SWAP4": 184,
+   "SWAP5": -51,
+   "SWAP6": -1001,
+   "SWAP7": 639,
+   "SWAP8": 505,
+   "SWAP9": -133
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2293,
+   2293
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 86
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 104
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13760,
+   13760
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   100356,
+   100356
+  ],
+  "ok": true
+ },
+ "xmss_n5_upstream100": {
+  "gas": [
+   6572818,
+   6392989,
+   -179829
+  ],
+  "keccak_count": [
+   2370,
+   2370
+  ],
+  "keccak_bytes": [
+   183148,
+   183148
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2324
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2324
+   }
+  ],
+  "op_delta": {
+   "ADD": -1068,
+   "AND": -1531,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 173,
+   "DUP10": 1408,
+   "DUP11": -555,
+   "DUP12": -586,
+   "DUP13": 671,
+   "DUP14": -155,
+   "DUP15": 462,
+   "DUP16": -470,
+   "DUP2": 591,
+   "DUP3": -1511,
+   "DUP4": 327,
+   "DUP5": -921,
+   "DUP6": -1344,
+   "DUP7": -53,
+   "DUP8": 1105,
+   "DUP9": -892,
+   "EQ": -124,
+   "GT": 71,
+   "ISZERO": -1849,
+   "JUMP": -1664,
+   "JUMPDEST": -2090,
+   "JUMPI": -1867,
+   "LT": -117,
+   "MLOAD": -9440,
+   "MSTORE": -388,
+   "MUL": 189,
+   "NOT": -5298,
+   "OR": -126,
+   "POP": -651,
+   "PUSH0": -825,
+   "PUSH1": -4678,
+   "PUSH12": -747,
+   "PUSH14": 230,
+   "PUSH15": -37,
+   "PUSH17": -3093,
+   "PUSH19": -425,
+   "PUSH2": -12991,
+   "PUSH20": -38,
+   "PUSH24": 219,
+   "PUSH25": -37,
+   "PUSH28": 535,
+   "PUSH29": 1600,
+   "PUSH30": 640,
+   "PUSH31": 420,
+   "PUSH32": 6619,
+   "PUSH4": -1551,
+   "PUSH8": -5,
+   "SHL": -6729,
+   "SHR": 221,
+   "SUB": 255,
+   "SWAP1": -2117,
+   "SWAP10": -272,
+   "SWAP11": -121,
+   "SWAP12": -182,
+   "SWAP13": 57,
+   "SWAP14": -35,
+   "SWAP15": -37,
+   "SWAP16": -35,
+   "SWAP2": -3309,
+   "SWAP3": -430,
+   "SWAP4": 176,
+   "SWAP5": -46,
+   "SWAP6": -1003,
+   "SWAP7": 636,
+   "SWAP8": 503,
+   "SWAP9": -130
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2293,
+   2293
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 86
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 104
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13696,
+   13696
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   101476,
+   101476
+  ],
+  "ok": true
+ },
+ "xmss_n6_demo90n2": {
+  "gas": [
+   8525555,
+   8284442,
+   -241113
+  ],
+  "keccak_count": [
+   3690,
+   3690
+  ],
+  "keccak_bytes": [
+   278111,
+   278111
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 3644
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 3644
+   }
+  ],
+  "op_delta": {
+   "ADD": -1527,
+   "AND": -1583,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 373,
+   "DUP10": 1887,
+   "DUP11": -1396,
+   "DUP12": -811,
+   "DUP13": 1211,
+   "DUP14": -189,
+   "DUP15": 844,
+   "DUP16": -1013,
+   "DUP2": 3199,
+   "DUP3": -1120,
+   "DUP4": -1156,
+   "DUP5": -2203,
+   "DUP6": -1557,
+   "DUP7": -1326,
+   "DUP8": 1040,
+   "DUP9": -182,
+   "EQ": -124,
+   "GT": 194,
+   "ISZERO": -1972,
+   "JUMP": -2157,
+   "JUMPDEST": -2704,
+   "JUMPI": -2113,
+   "LT": -240,
+   "MLOAD": -13701,
+   "MSTORE": -388,
+   "MUL": 187,
+   "NOT": -8140,
+   "OR": -126,
+   "POP": -947,
+   "PUSH0": -838,
+   "PUSH1": -3295,
+   "PUSH12": -738,
+   "PUSH14": 230,
+   "PUSH15": -46,
+   "PUSH17": -3131,
+   "PUSH19": -463,
+   "PUSH2": -19079,
+   "PUSH20": -38,
+   "PUSH24": 219,
+   "PUSH25": -46,
+   "PUSH28": 929,
+   "PUSH29": 1636,
+   "PUSH30": 784,
+   "PUSH31": 458,
+   "PUSH32": 9577,
+   "PUSH4": -2100,
+   "PUSH8": -5,
+   "SHL": -7362,
+   "SHR": 219,
+   "SUB": 253,
+   "SWAP1": -3816,
+   "SWAP10": -390,
+   "SWAP11": -139,
+   "SWAP12": -361,
+   "SWAP13": 57,
+   "SWAP14": -44,
+   "SWAP15": -46,
+   "SWAP16": -44,
+   "SWAP2": -5632,
+   "SWAP3": -2499,
+   "SWAP4": -660,
+   "SWAP5": 184,
+   "SWAP6": -1386,
+   "SWAP7": 967,
+   "SWAP8": 505,
+   "SWAP9": -105
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   3421,
+   3421
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 124
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 142
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13696,
+   13696
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   150628,
+   150628
+  ],
+  "ok": true
+ },
+ "GroupedLogupKeccakPow28T6": {
+  "gas": [
+   6605156,
+   6425668,
+   -179488
+  ],
+  "keccak_count": [
+   2386,
+   2386
+  ],
+  "keccak_bytes": [
+   184188,
+   184188
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2340
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2340
+   }
+  ],
+  "op_delta": {
+   "ADD": -1068,
+   "AND": -1533,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 215,
+   "DUP10": 1340,
+   "DUP11": -525,
+   "DUP12": -603,
+   "DUP13": 693,
+   "DUP14": -193,
+   "DUP15": 504,
+   "DUP16": -417,
+   "DUP2": 519,
+   "DUP3": -1534,
+   "DUP4": 312,
+   "DUP5": -904,
+   "DUP6": -1343,
+   "DUP7": -28,
+   "DUP8": 1135,
+   "DUP9": -917,
+   "EQ": -124,
+   "GT": 71,
+   "ISZERO": -1849,
+   "JUMP": -1664,
+   "JUMPDEST": -2088,
+   "JUMPI": -1867,
+   "LT": -117,
+   "MLOAD": -9448,
+   "MSTORE": -388,
+   "MUL": 187,
+   "NOT": -5285,
+   "OR": -126,
+   "POP": -649,
+   "PUSH0": -829,
+   "PUSH1": -4672,
+   "PUSH12": -754,
+   "PUSH14": 230,
+   "PUSH15": -37,
+   "PUSH17": -3104,
+   "PUSH19": -426,
+   "PUSH2": -13023,
+   "PUSH20": -44,
+   "PUSH24": 219,
+   "PUSH25": -37,
+   "PUSH28": 535,
+   "PUSH29": 1616,
+   "PUSH30": 640,
+   "PUSH31": 421,
+   "PUSH32": 6618,
+   "PUSH4": -1553,
+   "PUSH8": -5,
+   "SHL": -6760,
+   "SHR": 219,
+   "SUB": 253,
+   "SWAP1": -2114,
+   "SWAP10": -272,
+   "SWAP11": -121,
+   "SWAP12": -165,
+   "SWAP13": 57,
+   "SWAP14": -35,
+   "SWAP15": -37,
+   "SWAP16": -35,
+   "SWAP2": -3242,
+   "SWAP3": -393,
+   "SWAP4": 211,
+   "SWAP5": -29,
+   "SWAP6": -1026,
+   "SWAP7": 644,
+   "SWAP8": 504,
+   "SWAP9": -109
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2293,
+   2293
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 86
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 104
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13728,
+   13728
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   101956,
+   101956
+  ],
+  "ok": true
+ },
+ "xmss_terminal": {
+  "gas": [
+   7393124,
+   7188387,
+   -204737
+  ],
+  "keccak_count": [
+   2900,
+   2900
+  ],
+  "keccak_bytes": [
+   221771,
+   221771
+  ],
+  "keccak_sequence_equal": true,
+  "keccak_by_contract": [
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2854
+   },
+   {
+    "LeanVmExecutionClaims": 40,
+    "LeanVmGroupedTerminalVerifier": 6,
+    "LeanVmWhirRounds": 2854
+   }
+  ],
+  "op_delta": {
+   "ADD": -1243,
+   "AND": -1544,
+   "CALLDATACOPY": -5,
+   "CALLDATALOAD": 13,
+   "CALLDATASIZE": -5,
+   "DIV": -123,
+   "DUP1": 261,
+   "DUP10": 1559,
+   "DUP11": -904,
+   "DUP12": -700,
+   "DUP13": 916,
+   "DUP14": -181,
+   "DUP15": 634,
+   "DUP16": -682,
+   "DUP2": 1639,
+   "DUP3": -1423,
+   "DUP4": -229,
+   "DUP5": -1412,
+   "DUP6": -1352,
+   "DUP7": -594,
+   "DUP8": 1040,
+   "DUP9": -577,
+   "EQ": -124,
+   "GT": 126,
+   "ISZERO": -1904,
+   "JUMP": -1880,
+   "JUMPDEST": -2368,
+   "JUMPI": -1977,
+   "LT": -172,
+   "MLOAD": -11346,
+   "MSTORE": -388,
+   "MUL": 196,
+   "NOT": -6370,
+   "OR": -126,
+   "POP": -789,
+   "PUSH0": -827,
+   "PUSH1": -3884,
+   "PUSH12": -743,
+   "PUSH14": 230,
+   "PUSH15": -41,
+   "PUSH17": -3099,
+   "PUSH19": -442,
+   "PUSH2": -15648,
+   "PUSH20": -38,
+   "PUSH24": 219,
+   "PUSH25": -41,
+   "PUSH28": 714,
+   "PUSH29": 1613,
+   "PUSH30": 704,
+   "PUSH31": 437,
+   "PUSH32": 7747,
+   "PUSH4": -1791,
+   "PUSH8": -5,
+   "SHL": -6974,
+   "SHR": 228,
+   "SUB": 262,
+   "SWAP1": -2795,
+   "SWAP10": -326,
+   "SWAP11": -129,
+   "SWAP12": -254,
+   "SWAP13": 57,
+   "SWAP14": -39,
+   "SWAP15": -41,
+   "SWAP16": -39,
+   "SWAP2": -4152,
+   "SWAP3": -1259,
+   "SWAP4": -126,
+   "SWAP5": 52,
+   "SWAP6": -1150,
+   "SWAP7": 762,
+   "SWAP8": 474,
+   "SWAP9": -120
+  },
+  "field_ops_equal": true,
+  "alg_calldataload_equal": true,
+  "alg_calldataload_total": [
+   2797,
+   2797
+  ],
+  "other_calldataload": [
+   {
+    "LeanVmGroupedTerminalVerifier": 157,
+    "LeanVmExecutionClaims": 296,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 103
+   },
+   {
+    "LeanVmGroupedTerminalVerifier": 146,
+    "LeanVmExecutionClaims": 302,
+    "LeanVmConstraints": 5,
+    "LeanVmWhirRounds": 121
+   }
+  ],
+  "claimed_equal": true,
+  "claimed_buffer_len": [
+   [
+    32
+   ],
+   [
+    32
+   ]
+  ],
+  "claimed_return_bytes": [
+   13696,
+   13696
+  ],
+  "whir_input_equal": true,
+  "whir_buffer_len": [
+   [
+    256
+   ],
+   [
+    256
+   ]
+  ],
+  "whir_output_equal": true,
+  "constraints_input_identical_bytes": true,
+  "constraints_output_equal": true,
+  "claims_input_bytes": [
+   121668,
+   121668
+  ],
+  "ok": true
+ }
+}

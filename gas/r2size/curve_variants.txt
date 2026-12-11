@@ -1,0 +1,35 @@
+C inl/out-r2/w1_200 GroupedLogupKeccakPow28T6 6964949 20086, 22284, 15802, 23159
+C inl/out-r2/w1_200 xmss_terminal 7893294 20086, 22284, 15802, 23159
+C inl/out-r2/w1_500 GroupedLogupKeccakPow28T6 6960773 20086, 22281, 15802, 23159
+C inl/out-r2/w1_500 xmss_terminal 7889118 20086, 22281, 15802, 23159
+W inl/out-r2/w1_1200 GroupedLogupKeccakPow28T6 6967720 20086, 23486, 15802, 23860
+W inl/out-r2/w1_1200 xmss_terminal 7891547 20086, 23486, 15802, 23860
+W inl/out-r2/w1_1500 GroupedLogupKeccakPow28T6 6966847 20086, 23486, 15802, 23956
+W inl/out-r2/w1_1500 xmss_terminal 7890575 20086, 23486, 15802, 23956
+W p1/out-r2/w1_1000 GroupedLogupKeccakPow28T6 6973021 20086, 23486, 15802, 23290
+W p1/out-r2/w1_1000 xmss_terminal 7898558 20086, 23486, 15802, 23290
+W p1/out-r2/w1_1500 GroupedLogupKeccakPow28T6 6971326 20086, 23486, 15802, 23303
+W p1/out-r2/w1_1500 xmss_terminal 7896458 20086, 23486, 15802, 23303
+W p1/out-r2/w1_2000 GroupedLogupKeccakPow28T6 6966597 20086, 23486, 15802, 24366
+W p1/out-r2/w1_2000 xmss_terminal 7895086 20086, 23486, 15802, 24366
+W p2/out-r2/w1_1000 GroupedLogupKeccakPow28T6 6980468 20086, 23486, 15802, 23138
+W p2/out-r2/w1_1000 xmss_terminal 7904157 20086, 23486, 15802, 23138
+W p2/out-r2/w1_1500 GroupedLogupKeccakPow28T6 6978524 20086, 23486, 15802, 23037
+W p2/out-r2/w1_1500 xmss_terminal 7902114 20086, 23486, 15802, 23037
+W p2/out-r2/w1_2000 GroupedLogupKeccakPow28T6 6973795 20086, 23486, 15802, 24100
+W p2/out-r2/w1_2000 xmss_terminal 7900742 20086, 23486, 15802, 24100
+w1_600 {'Gro': 17537, 'Con': 22336, 'Exe': 14626, 'Whi': 20460}
+w1_700 {'Gro': 17537, 'Con': 23409, 'Exe': 14626, 'Whi': 21793}
+w1_800 {'Gro': 17949, 'Con': 23705, 'Exe': 14626, 'Whi': 21862}
+w1_900 {'Gro': 18154, 'Con': 24060, 'Exe': 14801, 'Whi': 22044}
+w1_1100 {'Gro': 18154, 'Con': 25819, 'Exe': 14801, 'Whi': 23338}
+C inl/out-r2/w1_600 GroupedLogupKeccakPow28T6 6959699 20086, 22336, 15802, 23159
+C inl/out-r2/w1_600 xmss_terminal 7888044 20086, 22336, 15802, 23159
+C inl/out-r2/w1_700 GroupedLogupKeccakPow28T6 6949829 20086, 23409, 15802, 23159
+C inl/out-r2/w1_700 xmss_terminal 7878174 20086, 23409, 15802, 23159
+C inl/out-r2/w1_800 GroupedLogupKeccakPow28T6 6949856 20086, 23705, 15802, 23159
+C inl/out-r2/w1_800 xmss_terminal 7878201 20086, 23705, 15802, 23159
+C inl/out-r2/w1_900 GroupedLogupKeccakPow28T6 6947942 20086, 24060, 15802, 23159
+C inl/out-r2/w1_900 xmss_terminal 7876293 20086, 24060, 15802, 23159
+W inl/out-r2/w1_1100 GroupedLogupKeccakPow28T6 6968020 20086, 23486, 15802, 23338
+W inl/out-r2/w1_1100 xmss_terminal 7891847 20086, 23486, 15802, 23338
