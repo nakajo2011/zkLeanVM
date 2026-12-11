@@ -14,7 +14,8 @@ chg=$(git diff --name-only --diff-filter=MDRT "$BASE" -- $FROZEN; git diff --nam
 if [ -n "$chg" ]; then echo "{\"stage\":\"integrity\",\"ok\":false,\"changed\":\"$(echo $chg)\"}"; exit 1; fi
 echo '{"stage":"integrity","ok":true}'
 exec docker compose -f docker-compose.gas.yml run --rm -T gas '
-out=$(forge test --offline --threads 4 --fuzz-runs 256 2>&1)
+# The gas limit is raised because some audit suites run thousands of cases inside one test.
+out=$(forge test --offline --threads 4 --fuzz-runs 256 --gas-limit 9000000000000000000 2>&1)
 line=$(echo "$out" | grep "test suites" | tail -1)
 passed=$(echo "$line" | sed -n "s/.*: \([0-9]*\) tests passed, \([0-9]*\) failed.*/\1/p"); failed=$(echo "$line" | sed -n "s/.*: \([0-9]*\) tests passed, \([0-9]*\) failed.*/\2/p")
 if [ "${failed:-1}" != 0 ] || [ "${passed:-0}" -lt 46 ]; then echo "$out" | grep -E "FAIL|Error|error" | head -20; echo "{\"stage\":\"tests\",\"ok\":false,\"passed\":\"$passed\",\"failed\":\"$failed\"}"; exit 1; fi

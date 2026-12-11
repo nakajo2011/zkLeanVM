@@ -105,15 +105,10 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
         }
     }
 
-    function oracleCount() internal view returns (uint256) {
-        return vm.envOr("R3AUDIT_FULL", uint256(0)) == 0 ? 300 : 1500;
-    }
-
     function testOracleAuthorShapes() external {
         setUpOracle();
         uint256 accepted;
-        // 1500 shapes need `--gas-limit 9e18` (R3AUDIT_FULL=1 in gas/r3audit/run.sh); 300 by default.
-        for (uint256 seed; seed < oracleCount(); ++seed) {
+        for (uint256 seed; seed < 1500; ++seed) {
             uint256 r = rnd(seed, 0);
             uint256 pointLen = r % 4 == 0 ? (r >> 8) % 24 : (r >> 8) % 12;
             uint256 m = freePointer();
@@ -122,7 +117,7 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
             if (oracleCase(in_)) ++accepted;
             release(m);
         }
-        assertGt(accepted, (oracleCount() * 4) / 15, "too few accepted");
+        assertGt(accepted, 400, "too few accepted");
     }
 
     function testOracleRealistic() external {
@@ -138,14 +133,13 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
     function testOracleAdversarial() external {
         setUpOracle();
         uint256 accepted;
-        // 1500 shapes need `--gas-limit 9e18` (R3AUDIT_FULL=1 in gas/r3audit/run.sh); 300 by default.
-        for (uint256 seed; seed < oracleCount(); ++seed) {
+        for (uint256 seed; seed < 1500; ++seed) {
             uint256 m = freePointer();
             WInput memory in_ = adv(seed, true);
             if (oracleCase(in_)) ++accepted;
             release(m);
         }
-        assertGt(accepted, (oracleCount() * 14) / 15, "adversarial well-formed shapes must be accepted");
+        assertGt(accepted, 1400, "adversarial well-formed shapes must be accepted");
     }
 
     // ------------------------------------------------------------ adversarial generator
@@ -292,9 +286,6 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
     // ------------------------------------------------------------ bulk differential
 
     function bulk(uint256 lo, uint256 hi) internal view {
-        // Full 10k-shape shards need `--gas-limit 9e18` (gas/r3audit/run.sh sets R3AUDIT_FULL=1);
-        // the default suite runs the first 300 shapes of each shard.
-        if (vm.envOr("R3AUDIT_FULL", uint256(0)) == 0) hi = lo + 300;
         uint256 accepted;
         for (uint256 seed = lo; seed < hi; ++seed) {
             uint256 m = freePointer();
@@ -306,9 +297,6 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
     }
 
     function bulkAuthor(uint256 lo, uint256 hi) internal view {
-        // Full 10k-shape shards need `--gas-limit 9e18` (gas/r3audit/run.sh sets R3AUDIT_FULL=1);
-        // the default suite runs the first 300 shapes of each shard.
-        if (vm.envOr("R3AUDIT_FULL", uint256(0)) == 0) hi = lo + 300;
         for (uint256 seed = lo; seed < hi; ++seed) {
             uint256 r = rnd(seed, 0);
             uint256 pointLen = r % 4 == 0 ? (r >> 8) % 24 : (r >> 8) % 12;
