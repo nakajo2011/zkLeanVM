@@ -817,6 +817,8 @@ library LeanVmWhir {
         uint256[8] gammaSquares;
         SharedCommon[] common;
         uint256 commonCount;
+        // Head of a list of suffix-weight tables, one per depth (see suffixTable).
+        uint256 suffixTables;
     }
 
     /// @dev Statement points are immutable. Pointer equality permits reuse without
@@ -892,6 +894,39 @@ library LeanVmWhir {
         }
     }
 
+    /// @dev The suffix-weight table of `depth` for Weight.rangeSumFrom. Its entries are
+    /// functions of (point, depth, k, gammaSquares) only. One context serves one
+    /// evaluateThreeGroupWeights call: its point array is never written and its gammaSquares
+    /// are fixed before the first group, so keying by depth alone is exact. A list node is
+    /// [next, depth, filled, ONE, w1..w7]; the table is the node from `filled` on. w_k is
+    /// read only after it is written (k <= filled), so the fresh words need no clearing.
+    function suffixTable(SharedWeights memory context, uint256 depth)
+        private
+        pure
+        returns (uint256[9] memory table)
+    {
+        uint256 node = context.suffixTables;
+        assembly ("memory-safe") {
+            for {} node { node := mload(node) } {
+                if eq(mload(add(node, 32)), depth) { break }
+            }
+        }
+        if (node == 0) {
+            uint256 head = context.suffixTables;
+            uint256 one = ONE;
+            assembly ("memory-safe") {
+                node := mload(0x40)
+                mstore(0x40, add(node, 352))
+                mstore(node, head)
+                mstore(add(node, 32), depth)
+                mstore(add(node, 64), 0)
+                mstore(add(node, 96), one)
+            }
+            context.suffixTables = node;
+        }
+        assembly ("memory-safe") { table := add(node, 64) }
+    }
+
     function groupWeightShared(
         Statement[] memory statements,
         uint256 gamma,
@@ -916,28 +951,46 @@ library LeanVmWhir {
                 }
             }
             if (consecutive) {
-                inner = Weight.rangeSum(
+                // rangeSumFrom returns runningGamma * inner and runningGamma * gamma^count.
+                uint256 nextGamma;
+                (inner, nextGamma) = Weight.rangeSumFrom(
                     context.selectorCache,
                     point,
                     statement.selectors[0],
                     count,
                     depth,
-                    context.gammaSquares
+                    context.gammaSquares,
+                    suffixTable(context, depth),
+                    runningGamma
                 );
+                contribution =
+                    EF.mulAdd(inner, sharedCommon(statement, point, context), contribution);
+                runningGamma = nextGamma;
+                continue;
             } else if (interleavedSelectors(statement.selectors)) {
                 inner = interleavedWeight(context, point, statement.selectors[0], depth);
-            } else {
-                for (uint256 j = count; j != 0; --j) {
+            } else if (count != 0) {
+                // Horner from inner = 0: its first step mulAdd(0, gamma, s) is s itself, since
+                // selector values are canonical with zero low bits (ONE or reduced products).
+                inner = Weight.selector(
+                    context.selectorCache, point, statement.selectors[count - 1], depth
+                );
+                for (uint256 j = count - 1; j != 0; --j) {
                     inner = EF.mulAdd(inner, gamma, Weight.selector(
                             context.selectorCache, point, statement.selectors[j - 1], depth
                         ));
                 }
             }
-            contribution = EF.mulAdd(
-                runningGamma,
-                Packed.mul(inner, sharedCommon(statement, point, context)),
-                contribution
-            );
+            {
+                // A product with ONE is the other operand: inner (0, a selector, a Horner sum or
+                // a product) and common (ONE, eq products, nextAndEq's canonical sum) are all
+                // canonical with zero low bits.
+                uint256 common = sharedCommon(statement, point, context);
+                uint256 weighted = inner == ONE
+                    ? common
+                    : (common == ONE ? inner : Packed.mul(inner, common));
+                contribution = EF.mulAdd(runningGamma, weighted, contribution);
+            }
             // count < 256 (required above), so k <= 7 < gammaSquares.length.
             unchecked {
                 uint256[8] memory squares = context.gammaSquares;
@@ -991,7 +1044,8 @@ library LeanVmWhir {
             contribution = EF.mulAdd(
                 thetaPower, groupWeightShared(groups[group], gamma, point, context), contribution
             );
-            thetaPower = Packed.mul(thetaPower, theta);
+            // The power after the last group is never used.
+            if (group != 2) thetaPower = Packed.mul(thetaPower, theta);
         }
     }
 
