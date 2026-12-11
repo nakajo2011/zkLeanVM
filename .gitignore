@@ -2,3 +2,8 @@
 .deployer-key
 target
 .claude
+out/
+out-deploy/
+cache/
+cache-deploy/
+__pycache__/

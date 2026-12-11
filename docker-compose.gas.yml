@@ -1,0 +1,11 @@
+# Gas-optimization harness container. Usage (from any worktree root):
+#   docker compose -f docker-compose.gas.yml run --rm gas <command>
+services:
+  gas:
+    build: { context: gas/harness, dockerfile: Dockerfile }
+    image: zkleanvm-gas:1
+    user: "1000:1000"
+    network_mode: none
+    volumes: [ ".:/work" ]
+    working_dir: /work/verifier
+    entrypoint: ["sh", "-c"]
