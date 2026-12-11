@@ -1,0 +1,30 @@
+full w700 GroupedLogupKeccakPow28T6 {"tx_gas": 6944686, {"V": 20086, "C": 24060, "E": 16021, "W": 22085}
+full w700 xmss_terminal {"tx_gas": 7869703, {"V": 20086, "C": 24060, "E": 16021, "W": 22085}
+full w800 GroupedLogupKeccakPow28T6 {"tx_gas": 6940846, {"V": 20086, "C": 24060, "E": 16021, "W": 22154}
+full w800 xmss_terminal {"tx_gas": 7865479, {"V": 20086, "C": 24060, "E": 16021, "W": 22154}
+full w900 GroupedLogupKeccakPow28T6 {"tx_gas": 6940303, {"V": 20086, "C": 24060, "E": 16021, "W": 22336}
+full w900 xmss_terminal {"tx_gas": 7864747, {"V": 20086, "C": 24060, "E": 16021, "W": 22336}
+p1 w1000 GroupedLogupKeccakPow28T6 {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25005, "E": 16721, "W": 23290}, "deploy": "failed"}
+p1 w1000 xmss_terminal {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25005, "E": 16721, "W": 23290}, "deploy": "failed"}
+p1 w1500 GroupedLogupKeccakPow28T6 {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25005, "E": 16721, "W": 23303}, "deploy": "failed"}
+p1 w1500 xmss_terminal {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25005, "E": 16721, "W": 23303}, "deploy": "failed"}
+p1 w2000 GroupedLogupKeccakPow28T6 {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25005, "E": 16721, "W": 24366}, "deploy": "failed"}
+p1 w2000 xmss_terminal {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25005, "E": 16721, "W": 24366}, "deploy": "failed"}
+p2 w1000 GroupedLogupKeccakPow28T6 {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25516, "E": 16721, "W": 23138}, "deploy": "failed"}
+p2 w1000 xmss_terminal {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25516, "E": 16721, "W": 23138}, "deploy": "failed"}
+p2 w1500 GroupedLogupKeccakPow28T6 {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25516, "E": 16721, "W": 23037}, "deploy": "failed"}
+p2 w1500 xmss_terminal {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25516, "E": 16721, "W": 23037}, "deploy": "failed"}
+p2 w2000 GroupedLogupKeccakPow28T6 {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25516, "E": 16721, "W": 24100}, "deploy": "failed"}
+p2 w2000 xmss_terminal {"tx_gas": null, "runtime_bytes": {"V": 20086, "C": 25516, "E": 16721, "W": 24100}, "deploy": "failed"}
+W p1/out-r2/cand_w1000 GroupedLogupKeccakPow28T6 6942352 20086, 24060, 16021, 23290
+W p1/out-r2/cand_w1000 xmss_terminal 7867894 20086, 24060, 16021, 23290
+W p1/out-r2/cand_w1500 GroupedLogupKeccakPow28T6 6940657 20086, 24060, 16021, 23303
+W p1/out-r2/cand_w1500 xmss_terminal 7865794 20086, 24060, 16021, 23303
+W p1/out-r2/cand_w2000 GroupedLogupKeccakPow28T6 6935928 20086, 24060, 16021, 24366
+W p1/out-r2/cand_w2000 xmss_terminal 7864422 20086, 24060, 16021, 24366
+W p2/out-r2/cand_w1000 GroupedLogupKeccakPow28T6 6949799 20086, 24060, 16021, 23138
+W p2/out-r2/cand_w1000 xmss_terminal 7873493 20086, 24060, 16021, 23138
+W p2/out-r2/cand_w1500 GroupedLogupKeccakPow28T6 6947855 20086, 24060, 16021, 23037
+W p2/out-r2/cand_w1500 xmss_terminal 7871450 20086, 24060, 16021, 23037
+W p2/out-r2/cand_w2000 GroupedLogupKeccakPow28T6 6943126 20086, 24060, 16021, 24100
+W p2/out-r2/cand_w2000 xmss_terminal 7870078 20086, 24060, 16021, 24100

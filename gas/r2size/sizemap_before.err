@@ -1,0 +1,10 @@
+ Container r2-size-gas-run-7fa3d20cfdfc Creating 
+ Container r2-size-gas-run-7fa3d20cfdfc Created 
+# testdata/leanvm_terminal/GroupedLogupKeccakPow28T6/calldata.bin: status 0x1, 1,625,350 steps
+# testdata/xmss_terminal/calldata.bin: status 0x1, 1,815,412 steps
+# ../gas/holdout/step_upstream100zk/calldata.bin: status 0x1, 1,626,142 steps
+# ../gas/holdout/xmss_n12_demo90n3g24/calldata.bin: status 0x1, 1,869,962 steps
+# ../gas/holdout/xmss_n1_demo90n3/calldata.bin: status 0x1, 1,813,617 steps
+# ../gas/holdout/xmss_n3_upstream100zk/calldata.bin: status 0x1, 1,622,432 steps
+# ../gas/holdout/xmss_n5_upstream100/calldata.bin: status 0x1, 1,619,508 steps
+# ../gas/holdout/xmss_n6_demo90n2/calldata.bin: status 0x1, 2,072,785 steps

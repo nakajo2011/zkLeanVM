@@ -7,8 +7,7 @@ import { LeanVmPackedPolynomial as PackedPoly } from "./LeanVmPackedPolynomial.s
 import { LeanVmWhir as Whir } from "./LeanVmWhir.sol";
 import { LeanVmGroupedLogUp as Grouped } from "./LeanVmGroupedLogUp.sol";
 import { LeanVmTwoCommitmentExecution as Core } from "./LeanVmTwoCommitmentExecution.sol";
-import { LeanVmConstraints } from "./LeanVmConstraints.sol";
-import { LeanVmWhirRounds } from "./LeanVmWhirRounds.sol";
+import { ILeanVmConstraints, ILeanVmWhirRounds } from "./ILeanVmCallees.sol";
 import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev Experimental grouped LogUp execution mode. The mode observation binds the
@@ -167,13 +166,13 @@ library LeanVmGroupedExecution {
     /// copying each array whole (the canonical ABI encoding, as solc would write it). The buffer
     /// lies past the free memory pointer and is not kept. Bubbles a revert.
     function evaluate(
-        LeanVmConstraints constraints,
+        ILeanVmConstraints constraints,
         Grouped.Layout memory l,
         Grouped.Claims memory claims,
         Grouped.Challenges memory c,
         uint256[] memory point
     ) internal view returns (uint256 result) {
-        bytes4 selector = LeanVmConstraints.evaluate.selector;
+        bytes4 selector = ILeanVmConstraints.evaluate.selector;
         assembly ("memory-safe") {
             // Appends array `a` (length word and elements) at `at`; returns the next free byte.
             function put(at, a) -> next {
@@ -237,7 +236,7 @@ library LeanVmGroupedExecution {
         uint256 publicMemoryOffset,
         Core.TwoCommitmentConfig memory fixedConfig,
         Core.FixedProgramClaims memory fixedClaims,
-        LeanVmConstraints constraints
+        ILeanVmConstraints constraints
     ) internal view returns (Claimed memory claimed) {
         require(publicMemory.length != 0, "PUBLIC_MEMORY_EMPTY");
         Core.validateTwoCommitmentConfig(config, fixedConfig);
@@ -326,7 +325,7 @@ library LeanVmGroupedExecution {
         Core.TwoCommitmentConfig memory fixedConfig,
         Core.FixedProgramClaims memory fixedClaims,
         Claimed memory claimed,
-        LeanVmWhirRounds rounds
+        ILeanVmWhirRounds rounds
     ) internal view {
         Whir.Statement[][3] memory groups = buildStatements(
             claimed.layout,
