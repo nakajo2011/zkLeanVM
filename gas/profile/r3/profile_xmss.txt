@@ -1,0 +1,55 @@
+1,609,306 steps, 5,559,452 gas traced, 108,750 gas on memory-spilled variable accesses
+     total          own code   helper glue   field arithmetic (glue and field arithmetic are charged to the function that ran last)
+   508,568   9.1%    401,446    107,122          0  spill       0  LeanVmWhirArithmetic.sol:evaluateBaseEq
+   350,897   6.3%     56,878      3,792    290,227  spill       0  LeanVmPolynomial.sol:hornerFrom
+   334,548   6.0%    321,783     12,765          0  spill      78  LeanVmMerkle.sol:_openCanonicalThree
+   295,681   5.3%     73,440      9,683    212,558  spill   3,474  LeanVmUnchecked.sol:at
+   253,472   4.6%     48,313     18,837    186,322  spill  16,950  LeanVmWhir.sol:groupWeightShared
+   241,310   4.3%    230,033     11,277          0  spill     606  LeanVmAirLinear.sol:partialRounds
+   234,110   4.2%    227,837      6,273          0  spill       0  LeanVmWhirFolding.sol:_evaluateFinalRow16
+   231,588   4.2%    231,588          0          0  spill       0  LeanVmWhirFolding.sol:_fold
+   192,727   3.5%    188,149      4,578          0  spill       0  LeanVmMerkle.sol:_openCanonicalBatch
+   134,482   2.4%    117,301     17,181          0  spill      30  LeanVmTranscript.sol:readExtension
+   126,899   2.3%     77,570    -59,218    108,547  spill      90  KoalaBearExt5Shared.sol:add
+   109,023   2.0%    101,815      7,208          0  spill      60  LeanVmAirLinear.sol:fullRoundPair
+   106,548   1.9%     16,354     10,344     79,850  spill   2,940  LeanVmGroupedLogUp.sol:section
+   102,982   1.9%     90,941     12,041          0  spill      42  LeanVmMerkle.sol:_sortedUnique
+   102,043   1.8%     97,513      4,530          0  spill      18  LeanVmPolynomial.sol:hornerBaseAllEqual
+    98,354   1.8%     48,786    -31,858     81,426  spill       0  KoalaBearExt5Shared.sol:sub
+    95,990   1.7%     10,175      5,735     80,080  spill       0  LeanVmPackedPolynomial.sol:eqPolynomial
+    92,310   1.7%     90,828      1,482          0  spill       0  LeanVmWhir.sol:powBaseMany
+    90,226   1.6%      5,976     10,824     73,426  spill     492  LeanVmAir.sol:extensionConstraints
+    86,958   1.6%     18,655     24,396     43,907  spill   6,048  LeanVmWhir.sol:stirThreeCommitments
+    79,965   1.4%     78,888      1,077          0  spill      18  LeanVmMerkle.sol:_hashRows
+    77,300   1.4%      3,412      5,074     68,814  spill       0  LeanVmPolynomial.sol:nextAndEq
+    66,591   1.2%     66,377        214          0  spill       0  KeccakChallenger.sol:sampleExt5Packed
+    63,163   1.1%     19,385      5,806     37,972  spill   5,556  LeanVmWhirWeight.sol:rangeSum
+    60,302   1.1%     60,166        136          0  spill     126  LeanVmGroupedTerminalVerifier.sol:claimProof
+    58,800   1.1%     23,064      5,932     29,804  spill     648  LeanVmUnchecked.sol:put
+    56,126   1.0%     44,480      1,366     10,280  spill       0  LeanVmPackedPolynomial.sol:evaluateBaseHypercube
+    54,077   1.0%     30,987     18,215      4,875  spill       0  LeanVmWhirWeight.sol:selector
+    53,743   1.0%     23,399     27,966      2,378  spill       0  LeanVmGroupedLogUp.sol:fractions
+    49,004   0.9%     12,978     29,078      6,948  spill     864  LeanVmAir.sol:poseidonConstraints
+    47,985   0.9%      5,028      2,260     40,697  spill       0  LeanVmWhir.sol:evaluateContinuationWeights
+    46,940   0.8%      2,943     43,997          0  spill      60  LeanVmGroupedExecution.sol:open
+    45,757   0.8%     44,665      1,092          0  spill   1,536  LeanVmAirLinear.sol:_transform
+    40,480   0.7%      2,618      4,935     32,927  spill     270  LeanVmAir.sol:executionConstraints
+    39,214   0.7%      6,152        617     32,445  spill      12  LeanVmPolynomial.sol:coefficients
+    38,304   0.7%      1,404        756     36,144  spill       0  LeanVmWhirWeight.sol:_get8
+    38,243   0.7%     15,133     23,110          0  spill       0  LeanVmWhir.sol:sharedCommon
+    30,467   0.5%     20,115     10,352          0  spill       0  LeanVmPolynomial.sol:sumcheck
+    30,451   0.5%     30,245        172         34  spill       0  KeccakChallenger.sol:observeBaseArray
+    28,890   0.5%     15,795     11,610      1,485  spill       0  LeanVmTwoCommitmentExecution.sol:matchPublicMemoryExtension
+by contract (of which the calls it makes, beyond what the callee spends): LeanVmWhirRounds 2,602,529 (0), LeanVmConstraints 1,173,387 (0), LeanVmGroupedTerminalVerifier 1,136,527 (5,200), LeanVmExecutionClaims 647,009 (2,600)
+field arithmetic and helpers by themselves:
+   702,530  12.6%  KoalaBearExt5.sol:_mulPacked
+   471,587   8.5%  KoalaBearExt5.sol:mulAdd
+   229,748   4.1%  LeanVmWhirRounds.sol:<file scope>
+   196,399   3.5%  LeanVmGroupedTerminalVerifier.sol:<file scope>
+   158,175   2.8%  KoalaBearPackedField.sol:eq
+   112,390   2.0%  -:<generated>
+   106,604   1.9%  LeanVmExecutionClaims.sol:<file scope>
+    71,361   1.3%  LeanVmConstraints.sol:<file scope>
+    60,882   1.1%  LeanVmGroupedLogUp.sol:<file scope>
+    31,727   0.6%  KoalaBearExt5.sol:_squarePacked
+    26,507   0.5%  KoalaBearExt5.sol:mul

@@ -1,0 +1,31 @@
+KERNEL ('LeanVmConstraints', 'mul') 4
+KERNEL ('LeanVmConstraints', 'mulBase') 38
+KERNEL ('LeanVmGroupedTerminalVerifier', 'mulAdd') 376
+KERNEL ('LeanVmWhirRounds', 'mulAdd') 244
+   259 GroupedTermi mulAdd       LeanVmPolynomial.sol:73 hornerFrom `EF.mulAdd(acc, x, value);         }         return acc;     }      fun`
+    98 WhirRounds   mulAdd       LeanVmPolynomial.sol:73 hornerFrom `EF.mulAdd(acc, x, value);         }         return acc;     }      fun`
+    63 WhirRounds   mulAdd       LeanVmPolynomial.sol:249 coefficients `EF.mulAdd(high, x, low);                 assembly ("memory-safe") {   `
+    52 WhirRounds   mulAdd       LeanVmWhir.sol:666 evaluateContinuationWeights `EF.mulAdd(contribution, constraints.gamma, w);             }         }`
+    40 GroupedTermi mulAdd       LeanVmWhirWeight.sol:123 rangeSum `EF.mulAdd(gammaPower, weight, sum);                 gammaPower = Packe`
+    33 GroupedTermi mulAdd       LeanVmPolynomial.sol:216 nextAndEq `EF.mulAdd(equality, yOnly, Packed.mul(xOnly, out));             equali`
+    25 WhirRounds   mulAdd       LeanVmWhir.sol:1335 stirThreeCommitments `EF.mulAdd(                 lambdaSquared, helper, EF.add(primary, Pack`
+    19 GroupedTermi mulAdd       LeanVmWhir.sol:936 groupWeightShared `EF.mulAdd(                 runningGamma,                 Packed.mul(in`
+    18 Constraints  mulBase      LeanVmAir.sol:65 executionConstraints `flat[18].mulBase(2).sub(flat[18].square());         uint256 flagDeref `
+     9 GroupedTermi mulAdd       LeanVmWhir.sol:1285 initializeThreeCommitments `EF.mulAdd(scalars[j], value, combined);             }             init`
+     8 GroupedTermi mulAdd       LeanVmWhir.sol:931 groupWeightShared `EF.mulAdd(inner, gamma, Weight.selector(                             c`
+     4 Constraints  mulBase      LeanVmAir.sol:112 extensionConstraints `flat[0].mulBase(4).add(flat[3].mulBase(8)).add(flat[4].mulBase(16))   `
+     4 Constraints  mulBase      LeanVmAir.sol:112 extensionConstraints `flat[3].mulBase(8)).add(flat[4].mulBase(16))             .add(flat[5].`
+     4 Constraints  mul          LeanVmAir.sol:247 poseidonConstraints `i < 4 ? difference : gateLo.mul(difference));             _zero(e, gat`
+     3 WhirRounds   mulAdd       LeanVmWhir.sol:173 combineContinuation `EF.mulAdd(constraints.gamma, out, target);     }      /// @dev base^ex`
+     3 WhirRounds   mulAdd       LeanVmWhir.sol:673 evaluateContinuationWeights `EF.mulAdd(contribution, constraints.gamma, w);         }         contr`
+     3 GroupedTermi mulAdd       LeanVmWhir.sol:1287 initializeThreeCommitments `EF.mulAdd(thetaPower, combined, initial.target);             thetaPowe`
+     3 GroupedTermi mulAdd       LeanVmWhir.sol:991 evaluateThreeGroupWeights `EF.mulAdd(                 thetaPower, groupWeightShared(groups[group]`
+     2 Constraints  mulBase      LeanVmAir.sol:66 executionConstraints `flat[18].mul(flat[18].sub(ONE)).mulBase(1_065_353_217);         uint25`
+     2 Constraints  mulBase      LeanVmAir.sol:112 extensionConstraints `flat[4].mulBase(16))             .add(flat[5].mulBase(32)).add(flat[2]`
+     2 Constraints  mulBase      LeanVmAir.sol:113 extensionConstraints `flat[5].mulBase(32)).add(flat[2].mulBase(64));         _bus(          `
+     2 Constraints  mulBase      LeanVmAir.sol:113 extensionConstraints `flat[2].mulBase(64));         _bus(             e,             betaEq,`
+     2 Constraints  mulBase      LeanVmAir.sol:197 poseidonConstraints `flat[5].mul(flat[6]).mulBase(16));         uint256 notLeft = ONE.sub(f`
+     1 Constraints  mulBase      LeanVmAir.sol:199 poseidonConstraints `notLeft.mulBase(4));         _bus(e, betaEq, flat[0], domain, nuA, fla`
+     1 Constraints  mulBase      LeanVmGroupedLogUp.sol:195 virtualBus `ONE.sub(f[5]).mulBase(4)), f[1], f[2], domain, beta);         }     } `
+     1 GroupedTermi mulAdd       LeanVmWhir.sol:1277 initializeThreeCommitments `EF.mulAdd(thetaPower, oodAnswers[i], initial.target);             thet`
+     1 GroupedTermi mulAdd       LeanVmWhir.sol:1479 finishThreeCommitments `EF.mulAdd(                 thetaPower,                 statementCommon`

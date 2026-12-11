@@ -1,0 +1,770 @@
+TOTAL ('LeanVmConstraints', 'alloc', False) 63
+TOTAL ('LeanVmConstraints', 'alloc', True) 52
+TOTAL ('LeanVmConstraints', 'bounds', False) 11
+TOTAL ('LeanVmConstraints', 'bounds', True) 1071
+TOTAL ('LeanVmConstraints', 'overflow', False) 487
+TOTAL ('LeanVmConstraints', 'overflow', True) 200
+TOTAL ('LeanVmExecutionClaims', 'alloc', False) 99
+TOTAL ('LeanVmExecutionClaims', 'alloc', True) 53
+TOTAL ('LeanVmExecutionClaims', 'bounds', False) 47
+TOTAL ('LeanVmExecutionClaims', 'bounds', True) 370
+TOTAL ('LeanVmExecutionClaims', 'overflow', False) 161
+TOTAL ('LeanVmExecutionClaims', 'overflow', True) 155
+TOTAL ('LeanVmGroupedTerminalVerifier', 'alloc', False) 279
+TOTAL ('LeanVmGroupedTerminalVerifier', 'alloc', True) 62
+TOTAL ('LeanVmGroupedTerminalVerifier', 'bounds', True) 441
+TOTAL ('LeanVmGroupedTerminalVerifier', 'overflow', False) 137
+TOTAL ('LeanVmGroupedTerminalVerifier', 'overflow', True) 572
+TOTAL ('LeanVmWhirRounds', 'alloc', False) 109
+TOTAL ('LeanVmWhirRounds', 'alloc', True) 83
+TOTAL ('LeanVmWhirRounds', 'bounds', False) 1
+TOTAL ('LeanVmWhirRounds', 'bounds', True) 482
+TOTAL ('LeanVmWhirRounds', 'div0', False) 1
+TOTAL ('LeanVmWhirRounds', 'overflow', False) 560
+TOTAL ('LeanVmWhirRounds', 'overflow', True) 168
+   228 GroupedTermina overflow helper@13058 LeanVmWhir.sol:914 `first + j`
+   135 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    93 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    85 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    69 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    65 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    56 GroupedTermina overflow helper@16099 LeanVmWhirWeight.sol:55 `--depth`
+    53 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    52 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    52 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    50 Constraints    bounds   helper@16337 LeanVmGroupedLogUp.sol:258 `c.betaEq[1]`
+    50 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:258 `c.betaEq[0]`
+    50 Constraints    bounds   helper@16504 LeanVmGroupedLogUp.sol:258 `c.betaEq[15]`
+    47 GroupedTermina overflow helper@13058 LeanVmWhirWeight.sol:49 `(uint256(1) << cached) + (index >> (count - cached))`
+    47 GroupedTermina overflow helper@13085 LeanVmWhirWeight.sol:49 `count - cached`
+    45 ExecutionClaim overflow helper@8503  LeanVmExecutionClaims.sol:32 `++i`
+    43 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    43 ExecutionClaim bounds   inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    40 Constraints    overflow helper@16541 LeanVmGroupedLogUp.sol:145 `start + k`
+    40 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:145 `values[start + k - 1]`
+    40 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+    39 Constraints    overflow helper@2724  KoalaBearExt5Shared.sol:11 `assembly ("memory-safe") {             // solc never inlines`
+    37 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:309 `indices[i] = state.sampleIndex(height)`
+    37 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:331 `leafOffsets[i]`
+    37 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:330 `queries.values[i] =                     foldLeaf(openings, l`
+    36 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    36 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    32 Constraints    overflow helper@16541 LeanVmAir.sol:220 `26 + r * 16 + i`
+    32 Constraints    bounds   helper@16521 LeanVmAir.sol:220 `flat[26 + r * 16 + i]`
+    32 Constraints    bounds   helper@16989 LeanVmAir.sol:221 `state[i]`
+    32 Constraints    bounds   helper@16989 LeanVmAir.sol:222 `state[i] = post`
+    32 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    32 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    32 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    30 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:131 `point[i]`
+    30 Constraints    overflow helper@16229 LeanVmGroupedLogUp.sol:131 `point.length - i`
+    30 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+    28 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1451 `folding[i]`
+    27 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    27 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    27 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    27 WhirRounds     overflow helper@8408  LeanVmTranscript.sol:108 `start + ((fieldCount + 7) & ~uint256(7)) * 4`
+    27 WhirRounds     overflow helper@8408  KeccakChallenger.sol:30 `oldLen + len`
+    27 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    26 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    26 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    26 Constraints    alloc    helper@16554 LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    26 Constraints    alloc    helper@16554 LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    25 ExecutionClaim bounds   helper@8342  LeanVmTranscript.sol:50 `values[i] = sample(state)`
+    25 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1330 `primaryOffset + offset`
+    25 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1332 `secondaryOffset + offset`
+    25 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1334 `helperOffset + offset`
+    25 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1311 `indices[i] = state.sampleIndex(height)`
+    25 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1328 `rowNumbers[i]`
+    25 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1335 `queries.values[i] = EF.mulAdd(                 lambdaSquared`
+    25 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    24 ExecutionClaim alloc    helper@7898  LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    24 ExecutionClaim alloc    helper@7898  LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    23 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1452 `folding[i]`
+    23 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1452 `folding[i][j]`
+    23 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1452 `reduced.point[written++] = folding[i][j]`
+    23 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    22 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:969 `groups[group]`
+    22 ExecutionClaim overflow helper@8261  LeanVmTranscript.sol:108 `start + ((fieldCount + 7) & ~uint256(7)) * 4`
+    22 ExecutionClaim overflow helper@8261  KeccakChallenger.sol:30 `oldLen + len`
+    22 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:296 `claims.sparkPoint[i]`
+    22 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:228 `claims.sparkPoint[i]`
+    22 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    22 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    22 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    22 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+    21 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:302 `claims.liftPoint[i]`
+    21 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:243 `claims.liftPoint[i]`
+    21 WhirRounds     bounds   helper@8498  LeanVmWhirArithmetic.sol:19 `point[offset + 2 * i]`
+    21 WhirRounds     bounds   helper@8498  LeanVmWhirArithmetic.sol:20 `point[offset + 2 * i + 1]`
+    21 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    21 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    21 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    21 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    21 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    20 Constraints    bounds   helper@16521 LeanVmAir.sol:233 `flat[58 + r]`
+    20 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    20 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+    19 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:542 `statements[i]`
+    19 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:575 `statements[i - 1]`
+    19 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:970 `groups[group][i]`
+    19 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:903 `statements[i]`
+    19 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:848 `context.common[index]`
+    19 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:970 `groups[group]`
+    19 GroupedTermina overflow helper@13085 LeanVmWhir.sol:550 `variables - statement.point.length`
+    19 GroupedTermina overflow helper@13085 LeanVmWhir.sol:906 `point.length - statement.point.length`
+    19 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    19 GroupedTermina overflow helper@16099 LeanVmWhir.sol:574 `--i`
+    17 ExecutionClaim bounds   helper@8313  LeanVmPolynomial.sol:153 `coefficients[0]`
+    17 ExecutionClaim bounds   helper@8342  LeanVmPolynomial.sol:161 `point[i] = state.sample()`
+    17 ExecutionClaim bounds   helper@8342  LeanVmPolynomial.sol:162 `point[i]`
+    17 WhirRounds     bounds   helper@8421  LeanVmPolynomial.sol:153 `coefficients[0]`
+    17 WhirRounds     bounds   helper@8498  LeanVmPolynomial.sol:161 `point[i] = state.sample()`
+    17 WhirRounds     bounds   helper@8498  LeanVmPolynomial.sol:162 `point[i]`
+    16 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:218 `f[2 * i + 1]`
+    16 Constraints    bounds   helper@16521 LeanVmAir.sol:215 `flat[10 + i]`
+    16 Constraints    bounds   helper@16521 LeanVmAir.sol:237 `flat[78 + i]`
+    16 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:247 `f[9 + i]`
+    16 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:256 `f[77 + i]`
+    16 Constraints    bounds   helper@16353 LeanVmGroupedLogUp.sol:255 `f[2]`
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    16 Constraints    bounds   helper@16989 LeanVmAir.sol:215 `state[i] = flat[10 + i]`
+    16 Constraints    bounds   helper@16989 LeanVmAir.sol:226 `state[i]`
+    16 Constraints    bounds   helper@16989 LeanVmAir.sol:226 `state[i] = state[i].add(E.fromBase(_constant(constants, C.SP`
+    16 Constraints    bounds   helper@16989 LeanVmAir.sol:238 `state[i]`
+    16 Constraints    bounds   helper@16989 LeanVmAir.sol:239 `state[i] = post`
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    16 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+    16 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    15 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1270 `initial.oodStatements[i] =                 dense(variables, `
+    15 Constraints    overflow helper@16541 LeanVmGroupedLogUp.sol:244 `14 + section * 5 + k`
+    15 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:243 `f[section == 0 ? 6 : (section == 1 ? 7 : 13)]`
+    15 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:244 `f[14 + section * 5 + k]`
+    15 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+    15 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    15 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    14 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:94 `point[j]`
+    14 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:94 `fixedPoint[j] = point[j]`
+    13 GroupedTermina overflow helper@13085 LeanVmWhir.sol:975 `point.length - statement.point.length`
+    12 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:845 `context.common[index]`
+    12 GroupedTermina overflow helper@13071 LeanVmWhir.sol:846 `++context.commonCount`
+    12 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:232 `c.betaEq[k]`
+    12 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:232 `f[8 + k]`
+    12 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    11 GroupedTermina bounds   helper@12927 LeanVmWhir.sol:922 `statement.selectors[0]`
+    11 GroupedTermina overflow helper@13085 LeanVmWhir.sol:685 `point.length - statement.point.length`
+    11 GroupedTermina overflow helper@13085 LeanVmWhirWeight.sol:100 `limit - first`
+    10 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+    10 GroupedTermina overflow helper@13058 LeanVmGroupedExecution.sol:39 `start + (count - 1)`
+    10 Constraints    bounds   helper@16212 LeanVmAir.sol:360 `result[i] = product[i]`
+    10 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:143 `values[start + 4]`
+    10 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    10 Constraints    bounds   inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+    10 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:92 `out.order[i]`
+    10 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:93 `out.order[j]`
+    10 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:94 `out.heights[b]`
+    10 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:94 `out.heights[a]`
+    10 ExecutionClaim bounds   helper@8392  LeanVmGroupedExecution.sol:291 `claims.values[kind] = state.readExtension(transcript, Groupe`
+     9 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:1285 `scalars[j]`
+     9 Constraints    overflow helper@16229 LeanVmGroupedLogUp.sol:341 `point.length - h`
+     9 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     8 GroupedTermina bounds   helper@12927 LeanVmWhir.sol:870 `selectors[0]`
+     8 GroupedTermina bounds   helper@12927 LeanVmWhir.sol:870 `selectors[0]`
+     8 GroupedTermina overflow helper@13058 LeanVmWhir.sol:870 `selectors[0] + i`
+     8 GroupedTermina overflow helper@13058 LeanVmWhir.sol:870 `selectors[0] + 8 + i`
+     8 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:77 `selectors[2 * j] = j`
+     8 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:78 `selectors[2 * j + 1] = 8 + j`
+     8 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:86 `values[2 * j]`
+     8 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:86 `instructions[j] = values[2 * j]`
+     8 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:87 `values[2 * j + 1]`
+     8 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:87 `acc[j] = values[2 * j + 1]`
+     8 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:932 `statement.selectors[j - 1]`
+     8 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:870 `selectors[2 * i]`
+     8 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:870 `selectors[2 * i + 1]`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow helper@16099 LeanVmWhir.sol:930 `--j`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     8 Constraints    overflow helper@16541 LeanVmPolynomial.sol:17 `start + length`
+     8 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:214 `f[2 * i]`
+     8 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:216 `f[2 * i]`
+     8 Constraints    bounds   helper@16521 LeanVmAir.sol:246 `flat[10 + i]`
+     8 Constraints    bounds   helper@16521 LeanVmAir.sol:246 `flat[94 + i]`
+     8 Constraints    bounds   helper@16521 LeanVmAir.sol:248 `flat[102 + i]`
+     8 Constraints    bounds   helper@16337 LeanVmGroupedLogUp.sol:214 `c.betaEq[1]`
+     8 Constraints    bounds   helper@16337 LeanVmGroupedLogUp.sol:252 `f[1]`
+     8 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:214 `c.betaEq[0]`
+     8 Constraints    bounds   helper@16504 LeanVmGroupedLogUp.sol:215 `c.betaEq[15]`
+     8 Constraints    bounds   helper@16504 LeanVmGroupedLogUp.sol:216 `c.betaEq[15]`
+     8 Constraints    bounds   helper@16487 LeanVmGroupedLogUp.sol:216 `c.betaEq[12]`
+     8 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     8 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     8 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     8 Constraints    bounds   helper@16989 LeanVmAir.sol:246 `state[i]`
+     8 Constraints    bounds   helper@16989 LeanVmAir.sol:248 `state[8 + i]`
+     8 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     8 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     8 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     8 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     8 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     8 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     8 ExecutionClaim bounds   helper@8362  LeanVmExecutionClaims.sol:65 `capacity[i]`
+     8 ExecutionClaim bounds   helper@8362  LeanVmExecutionClaims.sol:71 `proof.applicationRoot[i]`
+     8 ExecutionClaim bounds   helper@8362  LeanVmExecutionClaims.sol:72 `proof.applicationRoot[i]`
+     8 ExecutionClaim bounds   helper@8362  LeanVmGroupedExecution.sol:272 `fixedConfig.expectedSecondaryRoot[i]`
+     8 ExecutionClaim bounds   helper@8362  LeanVmGroupedExecution.sol:300 `publicInput[i]`
+     8 ExecutionClaim bounds   helper@8342  LeanVmGroupedExecution.sol:272 `root[i] = fixedConfig.expectedSecondaryRoot[i]`
+     8 ExecutionClaim bounds   helper@8342  LeanVmGroupedExecution.sol:300 `publicValues[i] = publicInput[i]`
+     8 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     8 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     8 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     7 GroupedTermina overflow helper@13058 LeanVmPolynomial.sol:17 `start + length`
+     7 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     7 GroupedTermina bounds   helper@15950 LeanVmWhir.sol:988 `context.gammaSquares[k - 1]`
+     7 GroupedTermina bounds   helper@15950 LeanVmWhir.sol:988 `context.gammaSquares[k - 1]`
+     7 GroupedTermina bounds   helper@15950 LeanVmWhir.sol:987 `context.gammaSquares[k] =                 Packed.mul(context`
+     7 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:94 `out.heights[a]`
+     7 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:94 `out.heights[b]`
+     6 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1284 `crossValues[at++]`
+     6 GroupedTermina overflow helper@13071 LeanVmWhir.sol:1284 `at++`
+     6 Constraints    bounds   helper@16337 LeanVmAir.sol:309 `betaEq[1]`
+     6 Constraints    bounds   helper@16353 LeanVmAir.sol:309 `betaEq[2]`
+     6 Constraints    bounds   helper@16504 LeanVmAir.sol:309 `betaEq[15]`
+     6 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     6 WhirRounds     bounds   helper@8421  LeanVmPolynomial.sol:153 `coefficients[0]`
+     6 WhirRounds     bounds   helper@8498  LeanVmPolynomial.sol:161 `point[i] = state.sample()`
+     6 WhirRounds     bounds   helper@8498  LeanVmPolynomial.sol:162 `point[i]`
+     6 WhirRounds     bounds   helper@8498  LeanVmPolynomial.sol:235 `point[i]`
+     6 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     5 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     5 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:70 `l.order[i]`
+     5 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:71 `l.heights[kind]`
+     5 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:72 `claims.points[kind]`
+     5 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:73 `claims.values[kind]`
+     5 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:109 `l.helperOffsets[kind]`
+     5 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:106 `groups[2][i] = Whir.Statement(                 n,           `
+     5 Constraints    bounds   helper@16212 LeanVmGroupedLogUp.sol:335 `l.order[i]`
+     5 Constraints    bounds   helper@16212 LeanVmGroupedLogUp.sol:336 `l.heights[kind]`
+     5 Constraints    bounds   helper@16212 LeanVmGroupedLogUp.sol:338 `claims.points[kind]`
+     5 Constraints    bounds   helper@16212 LeanVmGroupedLogUp.sol:338 `claims.values[kind]`
+     5 Constraints    bounds   helper@16212 LeanVmGroupedLogUp.sol:345 `claims.points[kind]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:134 `a[k] = k == 0 ? flat[14] : flat[14 + k].mul(isEe)`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:135 `b[k] = flat[19 + k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:136 `tail[k] = shift[8 + k].mul(notStart)`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:140 `a[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:140 `b[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:140 `tail[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:143 `product[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:143 `tail[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:147 `product[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:147 `a[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:147 `b[k]`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:147 `equality[k] = product[k].mulBase(2).sub(a[k]).sub(b[k])`
+     5 Constraints    bounds   helper@16212 LeanVmAir.sol:153 `eqProduct[k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:135 `flat[19 + k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:136 `shift[8 + k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:140 `flat[8 + k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:143 `flat[8 + k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:153 `flat[8 + k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:156 `flat[8 + k]`
+     5 Constraints    bounds   helper@16521 LeanVmAir.sol:156 `flat[24 + k]`
+     5 Constraints    bounds   helper@16337 LeanVmAir.sol:156 `flat[1]`
+     5 Constraints    bounds   helper@16369 LeanVmAir.sol:140 `flat[3]`
+     5 Constraints    bounds   helper@16275 LeanVmAir.sol:153 `flat[5]`
+     5 Constraints    overflow helper@16229 LeanVmGroupedLogUp.sol:340 `point.length - h`
+     5 Constraints    overflow helper@16229 LeanVmGroupedLogUp.sol:345 `c.equality.length - h`
+     5 Constraints    bounds   helper@16259 LeanVmAir.sol:143 `flat[4]`
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     5 ExecutionClaim overflow helper@8261  LeanVmGroupedLogUp.sol:109 `helperOffset += (5 * groups(kind)) << h`
+     5 ExecutionClaim overflow helper@8261  LeanVmGroupedLogUp.sol:58 `helperStart(kind) + 5 * groups(kind)`
+     5 ExecutionClaim overflow helper@8261  LeanVmPolynomial.sol:17 `start + length`
+     5 ExecutionClaim overflow helper@8379  LeanVmGroupedExecution.sol:292 `point.length - h`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:88 `out.order[i] = i`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:106 `out.order[i]`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:107 `out.heights[kind]`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:108 `out.helperOffsets[kind] = helperOffset`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedExecution.sol:289 `l.order[i]`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedExecution.sol:290 `l.heights[kind]`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedExecution.sol:291 `claims.values[kind] = state.readExtension(transcript, Groupe`
+     5 ExecutionClaim bounds   helper@8392  LeanVmGroupedExecution.sol:292 `claims.points[kind] = Poly.reverse(Poly.slice(point, point.l`
+     5 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     4 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     4 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     4 GroupedTermina bounds   helper@12927 LeanVmGroupedExecution.sol:49 `out[0] = value`
+     4 GroupedTermina overflow helper@13058 LeanVmGroupedExecution.sol:97 `h + j`
+     4 GroupedTermina overflow helper@13058 LeanVmWhir.sol:889 `depth - 4 + i`
+     4 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:97 `beta[j]`
+     4 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:97 `fixedPoint[h + j] = beta[j]`
+     4 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:889 `point[depth - 4 + i]`
+     4 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     4 GroupedTermina bounds   helper@15950 LeanVmWhir.sol:889 `context.gammaSquares[exponent]`
+     4 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     4 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     4 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:342 `point[padded]`
+     4 Constraints    bounds   helper@16521 LeanVmAir.sol:134 `flat[14 + k]`
+     4 Constraints    bounds   helper@16385 LeanVmGroupedLogUp.sol:246 `f[7]`
+     4 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     4 Constraints    bounds   helper@16307 LeanVmGroupedLogUp.sol:249 `f[8]`
+     4 Constraints    overflow helper@12859 LeanVmAir.sol:286 `function _zero(Evaluator memory e, uint256 value) private pu`
+     4 Constraints    overflow helper@12859 LeanVmAir.sol:286 `function _zero(Evaluator memory e, uint256 value) private pu`
+     4 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     4 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     4 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     4 ExecutionClaim alloc    helper@7898  LeanVmExecutionClaims.sol:15 `4096`
+     4 ExecutionClaim bounds   helper@8342  LeanVmTranscript.sol:50 `values[i] = sample(state)`
+     4 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     4 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     4 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 GroupedTermina bounds   helper@12927 LeanVmWhir.sol:101 `statement.values[0] = value`
+     3 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:116 `l.heights[kind]`
+     3 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:142 `claims.points[kind]`
+     3 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:144 `claims.values[kind]`
+     3 GroupedTermina overflow helper@10575 LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     3 GroupedTermina overflow helper@13058 LeanVmWhir.sol:968 `count += groups[group].length`
+     3 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     3 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:140 `groups[0][at++] = Whir.Statement(                 n,        `
+     3 GroupedTermina overflow helper@13071 LeanVmGroupedExecution.sol:140 `at++`
+     3 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     3 GroupedTermina bounds   helper@12890 LeanVmGroupedExecution.sol:117 `l.tableOffsets[table]`
+     3 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:1363 `groups[i]`
+     3 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:1254 `groups[i]`
+     3 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:1254 `diagonal[i] = statementValuesGammaSum(groups[i], initial.gam`
+     3 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:1284 `diagonal[i]`
+     3 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:968 `groups[group]`
+     3 GroupedTermina bounds   helper@12890 LeanVmWhir.sol:992 `groups[group]`
+     3 GroupedTermina overflow helper@13085 LeanVmWhir.sol:976 `point.length - statement.point.length`
+     3 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     3 Constraints    overflow helper@16541 LeanVmGroupedLogUp.sol:278 `n + 5 * groups(kind)`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:60 `flat[i == 2 ? 14 : 15]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:61 `flat[11 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:62 `flat[11 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:62 `flat[8 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:62 `flat[5 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:63 `flat[8 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:70 `flat[2 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmAir.sol:70 `flat[8 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:177 `f[i == 2 ? 14 : 15]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:178 `f[11 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:180 `f[11 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:180 `f[8 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:180 `f[5 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:180 `f[8 + i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:238 `f[i]`
+     3 Constraints    bounds   helper@16521 LeanVmGroupedLogUp.sol:239 `f[i + 3]`
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    bounds   helper@17006 LeanVmAir.sol:61 `nf[i] = ONE.sub(flat[11 + i]).sub(fpFlag)`
+     3 Constraints    bounds   helper@17006 LeanVmAir.sol:62 `nf[i]`
+     3 Constraints    bounds   helper@17006 LeanVmAir.sol:62 `nu[i] = flat[11 + i].mul(flat[8 + i]).add(nf[i].mul(flat[5 +`
+     3 Constraints    bounds   helper@17006 LeanVmAir.sol:70 `nf[i]`
+     3 Constraints    bounds   helper@17006 LeanVmGroupedLogUp.sol:179 `nu[i] =                     f[11 + i].mul(f[8 + i]).add(nf.m`
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    bounds   helper@16337 LeanVmAir.sol:63 `flat[1]`
+     3 Constraints    bounds   helper@16337 LeanVmAir.sol:70 `flat[1]`
+     3 Constraints    bounds   helper@16337 LeanVmGroupedLogUp.sol:180 `f[1]`
+     3 Constraints    bounds   helper@16324 LeanVmAir.sol:309 `betaEq[0]`
+     3 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:166 `beta[0]`
+     3 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:224 `nums[0] = numerator`
+     3 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:225 `dens[0] = c.gamma.sub(fp)`
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     3 ExecutionClaim overflow helper@8261  LeanVmTwoCommitmentExecution.sol:164 `sparkPrefixLength + padding`
+     3 ExecutionClaim overflow helper@8261  LeanVmGroupedLogUp.sol:112 `tableOffset += columns(kind - 2) << h`
+     3 ExecutionClaim overflow helper@8261  LeanVmGroupedLogUp.sol:58 `helperStart(kind) + 5 * groups(kind) + (kind < 2 ? 0 : shift`
+     3 ExecutionClaim bounds   helper@8313  LeanVmPackedPolynomial.sol:68 `out[0] = ONE`
+     3 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:166 `twoCommitment.secondaryStatementPointPrefixes[i]`
+     3 ExecutionClaim bounds   helper@8342  LeanVmGroupedLogUp.sol:81 `dimensions[table + 2]`
+     3 ExecutionClaim bounds   helper@8342  LeanVmTranscript.sol:50 `values[i] = sample(state)`
+     3 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:83 `out.heights[table + 2] = h`
+     3 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:96 `out.order[i] = b`
+     3 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:97 `out.order[j] = a`
+     3 ExecutionClaim overflow helper@5927  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     3 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 ExecutionClaim bounds   inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 ExecutionClaim overflow helper@5274  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     3 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     3 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     bounds   helper@8340  LeanVmWhir.sol:1387 `commitments[i]`
+     3 WhirRounds     bounds   helper@8340  LeanVmWhir.sol:1388 `roots[i]`
+     3 WhirRounds     bounds   helper@8340  LeanVmWhir.sol:1388 `commitments[i]`
+     3 WhirRounds     bounds   helper@8340  LeanVmWhir.sol:1304 `commitments[i]`
+     3 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1304 `params.variables + params.fold`
+     3 WhirRounds     overflow helper@8408  LeanVmMerkle.sol:153 `offset + tree * batchBytes`
+     3 WhirRounds     overflow helper@8408  LeanVmMerkle.sol:153 `frontier + 32 * (tree + 1)`
+     3 WhirRounds     overflow helper@8408  LeanVmWhir.sol:299 `params.variables + params.fold`
+     3 WhirRounds     overflow helper@8408  LeanVmMerkle.sol:392 `offset + unique * rowBytes`
+     3 WhirRounds     overflow helper@8408  LeanVmPolynomial.sol:17 `start + length`
+     3 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1464 `skipped += folding[i + 1].length`
+     3 WhirRounds     bounds   helper@8421  LeanVmWhir.sol:101 `statement.values[0] = value`
+     3 WhirRounds     bounds   helper@8421  LeanVmWhirFolding.sol:19 `point[0]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1398 `config.rounds[i]`
+     3 WhirRounds     bounds   helper@8498  LeanVmTranscript.sol:50 `values[i] = sample(state)`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:116 `points[i]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:116 `answers[i]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:116 `commitment.ood[i] = dense(variables, Poly.expand(points[i], `
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:116 `commitment.ood[i] = dense(variables, Poly.expand(points[i], `
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:156 `statements[i - 1]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1418 `(constraints[i], target) =                 combineContinuati`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1420 `constraints[i]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1421 `(folding[i + 1], target) =                 Poly.sumcheck(sta`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1462 `constraints[i]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:671 `constraints.statements[j - 1]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:672 `constraints.statements[j - 1]`
+     3 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1464 `folding[i + 1]`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     bounds   helper@8434  LeanVmWhirFolding.sol:19 `point[1]`
+     3 WhirRounds     bounds   helper@8450  LeanVmWhirFolding.sol:19 `point[2]`
+     3 WhirRounds     bounds   helper@8466  LeanVmWhirFolding.sol:19 `point[3]`
+     3 WhirRounds     overflow helper@8543  LeanVmWhir.sol:1460 `reduced.point.length - skipped`
+     3 WhirRounds     overflow helper@8543  LeanVmWhir.sol:685 `point.length - statement.point.length`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow helper@11053 LeanVmWhir.sol:155 `--i`
+     3 WhirRounds     overflow helper@11053 LeanVmWhir.sol:670 `--j`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     3 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     2 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     2 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     2 GroupedTermina bounds   helper@12927 LeanVmGroupedExecution.sol:66 `groups[0][0] = publicStatement`
+     2 GroupedTermina bounds   helper@12940 LeanVmGroupedExecution.sol:67 `groups[0][1] = regionStatement`
+     2 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:134 `claims.points[kind]`
+     2 GroupedTermina bounds   helper@12992 LeanVmGroupedExecution.sol:136 `claims.values[kind]`
+     2 GroupedTermina overflow helper@13058 LeanVmGroupedExecution.sol:39 `start + (count - 1)`
+     2 GroupedTermina overflow helper@13058 LeanVmGroupedExecution.sol:136 `count + 5 * Grouped.groups(kind)`
+     2 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:120 `groups[0][at++] = Whir.Statement(                         n,`
+     2 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:132 `groups[0][at++] = Whir.Statement(                     n,    `
+     2 GroupedTermina overflow helper@13071 LeanVmGroupedExecution.sol:120 `at++`
+     2 GroupedTermina overflow helper@13071 LeanVmGroupedExecution.sol:132 `at++`
+     2 GroupedTermina overflow helper@13085 LeanVmWhir.sol:852 `point.length - claimPoint.length`
+     2 Constraints    bounds   helper@16337 LeanVmAir.sol:81 `shift[1]`
+     2 Constraints    bounds   helper@16369 LeanVmAir.sol:206 `flat[3]`
+     2 Constraints    bounds   helper@16275 LeanVmGroupedLogUp.sol:189 `f[5]`
+     2 Constraints    overflow helper@16229 LeanVmAirLinear.sol:31 `constants.length / 4 - offset`
+     2 Constraints    bounds   helper@16385 LeanVmAir.sol:164 `flat[7]`
+     2 Constraints    overflow inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     2 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow helper@8503  LeanVmTwoCommitmentExecution.sol:223 `at++`
+     2 ExecutionClaim overflow helper@8261  KeccakChallenger.sol:115 `oldLen + appendLen`
+     2 ExecutionClaim overflow helper@8261  LeanVmGroupedLogUp.sol:58 `helperStart(kind) + 5 * groups(kind) + (kind < 2 ? 0 : shift`
+     2 ExecutionClaim overflow helper@8261  LeanVmPackedPolynomial.sol:66 `start + count`
+     2 ExecutionClaim bounds   helper@8313  LeanVmPackedPolynomial.sol:68 `out[0] = ONE`
+     2 ExecutionClaim bounds   helper@8313  LeanVmGroupedExecution.sol:49 `out[0] = value`
+     2 ExecutionClaim alloc    inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow helper@8379  LeanVmPackedPolynomial.sol:99 `point.length - highVars`
+     2 ExecutionClaim overflow helper@8379  LeanVmPackedPolynomial.sol:101 `point.length - highVars`
+     2 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:172 `twoCommitment.executionBytecodePointPrefix[i]`
+     2 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:223 `encoded[at++] = 0`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     2 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1415 `folding[i]`
+     1 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    helper@11969 LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina bounds   helper@12927 LeanVmGroupedExecution.sol:66 `groups[0][0] = publicStatement`
+     1 GroupedTermina bounds   helper@12927 LeanVmGroupedExecution.sol:156 `groups[1][0] = Whir.dense(n, spark, fixedClaims.sparkValue)`
+     1 GroupedTermina bounds   helper@12927 LeanVmWhir.sol:867 `selectors[0]`
+     1 GroupedTermina bounds   helper@12927 LeanVmWhir.sol:928 `statement.selectors[0]`
+     1 GroupedTermina bounds   helper@12940 LeanVmGroupedExecution.sol:67 `groups[0][1] = regionStatement`
+     1 GroupedTermina bounds   helper@12940 LeanVmGroupedExecution.sol:163 `groups[1][1] = Whir.dense(n, lift, fixedClaims.liftValue)`
+     1 GroupedTermina bounds   helper@12940 LeanVmWhirWeight.sol:26 `cache.nodes[1] = ONE | 1`
+     1 GroupedTermina overflow helper@10575 LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 GroupedTermina overflow helper@10575 LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 GroupedTermina overflow helper@13058 LeanVmGroupedExecution.sol:123 `l.tableOffsets[0] + (boundary == 0 ? 0 : (uint256(1) << h) -`
+     1 GroupedTermina overflow helper@13058 LeanVmGroupedExecution.sol:123 `l.tableOffsets[0] + (boundary == 0 ? 0 : (uint256(1) << h) -`
+     1 GroupedTermina overflow helper@13058 LeanVmTwoCommitmentExecution.sol:257 `length + point.length`
+     1 GroupedTermina overflow helper@13058 LeanVmTwoCommitmentExecution.sol:256 `start + length`
+     1 GroupedTermina overflow helper@13058 LeanVmTwoCommitmentExecution.sol:257 `length + point.length`
+     1 GroupedTermina overflow helper@13058 LeanVmTranscript.sol:108 `start + ((fieldCount + 7) & ~uint256(7)) * 4`
+     1 GroupedTermina overflow helper@13058 KeccakChallenger.sol:30 `oldLen + len`
+     1 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:80 `groups[0][at++] =                     Whir.Statement(n, poin`
+     1 GroupedTermina bounds   helper@12972 LeanVmGroupedExecution.sol:89 `groups[0][at++] = Whir.Statement(                     n, poi`
+     1 GroupedTermina bounds   helper@12972 LeanVmTranscript.sol:50 `values[i] = sample(state)`
+     1 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1271 `oodPoints[i]`
+     1 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1271 `oodAnswers[i]`
+     1 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1270 `initial.oodStatements[i] =                 dense(variables, `
+     1 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1277 `oodAnswers[i]`
+     1 GroupedTermina bounds   helper@12972 LeanVmWhir.sol:1481 `initial.oodStatements[i]`
+     1 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina alloc    inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow helper@13071 LeanVmGroupedExecution.sol:80 `at++`
+     1 GroupedTermina overflow helper@13071 LeanVmGroupedExecution.sol:89 `at++`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina bounds   helper@12956 LeanVmGroupedExecution.sol:102 `groups[1][2] = Whir.Statement(                     n, fixedP`
+     1 GroupedTermina bounds   helper@12956 LeanVmGroupedExecution.sol:102 `groups[1][2] = Whir.Statement(                     n, fixedP`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow helper@9856  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 GroupedTermina overflow helper@9856  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 GroupedTermina overflow inline       LeanVmGroupedTerminalVerifier.sol:11 `contract LeanVmGroupedTerminalVerifier {     /// @dev Two pa`
+     1 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     1 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     1 Constraints    overflow helper@2971  LeanVmGroupedLogUp.sol:41 `function columns(uint256 table) internal pure returns (uint2`
+     1 Constraints    overflow helper@2971  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 Constraints    overflow helper@2971  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:79 `shift[1]`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:81 `flat[1]`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:117 `flat[1]`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:124 `flat[1]`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:129 `shift[1]`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:150 `shift[1]`
+     1 Constraints    bounds   helper@16337 LeanVmGroupedLogUp.sol:187 `f[1]`
+     1 Constraints    bounds   helper@16337 LeanVmAir.sol:200 `flat[1]`
+     1 Constraints    bounds   helper@16337 LeanVmGroupedLogUp.sol:195 `f[1]`
+     1 Constraints    bounds   helper@16419 LeanVmAir.sol:65 `flat[18]`
+     1 Constraints    bounds   helper@16419 LeanVmAir.sol:65 `flat[18]`
+     1 Constraints    bounds   helper@16419 LeanVmAir.sol:66 `flat[18]`
+     1 Constraints    bounds   helper@16419 LeanVmAir.sol:66 `flat[18]`
+     1 Constraints    bounds   helper@16419 LeanVmGroupedLogUp.sol:182 `f[18]`
+     1 Constraints    bounds   helper@16419 LeanVmGroupedLogUp.sol:182 `f[18]`
+     1 Constraints    bounds   helper@16419 LeanVmGroupedLogUp.sol:183 `f[18]`
+     1 Constraints    bounds   helper@16419 LeanVmGroupedLogUp.sol:183 `f[18]`
+     1 Constraints    bounds   helper@16436 LeanVmAir.sol:67 `flat[16]`
+     1 Constraints    bounds   helper@16436 LeanVmAir.sol:73 `flat[16]`
+     1 Constraints    bounds   helper@16436 LeanVmGroupedLogUp.sol:184 `f[16]`
+     1 Constraints    bounds   helper@16453 LeanVmAir.sol:67 `flat[17]`
+     1 Constraints    bounds   helper@16453 LeanVmAir.sol:76 `flat[17]`
+     1 Constraints    bounds   helper@16453 LeanVmGroupedLogUp.sol:184 `f[17]`
+     1 Constraints    bounds   helper@16470 LeanVmAir.sol:68 `flat[19]`
+     1 Constraints    bounds   helper@16470 LeanVmGroupedLogUp.sol:185 `f[19]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:78 `shift[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:80 `shift[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:80 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:230 `f[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:112 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:123 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:128 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:159 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:159 `shift[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:163 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:188 `f[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:200 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmAir.sol:201 `flat[0]`
+     1 Constraints    bounds   helper@16324 LeanVmGroupedLogUp.sol:192 `f[0]`
+     1 Constraints    bounds   helper@16353 LeanVmAir.sol:113 `flat[2]`
+     1 Constraints    bounds   helper@16353 LeanVmAir.sol:158 `flat[2]`
+     1 Constraints    bounds   helper@16353 LeanVmAir.sol:158 `shift[2]`
+     1 Constraints    bounds   helper@16353 LeanVmAir.sol:165 `flat[2]`
+     1 Constraints    bounds   helper@16353 LeanVmGroupedLogUp.sol:189 `f[2]`
+     1 Constraints    bounds   helper@16353 LeanVmAir.sol:200 `flat[2]`
+     1 Constraints    bounds   helper@16353 LeanVmGroupedLogUp.sol:195 `f[2]`
+     1 Constraints    bounds   helper@16504 LeanVmGroupedLogUp.sol:230 `c.betaEq[15]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:74 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:112 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:117 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:125 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:160 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:160 `shift[3]`
+     1 Constraints    bounds   helper@16369 LeanVmGroupedLogUp.sol:187 `f[3]`
+     1 Constraints    bounds   helper@16369 LeanVmGroupedLogUp.sol:188 `f[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:202 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:208 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:243 `flat[3]`
+     1 Constraints    bounds   helper@16369 LeanVmAir.sol:244 `flat[3]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:74 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:113 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:117 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:127 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:162 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:162 `shift[5]`
+     1 Constraints    bounds   helper@16275 LeanVmGroupedLogUp.sol:187 `f[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:197 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:197 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:198 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:204 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmAir.sol:209 `flat[5]`
+     1 Constraints    bounds   helper@16275 LeanVmGroupedLogUp.sol:194 `f[5]`
+     1 Constraints    bounds   helper@16275 LeanVmGroupedLogUp.sol:195 `f[5]`
+     1 Constraints    bounds   helper@16242 LeanVmAir.sol:74 `flat[9]`
+     1 Constraints    bounds   helper@16242 LeanVmAir.sol:196 `flat[9]`
+     1 Constraints    bounds   helper@16242 LeanVmAir.sol:205 `flat[9]`
+     1 Constraints    bounds   helper@16242 LeanVmAir.sol:206 `flat[9]`
+     1 Constraints    bounds   helper@16242 LeanVmAir.sol:208 `flat[9]`
+     1 Constraints    bounds   helper@16242 LeanVmAir.sol:242 `flat[9]`
+     1 Constraints    bounds   helper@16242 LeanVmGroupedLogUp.sol:193 `f[9]`
+     1 Constraints    bounds   helper@16291 LeanVmAir.sol:75 `flat[6]`
+     1 Constraints    bounds   helper@16291 LeanVmAir.sol:119 `flat[6]`
+     1 Constraints    bounds   helper@16291 LeanVmAir.sol:163 `shift[6]`
+     1 Constraints    bounds   helper@16291 LeanVmAir.sol:163 `flat[6]`
+     1 Constraints    bounds   helper@16291 LeanVmGroupedLogUp.sol:190 `f[6]`
+     1 Constraints    bounds   helper@16291 LeanVmAir.sol:197 `flat[6]`
+     1 Constraints    bounds   helper@16291 LeanVmAir.sol:209 `flat[6]`
+     1 Constraints    bounds   helper@16291 LeanVmGroupedLogUp.sol:194 `f[6]`
+     1 Constraints    bounds   helper@16487 LeanVmGroupedLogUp.sol:230 `c.betaEq[12]`
+     1 Constraints    overflow helper@2724  KoalaBearExt5Shared.sol:11 `assembly ("memory-safe") {             // solc never inlines`
+     1 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:112 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:117 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:126 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:161 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:161 `shift[4]`
+     1 Constraints    bounds   helper@16259 LeanVmGroupedLogUp.sol:187 `f[4]`
+     1 Constraints    bounds   helper@16259 LeanVmGroupedLogUp.sol:188 `f[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:196 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:203 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:207 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:208 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmAir.sol:244 `flat[4]`
+     1 Constraints    bounds   helper@16259 LeanVmGroupedLogUp.sol:193 `f[4]`
+     1 Constraints    bounds   helper@16385 LeanVmAir.sol:120 `flat[7]`
+     1 Constraints    bounds   helper@16385 LeanVmAir.sol:164 `shift[7]`
+     1 Constraints    bounds   helper@16385 LeanVmGroupedLogUp.sol:190 `f[7]`
+     1 Constraints    bounds   helper@16385 LeanVmAir.sol:210 `flat[7]`
+     1 Constraints    bounds   helper@16402 LeanVmAir.sol:121 `flat[13]`
+     1 Constraints    bounds   helper@16402 LeanVmGroupedLogUp.sol:190 `f[13]`
+     1 Constraints    bounds   inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     1 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     1 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     1 Constraints    bounds   helper@16307 LeanVmAir.sol:199 `flat[8]`
+     1 Constraints    bounds   helper@16307 LeanVmGroupedLogUp.sol:195 `f[8]`
+     1 Constraints    alloc    inline       LeanVmConstraints.sol:9 `contract LeanVmConstraints {     /// @dev The arguments are `
+     1 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     1 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     1 Constraints    overflow inline       LeanVmGroupedLogUp.sol:15 `uint256(1) << 224`
+     1 ExecutionClaim overflow helper@8517  LeanVmExecutionClaims.sol:52 `flattenClaim(proof.sparkPoint, proof.sparkValue)`
+     1 ExecutionClaim overflow helper@8517  LeanVmExecutionClaims.sol:53 `flattenClaim(proof.liftPoint, proof.liftValue)`
+     1 ExecutionClaim alloc    helper@7898  LeanVmExecutionClaims.sol:15 `4096`
+     1 ExecutionClaim overflow helper@8503  LeanVmTwoCommitmentExecution.sol:230 `at++`
+     1 ExecutionClaim overflow helper@8503  LeanVmTwoCommitmentExecution.sol:233 `at++`
+     1 ExecutionClaim overflow helper@8503  LeanVmTwoCommitmentExecution.sol:234 `at++`
+     1 ExecutionClaim overflow helper@8503  LeanVmTwoCommitmentExecution.sol:235 `at++`
+     1 ExecutionClaim overflow helper@8503  LeanVmTwoCommitmentExecution.sol:245 `at++`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow helper@8261  LeanVmExecutionClaims.sol:54 `24 + spark.length + lift.length`
+     1 ExecutionClaim overflow helper@8261  LeanVmTwoCommitmentExecution.sol:142 `(uint256(1) << dimensions[0]) + (uint256(1) << dimensions[1]`
+     1 ExecutionClaim overflow helper@8261  LeanVmTwoCommitmentExecution.sol:142 `(uint256(1) << dimensions[0]) + (uint256(1) << dimensions[1]`
+     1 ExecutionClaim overflow helper@8261  LeanVmTwoCommitmentExecution.sol:159 `sparkPrefixLength + liftPrefixLength`
+     1 ExecutionClaim overflow helper@8261  KeccakChallenger.sol:1341 `oldLen + appendLen`
+     1 ExecutionClaim overflow helper@8261  LeanVmGroupedLogUp.sol:104 `(uint256(2) << out.memoryLog) + (uint256(1) << max(maximumTa`
+     1 ExecutionClaim bounds   helper@8313  LeanVmExecutionClaims.sol:55 `info[0] = 1_313_817_649`
+     1 ExecutionClaim bounds   helper@8313  LeanVmTwoCommitmentExecution.sol:215 `encoded[0] = 0x32574f31`
+     1 ExecutionClaim bounds   helper@8313  LeanVmGroupedExecution.sol:259 `dimensions[0]`
+     1 ExecutionClaim bounds   helper@8313  LeanVmGroupedExecution.sol:297 `claims.values[1][0]`
+     1 ExecutionClaim bounds   helper@8313  LeanVmWhir.sol:101 `statement.values[0] = value`
+     1 ExecutionClaim bounds   helper@8326  LeanVmExecutionClaims.sol:56 `info[1] = 2`
+     1 ExecutionClaim bounds   helper@8326  LeanVmTwoCommitmentExecution.sol:216 `encoded[1] = 2`
+     1 ExecutionClaim bounds   helper@8326  LeanVmGroupedLogUp.sol:70 `dimensions[1]`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow helper@8379  LeanVmTwoCommitmentExecution.sol:148 `variables - dimensions[0]`
+     1 ExecutionClaim overflow helper@8379  LeanVmTwoCommitmentExecution.sol:213 `variables - claims.sparkPoint.length`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:222 `encoded[at++] = 1`
+     1 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:230 `encoded[at++] = 0`
+     1 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:233 `encoded[at++] = variables`
+     1 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:234 `encoded[at++] = variables`
+     1 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:235 `encoded[at++] = 1`
+     1 ExecutionClaim bounds   helper@8342  LeanVmTwoCommitmentExecution.sol:245 `encoded[at++] = 0`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim bounds   inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim bounds   helper@8392  LeanVmGroupedLogUp.sol:101 `out.heights[out.order[0]]`
+     1 ExecutionClaim overflow helper@5927  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 ExecutionClaim overflow helper@5927  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow inline       LeanVmExecutionClaims.sol:14 `contract LeanVmExecutionClaims {     uint256 internal consta`
+     1 ExecutionClaim overflow helper@5274  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 ExecutionClaim overflow helper@5274  LeanVmGroupedLogUp.sol:49 `function groups(uint256 kind) internal pure returns (uint256`
+     1 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     alloc    inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     alloc    helper@8166  LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow helper@8408  LeanVmMerkle.sol:132 `unique * rowBytes + (internalNodes + 1 - unique) * 30`
+     1 WhirRounds     overflow helper@8408  LeanVmMerkle.sol:133 `offset + 3 * batchBytes`
+     1 WhirRounds     overflow helper@8408  LeanVmMerkle.sol:239 `offset + batchBytes`
+     1 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1322 `primaryOffset + batchBytes`
+     1 WhirRounds     overflow helper@8408  LeanVmWhir.sol:1323 `secondaryOffset + batchBytes`
+     1 WhirRounds     bounds   helper@8421  LeanVmWhir.sol:1393 `(folding[0], target) =             Poly.sumcheck(state, tran`
+     1 WhirRounds     bounds   helper@8421  LeanVmWhir.sol:1410 `folding[0]`
+     1 WhirRounds     bounds   helper@8421  LeanVmWhirFolding.sol:34 `point[0]`
+     1 WhirRounds     bounds   helper@8421  LeanVmWhir.sol:1457 `folding[0]`
+     1 WhirRounds     bounds   helper@8421  LeanVmPolynomial.sol:256 `work[0]`
+     1 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1435 `folding[config.rounds.length]`
+     1 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1443 `(folding[folding.length - 1], reduced.target) =             `
+     1 WhirRounds     bounds   helper@8498  LeanVmWhir.sol:1467 `folding[folding.length - 1]`
+     1 WhirRounds     div0     inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     bounds   helper@8434  LeanVmWhirFolding.sol:33 `point[1]`
+     1 WhirRounds     bounds   helper@8450  LeanVmWhirFolding.sol:33 `point[2]`
+     1 WhirRounds     bounds   helper@8466  LeanVmWhirFolding.sol:33 `point[3]`
+     1 WhirRounds     bounds   inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow helper@8543  LeanVmMerkle.sol:132 `internalNodes + 1 - unique`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
+     1 WhirRounds     overflow inline       LeanVmWhirRounds.sol:10 `contract LeanVmWhirRounds {     function verify(         byt`
