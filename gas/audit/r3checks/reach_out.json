@@ -1,0 +1,76 @@
+ Container r3audit-instr-gas-run-215c725d4cbd Creating 
+ Container r3audit-instr-gas-run-215c725d4cbd Created 
+{
+ "/work/verifier/../gas/holdout/step_upstream100zk/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3994,
+  "counts": {
+   "reject": 3987,
+   "accept": 7
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/../gas/holdout/xmss_n12_demo90n3g24/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3973,
+  "counts": {
+   "reject": 3969,
+   "accept": 4
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/../gas/holdout/xmss_n1_demo90n3/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3983,
+  "counts": {
+   "reject": 3980,
+   "accept": 3
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/../gas/holdout/xmss_n3_upstream100zk/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3997,
+  "counts": {
+   "reject": 3989,
+   "accept": 8
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/../gas/holdout/xmss_n5_upstream100/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3990,
+  "counts": {
+   "reject": 3983,
+   "accept": 7
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/../gas/holdout/xmss_n6_demo90n2/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3982,
+  "counts": {
+   "reject": 3979,
+   "accept": 3
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/testdata/leanvm_terminal/GroupedLogupKeccakPow28T6/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3994,
+  "counts": {
+   "reject": 3986,
+   "accept": 8
+  },
+  "marker_hits": []
+ },
+ "/work/verifier/testdata/xmss_terminal/calldata.bin": {
+  "valid": "accept",
+  "mutations": 3979,
+  "counts": {
+   "reject": 3974,
+   "accept": 5
+  },
+  "marker_hits": []
+ }
+}

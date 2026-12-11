@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+import { Test } from "forge-std/Test.sol";
+import { R3Mark } from "../../src/leanvm/R3Mark.sol";
+contract H { function f(uint256 v) external pure { uint256[] memory a = new uint256[](2); a[1] = v; R3Mark.all(a, 3); } }
+contract R3MarkTest is Test {
+    function testDetects() external {
+        H h = new H();
+        uint256 P = 2130706433;
+        uint256[5] memory bad = [P << 224, P << 96, uint256(1), (P - 1) << 224 | (uint256(0x80000000) << 128), uint256(0xffffffff) << 160];
+        for (uint256 i; i < 5; ++i) { (bool ok, bytes memory d) = address(h).staticcall(abi.encodeCall(H.f, (bad[i]))); assertFalse(ok); assertEq(uint256(bytes32(d)), (uint256(0xa0d18) << 236) | 3); }
+        (bool ok2,) = address(h).staticcall(abi.encodeCall(H.f, (((P - 1) << 224) | ((P - 1) << 96)))); assertTrue(ok2);
+    }
+}
