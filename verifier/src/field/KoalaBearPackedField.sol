@@ -21,75 +21,71 @@ library KoalaBearPackedField {
         return KoalaBearExt5.mul(a, b);
     }
 
+    /// @dev 1 - a - b + 2ab, lane by lane canonical. The product uses the even/odd split of
+    /// KoalaBearExt5._mulPacked (unreduced lanes m_i in [0, 2^67)). For canonical a and b,
+    /// s = (a >> 96) + (b >> 96) holds a_i + b_i <= 2p - 2 < 2^32 in each 32-bit lane, so
+    /// the packed sum has no carries between lanes (and the low 96 bits are ignored, as in
+    /// the product); o_i = (2*m_i + 2p + [i == 0] - s_i) mod p is then
+    /// the canonical value of 1 - a - b + 2ab and is nonnegative before the MOD.
     function eq(uint256 a, uint256 pointValue) internal pure returns (uint256 out) {
         assembly ("memory-safe") {
             let M := 0x7f000001
-            let mask := 0xffffffff
-
-            let low
-            let high
-            let c4
-            {
-                let a0 := shr(224, a)
-                let a1 := and(shr(192, a), mask)
-                let a2 := and(shr(160, a), mask)
-                let a3 := and(shr(128, a), mask)
-                let a4 := and(shr(96, a), mask)
-                let b0 := shr(224, pointValue)
-                let b1 := and(shr(192, pointValue), mask)
-                let b2 := and(shr(160, pointValue), mask)
-                let b3 := and(shr(128, pointValue), mask)
-                let b4 := and(shr(96, pointValue), mask)
-
-                let aLow := or(or(a0, shl(64, a1)), or(shl(128, a2), shl(192, a3)))
-                let bLow := or(or(b0, shl(64, b1)), or(shl(128, b2), shl(192, b3)))
-                // Four middle terms fit in the top lane; the fifth is added separately.
-                c4 := add(shr(192, mul(aLow, or(shr(64, bLow), shl(192, b4)))), mul(a4, b0))
-                // The low four coefficients in each order have at most four terms.
-                // Since 4 * (M - 1)^2 < 2^64, their 64-bit lanes cannot carry.
-                low := mul(aLow, bLow)
-                high := mul(
-                    or(or(a4, shl(64, a3)), or(shl(128, a2), shl(192, a1))),
-                    or(or(b4, shl(64, b3)), or(shl(128, b2), shl(192, b1)))
-                )
-            }
+            let mask := 0xffffffff00000000ffffffff00000000ffffffff
+            let ae := and(shr(96, a), mask)
+            let ao := and(shr(128, a), mask)
+            let be := and(shr(96, pointValue), mask)
+            let bo := and(shr(128, pointValue), mask)
+            let even := mul(ae, be)
+            let odd := mul(ao, bo)
+            let cross := add(mul(ae, bo), mul(ao, be))
+            let c0 := mul(shr(224, a), shr(224, pointValue))
             let laneMask := 0xffffffffffffffff
-            let c0 := and(low, laneMask)
-            let c1 := and(shr(64, low), laneMask)
-            let c2 := and(shr(128, low), laneMask)
-            let c3 := shr(192, low)
-            let c5 := shr(192, high)
-            let c6 := and(shr(128, high), laneMask)
-            let c7 := and(shr(64, high), laneMask)
-            let c8 := and(high, laneMask)
-            let bias := shl(40, M)
-            let m0 := add(add(c0, c5), sub(bias, c8))
-            let a0 := and(shr(224, a), 0xffffffff)
-            let b0 := and(shr(224, pointValue), 0xffffffff)
-            let m1 := add(c1, c6)
-            let a1 := and(shr(192, a), 0xffffffff)
-            let b1 := and(shr(192, pointValue), 0xffffffff)
-            let m2 := add(add(add(c2, sub(bias, c5)), c7), c8)
-            let a2 := and(shr(160, a), 0xffffffff)
-            let b2 := and(shr(160, pointValue), 0xffffffff)
-            let m3 := add(add(c3, sub(bias, c6)), c8)
-            let a3 := and(shr(128, a), 0xffffffff)
-            let b3 := and(shr(128, pointValue), 0xffffffff)
-            let m4 := add(c4, sub(bias, c7))
-            let a4 := and(shr(96, a), 0xffffffff)
-            let b4 := and(shr(96, pointValue), 0xffffffff)
-            let b := shl(2, M)
-            let o0 := mod(add(add(add(1, shl(1, m0)), b), sub(0, add(a0, b0))), M)
-            let o1 := mod(add(add(shl(1, m1), b), sub(0, add(a1, b1))), M)
-            let o2 := mod(add(add(shl(1, m2), b), sub(0, add(a2, b2))), M)
-            let o3 := mod(add(add(shl(1, m3), b), sub(0, add(a3, b3))), M)
-            let o4 := mod(add(add(shl(1, m4), b), sub(0, add(a4, b4))), M)
-
+            let c1 := shr(192, cross)
+            let c2 := add(shr(192, even), shr(128, odd))
+            let c3 := and(shr(128, cross), laneMask)
+            let c4 := add(and(shr(128, even), laneMask), and(shr(64, odd), laneMask))
+            let c5 := and(shr(64, cross), laneMask)
+            let c6 := and(add(shr(64, even), odd), laneMask)
+            let c7 := and(cross, laneMask)
+            let c8 := and(even, laneMask)
+            let bias := shl(35, M)
+            let s := add(shr(96, a), shr(96, pointValue))
+            let k := shl(1, M)
+            let m := 0xffffffff
             out := or(
-                or(or(shl(224, o0), shl(192, o1)), or(shl(160, o2), shl(128, o3))),
-                shl(96, o4)
+                or(
+                    or(
+                        shl(
+                            224,
+                            mod(
+                                sub(add(shl(1, add(add(c0, c5), sub(bias, c8))), add(k, 1)), shr(128, s)),
+                                M
+                            )
+                        ),
+                        shl(192, mod(sub(add(shl(1, add(c1, c6)), k), and(shr(96, s), m)), M))
+                    ),
+                    or(
+                        shl(
+                            160,
+                            mod(
+                                sub(
+                                    add(shl(1, add(add(add(c2, sub(bias, c5)), c7), c8)), k),
+                                    and(shr(64, s), m)
+                                ),
+                                M
+                            )
+                        ),
+                        shl(
+                            128,
+                            mod(
+                                sub(add(shl(1, add(add(c3, sub(bias, c6)), c8)), k), and(shr(32, s), m)),
+                                M
+                            )
+                        )
+                    )
+                ),
+                shl(96, mod(sub(add(shl(1, add(c4, sub(bias, c7))), k), and(s, m)), M))
             )
         }
-        return out;
     }
 }

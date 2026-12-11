@@ -2,6 +2,7 @@
 pragma solidity ^0.8.28;
 
 import { KoalaBearExt5 as E } from "../field/KoalaBearExt5.sol";
+import { KoalaBearExt5Shared as Shared } from "../field/KoalaBearExt5Shared.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
 import { LeanVmAirLinear as Linear } from "./LeanVmAirLinear.sol";
 import { LeanVmPoseidonAirConstants as C } from "./LeanVmPoseidonAirConstants.sol";
@@ -12,7 +13,7 @@ import { LeanVmPoseidonAirConstants as C } from "./LeanVmPoseidonAirConstants.so
 /// The *Constraints functions return the constraint values themselves, so that a caller
 /// with consecutive alpha powers can combine them by Horner's rule.
 library LeanVmAir {
-    using { E.add, E.sub, E.square, E.mulBase, Packed.mul } for uint256;
+    using { Shared.add, Shared.sub, E.square, E.mulBase, Packed.mul } for uint256;
 
     uint256 internal constant ONE = uint256(1) << 224;
 

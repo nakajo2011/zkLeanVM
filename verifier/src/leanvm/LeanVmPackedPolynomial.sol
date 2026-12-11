@@ -47,9 +47,8 @@ library LeanVmPackedPolynomial {
         for (uint256 i; i < point.length; ++i) {
             size >>= 1;
             for (uint256 j; j < size; ++j) {
-                evaluations[j] = EF.add(
-                    evaluations[j],
-                    Packed.mul(point[i], EF.sub(evaluations[j + size], evaluations[j]))
+                evaluations[j] = EF.mulAdd(
+                    point[i], EF.sub(evaluations[j + size], evaluations[j]), evaluations[j]
                 );
             }
         }
@@ -148,7 +147,7 @@ library LeanVmPackedPolynomial {
             }
         }
         for (uint256 i; i < high.length; ++i) {
-            out = EF.add(out, Packed.mul(high[i], inner[i]));
+            out = EF.mulAdd(high[i], inner[i], out);
         }
     }
 
