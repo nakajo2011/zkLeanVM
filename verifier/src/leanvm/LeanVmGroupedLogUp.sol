@@ -5,6 +5,7 @@ import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.so
 import { LeanVmAir as Air } from "./LeanVmAir.sol";
 import { LeanVmPolynomial as Poly } from "./LeanVmPolynomial.sol";
 import { LeanVmPackedPolynomial as PackedPoly } from "./LeanVmPackedPolynomial.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev Group kinds are memory, bytecode, execution, extension operations and Poseidon.
 /// All values are canonical packed quintic elements authenticated by the enclosing PCS.
@@ -212,16 +213,18 @@ library LeanVmGroupedLogUp {
                     ? c.betaEq[0].mul(indexedAddress).add(c.betaEq[1].mul(f[2 * i]))
                         .add(c.betaEq[15])
                     : f[2 * i].add(c.betaEq[12].mul(indexedAddress)).add(c.betaEq[15].mulBase(2));
-                nums[i] = EF.sub(0, f[2 * i + 1]);
-                dens[i] = c.gamma.sub(fp);
+                // i < 8 = count = nums.length = dens.length for kind < 2.
+                U.put(nums, i, EF.sub(0, f[2 * i + 1]));
+                U.put(dens, i, c.gamma.sub(fp));
             }
             return (nums, dens);
         }
         (uint256 numerator, uint256 fp) = virtualBus(kind, f, c.betaEq);
         nums[0] = numerator;
         dens[0] = c.gamma.sub(fp);
+        // i < count = nums.length = dens.length.
         for (uint256 i = 1; i < count; ++i) {
-            nums[i] = ONE;
+            U.put(nums, i, ONE);
             if (kind == 2 && i == 1) {
                 fp = c.betaEq[12].mul(f[0]).add(c.betaEq[15].mulBase(2));
                 for (uint256 k; k < 12; ++k) {
@@ -253,7 +256,7 @@ library LeanVmGroupedLogUp {
                 }
                 fp = c.betaEq[0].mul(busAddress).add(c.betaEq[1].mul(value)).add(c.betaEq[15]);
             }
-            dens[i] = c.gamma.sub(fp);
+            U.put(dens, i, c.gamma.sub(fp));
         }
     }
 
@@ -281,29 +284,35 @@ library LeanVmGroupedLogUp {
         (uint256[] memory nums, uint256[] memory dens) = fractions(kind, height, point, values, c);
         uint256 count = groups(kind);
         uint256[] memory checks = new uint256[](count);
-        for (uint256 group; group < count; ++group) {
-            uint256 j = group * 8;
-            uint256 limit = j + 8 < nums.length ? j + 8 : nums.length;
-            uint256 numerator = nums[j];
-            uint256 denominator = dens[j];
-            for (++j; j < limit; ++j) {
-                // Most numerators are one.
-                numerator = numerator.mul(dens[j])
-                    .add(nums[j] == ONE ? denominator : nums[j].mul(denominator));
-                denominator = denominator.mul(dens[j]);
+        // nums and dens both have fractions()'s count (8, 8, 5, 16, 33 for kinds 0..4) and
+        // groups(kind) is 1, 1, 1, 2, 5, so j = 8 * group < nums.length and limit <= nums.length.
+        // group < count = checks.length (count >= 1); i - 1 < air.length.
+        unchecked {
+            for (uint256 group; group < count; ++group) {
+                uint256 j = group * 8;
+                uint256 limit = j + 8 < nums.length ? j + 8 : nums.length;
+                uint256 numerator = U.at(nums, j);
+                uint256 denominator = U.at(dens, j);
+                for (++j; j < limit; ++j) {
+                    // Most numerators are one.
+                    uint256 num = U.at(nums, j);
+                    uint256 den = U.at(dens, j);
+                    numerator = numerator.mul(den).add(num == ONE ? denominator : num.mul(denominator));
+                    denominator = denominator.mul(den);
+                }
+                uint256 inverse = helper(values, helperStart(kind) + group * 5);
+                U.put(checks, group, inverse.mul(denominator).sub(ONE));
+                balance = balance.add(inverse.mul(numerator));
             }
-            uint256 inverse = helper(values, helperStart(kind) + group * 5);
-            checks[group] = inverse.mul(denominator).sub(ONE);
-            balance = balance.add(inverse.mul(numerator));
-        }
-        // Horner's rule from the last constraint back to the first.
-        constraint = checks[count - 1];
-        for (uint256 group = count - 1; group != 0; --group) {
-            constraint = constraint.mul(c.alpha).add(checks[group - 1]);
-        }
-        for (uint256 i = air.length; i > 2; --i) {
-            constraint = constraint.mul(c.alpha).add(air[i - 1]);
-            ++count;
+            // Horner's rule from the last constraint back to the first.
+            constraint = U.at(checks, count - 1);
+            for (uint256 group = count - 1; group != 0; --group) {
+                constraint = constraint.mul(c.alpha).add(U.at(checks, group - 1));
+            }
+            for (uint256 i = air.length; i > 2; --i) {
+                constraint = constraint.mul(c.alpha).add(U.at(air, i - 1));
+                ++count;
+            }
         }
         constraint = constraint.mul(alphaPower);
         nextAlpha = alphaPower.mul(power(c.alpha, count));

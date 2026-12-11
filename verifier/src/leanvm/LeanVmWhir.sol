@@ -8,6 +8,7 @@ import { LeanVmWhirArithmetic as Arithmetic } from "./LeanVmWhirArithmetic.sol";
 import { LeanVmWhirWeight as Weight } from "./LeanVmWhirWeight.sol";
 import { LeanVmWhirFolding as Folding } from "./LeanVmWhirFolding.sol";
 import { LeanVmMerkle as Merkle } from "./LeanVmMerkle.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev Configuration is supplied by the application-selected verifier, never by the proof.
 library LeanVmWhir {
@@ -547,9 +548,12 @@ library LeanVmWhir {
                 return false;
             }
             uint256 selectorLimit = uint256(1) << selectorVariables;
-            for (uint256 j; j < statement.selectors.length; ++j) {
-                if (statement.selectors[j] >= selectorLimit) {
-                    return false;
+            uint256[] memory selectors = statement.selectors;
+            unchecked {
+                for (uint256 j; j < selectors.length; ++j) {
+                    if (U.at(selectors, j) >= selectorLimit) { // j < selectors.length
+                        return false;
+                    }
                 }
             }
         }
@@ -627,9 +631,11 @@ library LeanVmWhir {
     ) internal pure returns (uint256 contribution) {
         if (constraints.basePoints.length != 0) {
             uint256[] memory cache = Arithmetic.prepareBaseEq(point, 0, point.length);
-            for (uint256 j = constraints.basePoints.length; j != 0; --j) {
-                uint256 w =
-                    Arithmetic.evaluateBaseEq(cache, point.length, constraints.basePoints[j - 1]);
+            uint256[] memory basePoints = constraints.basePoints;
+            // 1 <= j <= basePoints.length before the decrement, so j is in range after it.
+            for (uint256 j = basePoints.length; j != 0;) {
+                unchecked { --j; }
+                uint256 w = Arithmetic.evaluateBaseEq(cache, point.length, U.at(basePoints, j));
                 contribution = EF.add(Packed.mul(contribution, constraints.gamma), w);
             }
         }
@@ -652,9 +658,11 @@ library LeanVmWhir {
     {
         if (constraints.basePoints.length != 0) {
             uint256[] memory cache = Arithmetic.prepareBaseEq(point, 0, point.length);
-            for (uint256 j = constraints.basePoints.length; j != 0; --j) {
-                uint256 w =
-                    Arithmetic.evaluateBaseEq(cache, point.length, constraints.basePoints[j - 1]);
+            uint256[] memory basePoints = constraints.basePoints;
+            // 1 <= j <= basePoints.length before the decrement, so j is in range after it.
+            for (uint256 j = basePoints.length; j != 0;) {
+                unchecked { --j; }
+                uint256 w = Arithmetic.evaluateBaseEq(cache, point.length, U.at(basePoints, j));
                 contribution = EF.add(Packed.mul(contribution, constraints.gamma), w);
             }
         }
@@ -679,9 +687,14 @@ library LeanVmWhir {
             return Poly.next(statement.point, Poly.slice(point, offset, statement.point.length));
         }
         if (statement.point.length == 0) return ONE;
-        common = Packed.eq(statement.point[0], point[offset]);
-        for (uint256 k = 1; k < statement.point.length; ++k) {
-            common = Packed.mul(common, Packed.eq(statement.point[k], point[offset + k]));
+        // offset was subtracted checked, so offset + k < offset + statement.point.length
+        // = point.length for every k < statement.point.length.
+        uint256[] memory claim = statement.point;
+        common = Packed.eq(U.at(claim, 0), U.at(point, offset));
+        unchecked {
+            for (uint256 k = 1; k < claim.length; ++k) {
+                common = Packed.mul(common, Packed.eq(U.at(claim, k), U.at(point, offset + k)));
+            }
         }
     }
 
@@ -817,8 +830,16 @@ library LeanVmWhir {
         uint256 pointer;
         assembly ("memory-safe") { pointer := claimPoint }
         uint256 index;
-        while (index < context.commonCount && context.common[index].pointPointer != pointer) {
-            ++index;
+        // commonCount <= common.length: evaluateThreeGroupWeights allocates one entry per
+        // statement and each statement adds at most one. So index < common.length here.
+        SharedCommon[] memory common = context.common;
+        unchecked {
+            while (index < context.commonCount) {
+                SharedCommon memory candidate;
+                assembly ("memory-safe") { candidate := mload(add(add(common, 32), shl(5, index))) }
+                if (candidate.pointPointer == pointer) break;
+                ++index;
+            }
         }
         if (index == context.commonCount) {
             context.common[index].pointPointer = pointer;
@@ -885,8 +906,14 @@ library LeanVmWhir {
             uint256 depth = point.length - statement.point.length;
             uint256 inner;
             bool consecutive = count >= 4;
-            for (uint256 j = 1; consecutive && j < count; ++j) {
-                consecutive = statement.selectors[j] == statement.selectors[0] + j;
+            {
+                // j < count = selectors.length; the sum stays checked (no proof that it cannot wrap).
+                uint256[] memory selectors = statement.selectors;
+                uint256 first = consecutive ? U.at(selectors, 0) : 0;
+                for (uint256 j = 1; consecutive && j < count;) {
+                    consecutive = U.at(selectors, j) == first + j;
+                    unchecked { ++j; }
+                }
             }
             if (consecutive) {
                 inner = Weight.rangeSum(
@@ -913,11 +940,17 @@ library LeanVmWhir {
                 contribution,
                 Packed.mul(runningGamma, Packed.mul(inner, sharedCommon(statement, point, context)))
             );
-            for (uint256 k; count != 0; ++k) {
-                if ((count & 1) != 0) {
-                    runningGamma = Packed.mul(runningGamma, context.gammaSquares[k]);
+            // count < 256 (required above), so k <= 7 < gammaSquares.length.
+            unchecked {
+                uint256[8] memory squares = context.gammaSquares;
+                for (uint256 k; count != 0; ++k) {
+                    if ((count & 1) != 0) {
+                        uint256 square;
+                        assembly ("memory-safe") { square := mload(add(squares, shl(5, k))) }
+                        runningGamma = Packed.mul(runningGamma, square);
+                    }
+                    count >>= 1;
                 }
-                count >>= 1;
             }
         }
     }

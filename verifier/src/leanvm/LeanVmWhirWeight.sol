@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev One cache belongs to one immutable evaluation point. Canonical packed
 /// quintic elements have zero low bits, so bit zero records computed zero values.
@@ -55,22 +56,32 @@ library LeanVmWhirWeight {
                 assembly ("memory-safe") { node := mload(add(nodesPtr, shl(5, key))) }
             }
             out = node & ~uint256(1);
+            // depth < cached <= count <= point.length (required above).
             while (depth < cached) {
-                uint256 bit = (index >> (count - depth - 1)) & 1;
+                uint256 bit;
+                uint256 coordinate;
+                unchecked {
+                    bit = (index >> (count - depth - 1)) & 1;
+                    coordinate = U.at(point, depth);
+                }
                 key = (key << 1) | bit;
-                uint256 factor = bit == 0 ? EF.sub(ONE, point[depth]) : point[depth];
+                uint256 factor = bit == 0 ? EF.sub(ONE, coordinate) : coordinate;
                 out = Packed.mul(out, factor);
                 uint256 stored = out | 1;
                 assembly ("memory-safe") { mstore(add(nodesPtr, shl(5, key)), stored) }
-                ++depth;
+                unchecked { ++depth; }
             }
         }
         // Large boundary selectors share the cached prefix and evaluate only
         // their remaining suffix. No exponential allocation follows count.
-        for (; depth < count; ++depth) {
-            uint256 factor =
-                (index >> (count - depth - 1)) & 1 == 0 ? EF.sub(ONE, point[depth]) : point[depth];
-            out = Packed.mul(out, factor);
+        // depth < count <= point.length (required above).
+        unchecked {
+            for (; depth < count; ++depth) {
+                uint256 coordinate = U.at(point, depth);
+                uint256 factor =
+                    (index >> (count - depth - 1)) & 1 == 0 ? EF.sub(ONE, coordinate) : coordinate;
+                out = Packed.mul(out, factor);
+            }
         }
     }
 
@@ -89,26 +100,42 @@ library LeanVmWhirWeight {
         require(first <= limit && count <= limit - first, "SELECTOR");
         uint256[8] memory suffixWeights;
         suffixWeights[0] = ONE;
-        for (uint256 k = 1; (uint256(1) << k) <= count; ++k) {
-            suffixWeights[k] = Packed.mul(
-                suffixWeights[k - 1],
-                EF.add(ONE, Packed.mul(point[depth - k], EF.sub(gammaSquares[k - 1], ONE)))
-            );
-        }
-        uint256 gammaPower = ONE;
-        while (count != 0) {
-            uint256 k;
-            uint256 width = 1;
-            while ((width << 1) <= count && (first & ((width << 1) - 1)) == 0) {
-                width <<= 1;
-                ++k;
+        // Invariant: first + count <= limit = 2^depth and count < 256. Every k used below has
+        // 2^k <= count, so k <= 7 indexes the [8] arrays and k <= depth; with depth <=
+        // point.length, depth - k never wraps and point[depth - k] (k >= 1) is in range.
+        unchecked {
+            for (uint256 k = 1; (uint256(1) << k) <= count; ++k) {
+                _set8(suffixWeights, k, Packed.mul(
+                    _get8(suffixWeights, k - 1),
+                    EF.add(
+                        ONE,
+                        Packed.mul(U.at(point, depth - k), EF.sub(_get8(gammaSquares, k - 1), ONE))
+                    )
+                ));
             }
-            uint256 weight =
-                Packed.mul(selector(cache, point, first >> k, depth - k), suffixWeights[k]);
-            sum = EF.add(sum, Packed.mul(gammaPower, weight));
-            gammaPower = Packed.mul(gammaPower, gammaSquares[k]);
-            first += width;
-            count -= width;
+            uint256 gammaPower = ONE;
+            while (count != 0) {
+                uint256 k;
+                uint256 width = 1;
+                while ((width << 1) <= count && (first & ((width << 1) - 1)) == 0) {
+                    width <<= 1;
+                    ++k;
+                }
+                uint256 weight =
+                    Packed.mul(selector(cache, point, first >> k, depth - k), _get8(suffixWeights, k));
+                sum = EF.add(sum, Packed.mul(gammaPower, weight));
+                gammaPower = Packed.mul(gammaPower, _get8(gammaSquares, k));
+                first += width; // width <= count, so first stays <= limit
+                count -= width;
+            }
         }
+    }
+
+    function _get8(uint256[8] memory values, uint256 index) private pure returns (uint256 value) {
+        assembly ("memory-safe") { value := mload(add(values, shl(5, index))) }
+    }
+
+    function _set8(uint256[8] memory values, uint256 index, uint256 value) private pure {
+        assembly ("memory-safe") { mstore(add(values, shl(5, index)), value) }
     }
 }
