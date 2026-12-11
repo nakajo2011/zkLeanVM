@@ -108,7 +108,9 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
     function testOracleAuthorShapes() external {
         setUpOracle();
         uint256 accepted;
-        for (uint256 seed; seed < 1500; ++seed) {
+        // 1500 shapes need `--gas-limit 9e18` (R3AUDIT_FULL=1 in gas/r3audit/run.sh); 300 by default.
+        uint256 n = vm.envOr("R3AUDIT_FULL", uint256(0)) == 0 ? 300 : 1500;
+        for (uint256 seed; seed < n; ++seed) {
             uint256 r = rnd(seed, 0);
             uint256 pointLen = r % 4 == 0 ? (r >> 8) % 24 : (r >> 8) % 12;
             uint256 m = freePointer();
@@ -117,7 +119,7 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
             if (oracleCase(in_)) ++accepted;
             release(m);
         }
-        assertGt(accepted, 400, "too few accepted");
+        assertGt(accepted, (n * 4) / 15, "too few accepted");
     }
 
     function testOracleRealistic() external {
@@ -133,13 +135,15 @@ contract R3WeightsOracleTest is R3WeightsDiffTest {
     function testOracleAdversarial() external {
         setUpOracle();
         uint256 accepted;
-        for (uint256 seed; seed < 1500; ++seed) {
+        // 1500 shapes need `--gas-limit 9e18` (R3AUDIT_FULL=1 in gas/r3audit/run.sh); 300 by default.
+        uint256 n = vm.envOr("R3AUDIT_FULL", uint256(0)) == 0 ? 300 : 1500;
+        for (uint256 seed; seed < n; ++seed) {
             uint256 m = freePointer();
             WInput memory in_ = adv(seed, true);
             if (oracleCase(in_)) ++accepted;
             release(m);
         }
-        assertGt(accepted, 1400, "adversarial well-formed shapes must be accepted");
+        assertGt(accepted, (n * 14) / 15, "adversarial well-formed shapes must be accepted");
     }
 
     // ------------------------------------------------------------ adversarial generator
