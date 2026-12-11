@@ -92,7 +92,7 @@ library LeanVmWhirWeight {
         for (uint256 k = 1; (uint256(1) << k) <= count; ++k) {
             suffixWeights[k] = Packed.mul(
                 suffixWeights[k - 1],
-                EF.add(ONE, Packed.mul(point[depth - k], EF.sub(gammaSquares[k - 1], ONE)))
+                EF.mulAdd(point[depth - k], EF.sub(gammaSquares[k - 1], ONE), ONE)
             );
         }
         uint256 gammaPower = ONE;
@@ -105,7 +105,7 @@ library LeanVmWhirWeight {
             }
             uint256 weight =
                 Packed.mul(selector(cache, point, first >> k, depth - k), suffixWeights[k]);
-            sum = EF.add(sum, Packed.mul(gammaPower, weight));
+            sum = EF.mulAdd(gammaPower, weight, sum);
             gammaPower = Packed.mul(gammaPower, gammaSquares[k]);
             first += width;
             count -= width;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
+import { KoalaBearExt5Shared as Shared } from "../field/KoalaBearExt5Shared.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
 import { LeanVmAir as Air } from "./LeanVmAir.sol";
 import { LeanVmPolynomial as Poly } from "./LeanVmPolynomial.sol";
@@ -9,7 +10,7 @@ import { LeanVmPackedPolynomial as PackedPoly } from "./LeanVmPackedPolynomial.s
 /// @dev Group kinds are memory, bytecode, execution, extension operations and Poseidon.
 /// All values are canonical packed quintic elements authenticated by the enclosing PCS.
 library LeanVmGroupedLogUp {
-    using { EF.add, EF.sub, EF.mulBase, EF.square, Packed.mul } for uint256;
+    using { Shared.add, Shared.sub, EF.mulBase, EF.square, Packed.mul } for uint256;
     uint256 internal constant ONE = uint256(1) << 224;
 
     struct Layout {
@@ -133,7 +134,7 @@ library LeanVmGroupedLogUp {
     /// @dev Multiplies by the extension generator X, using X^5 = 1 - X^2.
     function timesX(uint256 value) private pure returns (uint256) {
         uint256 top = (value >> 96) & 0xffffffff;
-        return EF.sub(((value >> 32) & ~uint256(type(uint96).max)) | (top << 224), top << 160);
+        return Shared.sub(((value >> 32) & ~uint256(type(uint96).max)) | (top << 224), top << 160);
     }
 
     /// @dev values[start] + values[start + 1] X + ... + values[start + 4] X^4.
@@ -182,12 +183,12 @@ library LeanVmGroupedLogUp {
             numerator = ONE.sub(add).sub(f[16]).sub(deref).sub(f[17]);
             fp = fingerprint(nu[0], nu[1], nu[2], f[19], beta);
         } else if (kind == 3) {
-            numerator = EF.sub(0, f[1].mul(f[3].add(f[4]).add(f[5])));
+            numerator = Shared.sub(0, f[1].mul(f[3].add(f[4]).add(f[5])));
             uint256 domain = f[0].mulBase(4).add(f[3].mulBase(8)).add(f[4].mulBase(16))
                 .add(f[5].mulBase(32)).add(f[2].mulBase(64));
             fp = fingerprint(f[6], f[7], f[13], domain, beta);
         } else {
-            numerator = EF.sub(0, f[0]);
+            numerator = Shared.sub(0, f[0]);
             uint256 domain = EF.fromBase(3).add(f[9].mulBase(2)).add(f[4].mulBase(4))
                 .add(f[5].mulBase(8)).add(f[5].mul(f[6]).mulBase(16));
             fp = fingerprint(f[8].sub(ONE.sub(f[5]).mulBase(4)), f[1], f[2], domain, beta);
@@ -212,7 +213,7 @@ library LeanVmGroupedLogUp {
                     ? c.betaEq[0].mul(indexedAddress).add(c.betaEq[1].mul(f[2 * i]))
                         .add(c.betaEq[15])
                     : f[2 * i].add(c.betaEq[12].mul(indexedAddress)).add(c.betaEq[15].mulBase(2));
-                nums[i] = EF.sub(0, f[2 * i + 1]);
+                nums[i] = Shared.sub(0, f[2 * i + 1]);
                 dens[i] = c.gamma.sub(fp);
             }
             return (nums, dens);
