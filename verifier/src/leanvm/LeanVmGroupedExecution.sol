@@ -157,6 +157,69 @@ library LeanVmGroupedExecution {
         groups[1][1] = Whir.dense(n, lift, fixedClaims.liftValue);
     }
 
+    /// @dev `constraints.evaluate(l, claims, challenges, point)` with the arguments encoded by
+    /// copying each array whole (the canonical ABI encoding, as solc would write it). The buffer
+    /// lies past the free memory pointer and is not kept. Bubbles a revert.
+    function evaluate(
+        LeanVmConstraints constraints,
+        Grouped.Layout memory l,
+        Grouped.Claims memory claims,
+        Grouped.Challenges memory c,
+        uint256[] memory point
+    ) internal view returns (uint256 result) {
+        bytes4 selector = LeanVmConstraints.evaluate.selector;
+        assembly ("memory-safe") {
+            // Appends array `a` (length word and elements) at `at`; returns the next free byte.
+            function put(at, a) -> next {
+                let size := add(0x20, shl(5, mload(a)))
+                mcopy(at, a, size)
+                next := add(at, size)
+            }
+            let buffer := mload(0x40)
+            mstore(buffer, selector)
+            let args := add(buffer, 4)
+            // Layout: four static arrays (5, 5, 5, 3 words) and four words, inline.
+            mcopy(args, mload(l), 0xa0)
+            mcopy(add(args, 0xa0), mload(add(l, 0x20)), 0xa0)
+            mcopy(add(args, 0x140), mload(add(l, 0x40)), 0xa0)
+            mcopy(add(args, 0x1e0), mload(add(l, 0x60)), 0x60)
+            mcopy(add(args, 0x240), add(l, 0x80), 0x80)
+            let at := add(args, 0x320)
+            // Claims {uint256[][5] values, uint256[][5] points}
+            mstore(add(args, 0x2c0), sub(at, args))
+            let tuple := at
+            at := add(at, 0x40)
+            for { let k := 0 } lt(k, 0x40) { k := add(k, 0x20) } {
+                mstore(add(tuple, k), sub(at, tuple))
+                let group := at
+                let arrays := mload(add(claims, k))
+                at := add(at, 0xa0)
+                for { let i := 0 } lt(i, 0xa0) { i := add(i, 0x20) } {
+                    mstore(add(group, i), sub(at, group))
+                    at := put(at, mload(add(arrays, i)))
+                }
+            }
+            // Challenges {gamma, betaEq, equality, alpha, balance}
+            mstore(add(args, 0x2e0), sub(at, args))
+            tuple := at
+            mstore(tuple, mload(c))
+            mstore(add(tuple, 0x20), 0xa0)
+            mstore(add(tuple, 0x60), mload(add(c, 0x60)))
+            mstore(add(tuple, 0x80), mload(add(c, 0x80)))
+            at := put(add(tuple, 0xa0), mload(add(c, 0x20)))
+            mstore(add(tuple, 0x40), sub(at, tuple))
+            at := put(at, mload(add(c, 0x40)))
+            mstore(add(args, 0x300), sub(at, args))
+            at := put(at, point)
+            if iszero(staticcall(gas(), constraints, buffer, sub(at, buffer), 0, 0x20)) {
+                returndatacopy(buffer, 0, returndatasize())
+                revert(buffer, returndatasize())
+            }
+            if iszero(eq(returndatasize(), 0x20)) { revert(0, 0) }
+            result := mload(0)
+        }
+    }
+
     /// @dev First part: checks the constraints at a random point, which reduces the proof to
     /// claims about the committed polynomials. Reads the transcript up to those claims.
     function claim(
@@ -223,7 +286,7 @@ library LeanVmGroupedExecution {
             claims.points[kind] = Poly.reverse(Poly.slice(point, point.length - h, h));
         }
         require(
-            constraints.evaluate(l, claims, challenges, point) == value, "GROUPED_AIR_EVALUATION"
+            evaluate(constraints, l, claims, challenges, point) == value, "GROUPED_AIR_EVALUATION"
         );
         require(fixedBytecodeValue == claims.values[1][0], "GROUPED_BYTECODE_VALUE");
         uint256[] memory publicValues = new uint256[](8);
