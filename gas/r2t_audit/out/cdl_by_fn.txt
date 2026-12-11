@@ -1,0 +1,7 @@
+('CALLDATACOPY', 'KeccakChallenger.sol:_appendBytesCalldata') 67 0 -67
+('CALLDATACOPY', 'KeccakChallenger.sol:observeBytesCalldata') 0 67 67
+('CALLDATACOPY', 'LeanVmExecutionClaims.sol:<file scope>') 75 51 -24
+('CALLDATACOPY', 'LeanVmGroupedTerminalVerifier.sol:<file scope>') 67 65 -2
+('CALLDATACOPY', 'LeanVmWhirRounds.sol:<file scope>') 96 69 -27
+('CALLDATALOAD', 'LeanVmExecutionClaims.sol:<file scope>') 297 296 -1
+('CALLDATALOAD', 'LeanVmWhirRounds.sol:<file scope>') 86 97 11

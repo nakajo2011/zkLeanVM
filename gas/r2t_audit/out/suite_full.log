@@ -1,0 +1,88 @@
+No files changed, compilation skipped
+Ran 7 tests for test/r2t_audit/TranscriptAudit.t.sol:TranscriptAuditTest
+[PASS] testBulkSampling() (gas: 3356738832)
+Logs:
+  bulk sampling
+  ops 8000 ok 8000
+  reverts 0 staleTailDiffs 0
+  model lanes 2106954 rejected 17172
+  maxFmpDiff 0
+  rejections at pending/cursor cells hit 1 3374 9
+  rejections at pending/cursor cells hit 2 3511 9
+  rejections at pending/cursor cells hit 3 3461 13
+  rejections at pending/cursor cells hit 4 3433 10
+  rejections at pending/cursor cells hit 5 3393 13
+[PASS] testCraftedBlocks() (gas: 6540245034)
+Logs:
+  crafted blocks
+  ops 41984 ok 41984
+  reverts 0 staleTailDiffs 0
+  model lanes 174062 rejected 16622
+  maxFmpDiff 0
+  rejections at pending/cursor cells hit 1 1600 23
+  rejections at pending/cursor cells hit 2 2410 26
+  rejections at pending/cursor cells hit 3 3542 29
+  rejections at pending/cursor cells hit 4 4080 29
+  rejections at pending/cursor cells hit 5 4990 29
+[PASS] testCursorPendingSweep() (gas: 7966219175)
+Logs:
+  cursor x pending sweep
+  ops 45795 ok 45795
+  reverts 0 staleTailDiffs 0
+  model lanes 209253 rejected 3988
+  maxFmpDiff 160
+  rejections at pending/cursor cells hit 1 485 23
+  rejections at pending/cursor cells hit 2 640 26
+  rejections at pending/cursor cells hit 3 854 29
+  rejections at pending/cursor cells hit 4 946 29
+  rejections at pending/cursor cells hit 5 1063 29
+[PASS] testHugeCountsOffsets() (gas: 981683562)
+Logs:
+  huge counts/offsets
+  ops 288 ok 36
+  reverts 252 staleTailDiffs 0
+  model lanes 0 rejected 0
+  maxFmpDiff 0
+  rejections at pending/cursor cells hit 1 0 0
+  rejections at pending/cursor cells hit 2 0 0
+  rejections at pending/cursor cells hit 3 0 0
+  rejections at pending/cursor cells hit 4 0 0
+  rejections at pending/cursor cells hit 5 0 0
+[PASS] testObserveSweep() (gas: 5082666960)
+Logs:
+  observe sweep
+  ops 36645 ok 31628
+  reverts 5017 staleTailDiffs 0
+  model lanes 46602 rejected 362
+  maxFmpDiff 160
+  rejections at pending/cursor cells hit 1 84 5
+  rejections at pending/cursor cells hit 2 64 2
+  rejections at pending/cursor cells hit 3 67 5
+  rejections at pending/cursor cells hit 4 67 4
+  rejections at pending/cursor cells hit 5 80 4
+[PASS] testRandomSequences() (gas: 35168060061)
+Logs:
+  random sequences
+  ops 301505 ok 250192
+  reverts 51313 staleTailDiffs 69
+  model lanes 865898 rejected 6982
+  maxFmpDiff 1280
+  rejections at pending/cursor cells hit 1 1548 9
+  rejections at pending/cursor cells hit 2 1370 14
+  rejections at pending/cursor cells hit 3 1364 14
+  rejections at pending/cursor cells hit 4 1331 12
+  rejections at pending/cursor cells hit 5 1369 14
+[PASS] testRangeChecks() (gas: 245372156)
+Logs:
+  range checks
+  ops 4800 ok 870
+  reverts 3930 staleTailDiffs 0
+  model lanes 0 rejected 0
+  maxFmpDiff 160
+  rejections at pending/cursor cells hit 1 0 0
+  rejections at pending/cursor cells hit 2 0 0
+  rejections at pending/cursor cells hit 3 0 0
+  rejections at pending/cursor cells hit 4 0 0
+  rejections at pending/cursor cells hit 5 0 0
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 19.17s (30.08s CPU time)
+Ran 1 test suite in 19.17s (19.17s CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
