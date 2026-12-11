@@ -6,10 +6,11 @@ pragma solidity ^0.8.28;
 ///
 /// Batch openings keep their frontier interleaved: entry k holds the node number
 /// followed by its digest(s), at a fixed stride (64 bytes for one tree, 128 for
-/// three). Node hashes use the fixed buffer 0x1f..0x5f: byte 0x1f holds the 0x01
-/// domain byte, 0x20 the left digest and 0x40 the right digest. Both digest slots
+/// three). Node hashes use a 65-byte buffer in unallocated memory just above the
+/// free memory pointer (which is never written by a walk): its first byte holds the
+/// 0x01 domain byte, followed by the left and the right digest slot. Both digest slots
 /// only ever receive masked digests or 30-byte calldata copies, so their last two
-/// bytes stay zero. The free memory pointer at 0x40 is restored after each walk.
+/// bytes stay zero.
 library LeanVmMerkle {
     uint256 internal constant MODULUS = 2_130_706_433;
     uint256 internal constant DIGEST_MASK = type(uint256).max << 16;
@@ -158,7 +159,9 @@ library LeanVmMerkle {
         assembly ("memory-safe") {
             // solc never inlines a function containing `leave`. Out of line, the loop
             // variables stay on the stack instead of in the caller's memory-spilled frame.
-            function walk3(first, end, cursor, treeBytes, levels) -> lastEnd, lastCursor {
+            function walk3(first, end, cursor, treeBytes, levels, hS) -> lastEnd, lastCursor {
+                let hL := add(hS, 1)
+                let hR := add(hS, 33)
                 lastEnd := end
                 lastCursor := cursor
                 if iszero(levels) { leave }
@@ -174,42 +177,42 @@ library LeanVmMerkle {
                             let next := add(read, 128)
                             switch and(lt(next, lastEnd), eq(mload(next), add(node, 1)))
                             case 0 {
-                                mstore(0x20, mload(add(read, 32)))
-                                calldatacopy(0x40, lastCursor, 30)
-                                mstore(add(write, 32), and(keccak256(0x1f, 65), not(0xffff)))
-                                mstore(0x20, mload(add(read, 64)))
-                                calldatacopy(0x40, add(lastCursor, treeBytes), 30)
-                                mstore(add(write, 64), and(keccak256(0x1f, 65), not(0xffff)))
-                                mstore(0x20, mload(add(read, 96)))
-                                calldatacopy(0x40, add(lastCursor, treeBytes2), 30)
-                                mstore(add(write, 96), and(keccak256(0x1f, 65), not(0xffff)))
+                                mstore(hL, mload(add(read, 32)))
+                                calldatacopy(hR, lastCursor, 30)
+                                mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
+                                mstore(hL, mload(add(read, 64)))
+                                calldatacopy(hR, add(lastCursor, treeBytes), 30)
+                                mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
+                                mstore(hL, mload(add(read, 96)))
+                                calldatacopy(hR, add(lastCursor, treeBytes2), 30)
+                                mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
                                 lastCursor := add(lastCursor, 30)
                                 read := next
                             }
                             default {
                                 // The next live node is the right sibling; its digests follow.
-                                mstore(0x20, mload(add(read, 32)))
-                                mstore(0x40, mload(add(read, 160)))
-                                mstore(add(write, 32), and(keccak256(0x1f, 65), not(0xffff)))
-                                mstore(0x20, mload(add(read, 64)))
-                                mstore(0x40, mload(add(read, 192)))
-                                mstore(add(write, 64), and(keccak256(0x1f, 65), not(0xffff)))
-                                mstore(0x20, mload(add(read, 96)))
-                                mstore(0x40, mload(add(read, 224)))
-                                mstore(add(write, 96), and(keccak256(0x1f, 65), not(0xffff)))
+                                mstore(hL, mload(add(read, 32)))
+                                mstore(hR, mload(add(read, 160)))
+                                mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
+                                mstore(hL, mload(add(read, 64)))
+                                mstore(hR, mload(add(read, 192)))
+                                mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
+                                mstore(hL, mload(add(read, 96)))
+                                mstore(hR, mload(add(read, 224)))
+                                mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
                                 read := add(read, 256)
                             }
                         }
                         default {
-                            mstore(0x40, mload(add(read, 32)))
-                            calldatacopy(0x20, lastCursor, 30)
-                            mstore(add(write, 32), and(keccak256(0x1f, 65), not(0xffff)))
-                            mstore(0x40, mload(add(read, 64)))
-                            calldatacopy(0x20, add(lastCursor, treeBytes), 30)
-                            mstore(add(write, 64), and(keccak256(0x1f, 65), not(0xffff)))
-                            mstore(0x40, mload(add(read, 96)))
-                            calldatacopy(0x20, add(lastCursor, treeBytes2), 30)
-                            mstore(add(write, 96), and(keccak256(0x1f, 65), not(0xffff)))
+                            mstore(hR, mload(add(read, 32)))
+                            calldatacopy(hL, lastCursor, 30)
+                            mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
+                            mstore(hR, mload(add(read, 64)))
+                            calldatacopy(hL, add(lastCursor, treeBytes), 30)
+                            mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
+                            mstore(hR, mload(add(read, 96)))
+                            calldatacopy(hL, add(lastCursor, treeBytes2), 30)
+                            mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
                             lastCursor := add(lastCursor, 30)
                             read := add(read, 128)
                         }
@@ -217,18 +220,19 @@ library LeanVmMerkle {
                     lastEnd := write
                 }
             }
-            let freePointer := mload(0x40)
-            mstore(0x00, 1)
-            mstore(0x20, 0)
-            mstore(0x40, 0)
+            // Node hashes use 65 bytes of unallocated memory above the free pointer.
+            let buffer := mload(0x40)
+            mstore(buffer, 1)
+            mstore(add(buffer, 32), 0)
+            mstore(add(buffer, 64), 0)
             let end, cursor := walk3(
                 frontier,
                 add(frontier, shl(7, unique)),
                 add(add(proof.offset, offset), mul(unique, rowBytes)),
                 batchBytes,
-                height
+                height,
+                add(buffer, 31)
             )
-            mstore(0x40, freePointer)
             proofCursor := sub(cursor, proof.offset)
             live := shr(7, sub(end, frontier))
         }
@@ -265,44 +269,52 @@ library LeanVmMerkle {
         require(count < 65536, "MERKLE_INDEX");
         uint256 inRange;
         assembly ("memory-safe") {
+            // Both phases run in out-of-line functions (solc never inlines a function
+            // containing `leave`; here `leave` is the loop exit), so their loop state stays
+            // off the stack frame of the opening functions this function is inlined into.
+            function sortKeys(base, source, count_, limit) -> inRange_ {
+                let value := mload(source)
+                inRange_ := lt(value, limit)
+                mstore(base, shl(16, value))
+                for { let i := 1 } 1 { i := add(i, 1) } {
+                    if iszero(lt(i, count_)) { leave }
+                    value := mload(add(source, shl(5, i)))
+                    inRange_ := and(inRange_, lt(value, limit))
+                    let key := or(shl(16, value), i)
+                    let slot := add(base, shl(5, i))
+                    for { } gt(slot, base) { slot := sub(slot, 32) } {
+                        let previous := mload(sub(slot, 32))
+                        if lt(previous, key) { break }
+                        mstore(slot, previous)
+                    }
+                    mstore(slot, key)
+                }
+            }
+            function writeUnique(at, keysEnd, out, stride_, rowsData, row, rowScale_) -> unique_ {
+                let last := not(0)
+                for { } 1 { at := add(at, 32) } {
+                    if iszero(lt(at, keysEnd)) { leave }
+                    let key := mload(at)
+                    if iszero(eq(shr(16, key), last)) {
+                        last := shr(16, key)
+                        out := add(out, stride_)
+                        mstore(out, last)
+                        row := add(row, rowScale_)
+                        unique_ := add(unique_, 1)
+                    }
+                    mstore(add(rowsData, shl(5, and(key, 0xffff))), row)
+                }
+            }
             // Insertion sort of the keys in temporary memory; sorted unique values are
             // then written to the frontier, which stays allocated for the caller.
             let base := mload(0x40)
             let keysEnd := add(base, shl(5, count))
             frontier := keysEnd
             mstore(0x40, add(frontier, mul(count, stride)))
-            let limit := shl(height, 1)
-            let source := add(indices, 32)
-            let value := mload(source)
-            inRange := lt(value, limit)
-            mstore(base, shl(16, value))
-            for { let i := 1 } lt(i, count) { i := add(i, 1) } {
-                value := mload(add(source, shl(5, i)))
-                inRange := and(inRange, lt(value, limit))
-                let key := or(shl(16, value), i)
-                let slot := add(base, shl(5, i))
-                for { } gt(slot, base) { slot := sub(slot, 32) } {
-                    let previous := mload(sub(slot, 32))
-                    if lt(previous, key) { break }
-                    mstore(slot, previous)
-                }
-                mstore(slot, key)
-            }
-            let last := not(0)
-            let out := sub(frontier, stride)
-            let row := sub(rowBase, rowScale)
-            let rowsData := add(rows, 32)
-            for { let at := base } lt(at, keysEnd) { at := add(at, 32) } {
-                let key := mload(at)
-                if iszero(eq(shr(16, key), last)) {
-                    last := shr(16, key)
-                    out := add(out, stride)
-                    mstore(out, last)
-                    row := add(row, rowScale)
-                    unique := add(unique, 1)
-                }
-                mstore(add(rowsData, shl(5, and(key, 0xffff))), row)
-            }
+            inRange := sortKeys(base, add(indices, 32), count, shl(height, 1))
+            unique := writeUnique(
+                base, keysEnd, sub(frontier, stride), stride, add(rows, 32), sub(rowBase, rowScale), rowScale
+            )
         }
         require(inRange != 0, "MERKLE_INDEX");
     }
@@ -390,7 +402,9 @@ library LeanVmMerkle {
         bytes32 root;
         assembly ("memory-safe") {
             // Kept out of line by its `leave`; see _openCanonicalThree.
-            function walk(first, end, cursor, levels) -> lastEnd, lastCursor {
+            function walk(first, end, cursor, levels, hS) -> lastEnd, lastCursor {
+                let hL := add(hS, 1)
+                let hR := add(hS, 33)
                 lastEnd := end
                 lastCursor := cursor
                 if iszero(levels) { leave }
@@ -401,36 +415,38 @@ library LeanVmMerkle {
                         mstore(write, shr(1, node_))
                         switch and(node_, 1)
                         case 0 {
-                            mstore(0x20, mload(add(read, 32)))
+                            mstore(hL, mload(add(read, 32)))
                             let next := add(read, 64)
                             switch and(lt(next, lastEnd), eq(mload(next), add(node_, 1)))
                             case 0 {
-                                calldatacopy(0x40, lastCursor, 30)
+                                calldatacopy(hR, lastCursor, 30)
                                 lastCursor := add(lastCursor, 30)
                                 read := next
                             }
                             default {
-                                mstore(0x40, mload(add(read, 96)))
+                                mstore(hR, mload(add(read, 96)))
                                 read := add(read, 128)
                             }
                         }
                         default {
-                            mstore(0x40, mload(add(read, 32)))
-                            calldatacopy(0x20, lastCursor, 30)
+                            mstore(hR, mload(add(read, 32)))
+                            calldatacopy(hL, lastCursor, 30)
                             lastCursor := add(lastCursor, 30)
                             read := add(read, 64)
                         }
-                        mstore(add(write, 32), and(keccak256(0x1f, 65), not(0xffff)))
+                        mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
                     }
                     lastEnd := write
                 }
             }
-            let freePointer := mload(0x40)
-            mstore(0x00, 1)
-            mstore(0x20, 0)
-            mstore(0x40, 0)
-            let end, cursor := walk(frontier, add(frontier, shl(6, unique)), add(proof.offset, nextOffset), height)
-            mstore(0x40, freePointer)
+            // Node hashes use 65 bytes of unallocated memory above the free pointer.
+            let buffer := mload(0x40)
+            mstore(buffer, 1)
+            mstore(add(buffer, 32), 0)
+            mstore(add(buffer, 64), 0)
+            let end, cursor := walk(
+                frontier, add(frontier, shl(6, unique)), add(proof.offset, nextOffset), height, add(buffer, 31)
+            )
             nextOffset := sub(cursor, proof.offset)
             live := shr(6, sub(end, frontier))
             node := mload(frontier)
