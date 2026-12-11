@@ -1,0 +1,9 @@
+exit 0
+step_upstream100zk 6622621 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+xmss_n12_demo90n3g24 7674125 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+xmss_n1_demo90n3 7368706 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+xmss_n3_upstream100zk 6573921 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+xmss_n5_upstream100 6572818 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+xmss_n6_demo90n2 8525555 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+GroupedLogupKeccakPow28T6 6605156 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}
+xmss_terminal 7393124 {'LeanVmGroupedTerminalVerifier': 19248, 'LeanVmConstraints': 22008, 'LeanVmExecutionClaims': 15787, 'LeanVmWhirRounds': 22308}

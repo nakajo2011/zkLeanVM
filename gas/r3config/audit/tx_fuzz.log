@@ -1,0 +1,9 @@
+{"step_upstream100zk": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 5, "divergences": 0, "orig_outcomes": {"0xd53cfe5c": 1840, "0x": 3155, "accept": 5}}}
+{"xmss_n12_demo90n3g24": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 16, "divergences": 0, "orig_outcomes": {"0xd53cfe5c": 1835, "0x": 3149, "accept": 16}}}
+{"xmss_n1_demo90n3": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 7, "divergences": 0, "orig_outcomes": {"0x": 3150, "0xd53cfe5c": 1843, "accept": 7}}}
+{"xmss_n3_upstream100zk": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 15, "divergences": 0, "orig_outcomes": {"0x": 3223, "0xd53cfe5c": 1762, "accept": 15}}}
+{"xmss_n5_upstream100": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 8, "divergences": 0, "orig_outcomes": {"0x": 3128, "0xd53cfe5c": 1864, "accept": 8}}}
+{"xmss_n6_demo90n2": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 17, "divergences": 0, "orig_outcomes": {"0xd53cfe5c": 1837, "0x": 3146, "accept": 17}}}
+{"GroupedLogupKeccakPow28T6": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 9, "divergences": 0, "orig_outcomes": {"0x": 3164, "0xd53cfe5c": 1827, "accept": 9}}}
+{"xmss_terminal": {"valid_same": true, "fields": ["proof.transcript"], "cases": 5000, "orig_accepts": 13, "divergences": 0, "orig_outcomes": {"0x": 3198, "0xd53cfe5c": 1789, "accept": 13}}}
+{"total_cases": 40000, "ok": true, "divergences": 0}

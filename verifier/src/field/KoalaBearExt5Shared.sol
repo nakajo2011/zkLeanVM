@@ -3,8 +3,10 @@ pragma solidity ^0.8.28;
 
 /// @dev Out-of-line copies of KoalaBearExt5.add and KoalaBearExt5.sub, bit-identical to them for
 /// every input. KoalaBearExt5's own versions are branchless and get inlined; this library is for
-/// code whose contract has little EIP-170 room left (the AIR evaluation in LeanVmConstraints and
-/// the WHIR fold arithmetic), where one shared copy of each is cheaper in bytes.
+/// code whose contract has little EIP-170 room left, where one shared copy of each is cheaper in
+/// bytes. No contract uses it at present: the AIR, LogUp and WHIR fold arithmetic call
+/// KoalaBearExt5 since LeanVmConstraints and LeanVmWhirRounds got optimizer runs of their own
+/// (foundry.toml). The tests keep comparing it with KoalaBearExt5.
 library KoalaBearExt5Shared {
     /// @dev Same result as KoalaBearExt5.add for every input.
     function add(uint256 a, uint256 b) internal pure returns (uint256 out) {

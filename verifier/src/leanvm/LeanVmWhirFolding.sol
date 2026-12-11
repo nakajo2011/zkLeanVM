@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
-import { KoalaBearExt5Shared as Shared } from "../field/KoalaBearExt5Shared.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
 
 /// @dev Dimension-four EQ weights and row dots over the quintic field.
@@ -41,7 +40,7 @@ library LeanVmWhirFolding {
             uint256 w;
             assembly ("memory-safe") { w := mload(add(packedPtr, shl(5, i))) }
             uint256 right = Packed.mul(w, first);
-            uint256 left = Shared.sub(w, right);
+            uint256 left = EF.sub(w, right);
             assembly ("memory-safe") {
                 mstore(add(wide, shl(5, i)), left)
                 mstore(add(wide, add(0x200, shl(5, i))), right)
@@ -74,7 +73,7 @@ library LeanVmWhirFolding {
     {
         _checkRow(row, offset, baseLeaf ? 128 : 640);
         if (baseLeaf) return _fold(row, offset, ptr, 4);
-        return Shared.add(
+        return EF.add(
             _evaluateFinalRow16(row, offset, ptr), _evaluateFinalRow16(row, offset + 320, ptr + 1536)
         );
     }
@@ -103,7 +102,7 @@ library LeanVmWhirFolding {
     {
         uint256 left = fold16(row, offset, ptr, baseLeaf);
         uint256 right = fold16(row, offset + (baseLeaf ? 64 : 320), ptr, baseLeaf);
-        return EF.mulAdd(firstPoint, Shared.sub(right, left), left);
+        return EF.mulAdd(firstPoint, EF.sub(right, left), left);
     }
 
     function fold16(bytes calldata row, uint256 offset, uint256 ptr, bool baseLeaf)
@@ -131,17 +130,17 @@ library LeanVmWhirFolding {
         returns (uint256 weightsPtr)
     {
         uint256 a11 = Packed.mul(p0, p1);
-        uint256 a10 = Shared.sub(p0, a11);
-        uint256 a01 = Shared.sub(p1, a11);
-        uint256 a00 = Shared.sub(Shared.sub(EF.ONE, p0), a01);
+        uint256 a10 = EF.sub(p0, a11);
+        uint256 a01 = EF.sub(p1, a11);
+        uint256 a00 = EF.sub(EF.sub(EF.ONE, p0), a01);
         uint256 b001 = Packed.mul(a00, p2);
-        uint256 b000 = Shared.sub(a00, b001);
+        uint256 b000 = EF.sub(a00, b001);
         uint256 b011 = Packed.mul(a01, p2);
-        uint256 b010 = Shared.sub(a01, b011);
+        uint256 b010 = EF.sub(a01, b011);
         uint256 b101 = Packed.mul(a10, p2);
-        uint256 b100 = Shared.sub(a10, b101);
+        uint256 b100 = EF.sub(a10, b101);
         uint256 b111 = Packed.mul(a11, p2);
-        uint256 b110 = Shared.sub(a11, b111);
+        uint256 b110 = EF.sub(a11, b111);
 
         assembly ("memory-safe") {
             weightsPtr := mload(0x40)
@@ -163,7 +162,7 @@ library LeanVmWhirFolding {
         pure
     {
         uint256 w1 = Packed.mul(prefix, p3);
-        uint256 w0 = Shared.sub(prefix, w1);
+        uint256 w0 = EF.sub(prefix, w1);
         assembly ("memory-safe") {
             mstore(add(weightsPtr, offset), w0)
             mstore(add(add(weightsPtr, offset), 0x20), w1)

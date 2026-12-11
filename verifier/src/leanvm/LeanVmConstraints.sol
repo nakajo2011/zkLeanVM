@@ -2,11 +2,12 @@
 pragma solidity ^0.8.28;
 
 import { LeanVmGroupedLogUp as Grouped } from "./LeanVmGroupedLogUp.sol";
+import { ILeanVmConstraints } from "./ILeanVmCallees.sol";
 
 /// @dev The AIR and LogUp constraint polynomial of the leanVM tables, deployed apart from the
 /// terminal verifier so that each contract fits the code size limit. Pure; the values must be
 /// canonical packed quintic elements, which the caller's transcript reader guarantees.
-contract LeanVmConstraints {
+contract LeanVmConstraints is ILeanVmConstraints {
     /// @dev The arguments are decoded in place: the calldata is copied to memory once and each
     /// ABI offset becomes a pointer where it lies, as the ABI form of every array is its memory
     /// form. Every array must lie inside the calldata; only the `Layout` head is allocated.

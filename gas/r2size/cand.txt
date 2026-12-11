@@ -1,0 +1,8 @@
+a GroupedLogupKeccakPow28T6 {"tx_gas": 6937351, "execution_gas": 5384355, "runtime_bytes": {"V": 20086, "C": 24060, "E": 16021, "W": 23630}, "rejects_corrupted": true}
+a xmss_terminal {"tx_gas": 7861183, "execution_gas": 6027511, "runtime_bytes": {"V": 20086, "C": 24060, "E": 16021, "W": 23630}, "rejects_corrupted": true}
+b GroupedLogupKeccakPow28T6 {"tx_gas": 6939238, "execution_gas": 5386242, "runtime_bytes": {"V": 20086, "C": 23409, "E": 16021, "W": 23630}, "rejects_corrupted": true}
+b xmss_terminal {"tx_gas": 7863064, "execution_gas": 6029392, "runtime_bytes": {"V": 20086, "C": 23409, "E": 16021, "W": 23630}, "rejects_corrupted": true}
+c GroupedLogupKeccakPow28T6 {"tx_gas": 6937688, "execution_gas": 5384692, "runtime_bytes": {"V": 20086, "C": 24060, "E": 15802, "W": 23630}, "rejects_corrupted": true}
+c xmss_terminal {"tx_gas": 7861515, "execution_gas": 6027843, "runtime_bytes": {"V": 20086, "C": 24060, "E": 15802, "W": 23630}, "rejects_corrupted": true}
+d GroupedLogupKeccakPow28T6 {"tx_gas": 6937351, "execution_gas": 5384355, "runtime_bytes": {"V": 20086, "C": 24060, "E": 16021, "W": 23630}, "rejects_corrupted": true}
+d xmss_terminal {"tx_gas": 7861183, "execution_gas": 6027511, "runtime_bytes": {"V": 20086, "C": 24060, "E": 16021, "W": 23630}, "rejects_corrupted": true}
