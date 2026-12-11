@@ -107,10 +107,7 @@ library LeanVmWhirWeight {
             for (uint256 k = 1; (uint256(1) << k) <= count; ++k) {
                 _set8(suffixWeights, k, Packed.mul(
                     _get8(suffixWeights, k - 1),
-                    EF.add(
-                        ONE,
-                        Packed.mul(U.at(point, depth - k), EF.sub(_get8(gammaSquares, k - 1), ONE))
-                    )
+                    EF.mulAdd(U.at(point, depth - k), EF.sub(_get8(gammaSquares, k - 1), ONE), ONE)
                 ));
             }
             uint256 gammaPower = ONE;
@@ -123,7 +120,7 @@ library LeanVmWhirWeight {
                 }
                 uint256 weight =
                     Packed.mul(selector(cache, point, first >> k, depth - k), _get8(suffixWeights, k));
-                sum = EF.add(sum, Packed.mul(gammaPower, weight));
+                sum = EF.mulAdd(gammaPower, weight, sum);
                 gammaPower = Packed.mul(gammaPower, _get8(gammaSquares, k));
                 first += width; // width <= count, so first stays <= limit
                 count -= width;

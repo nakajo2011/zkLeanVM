@@ -170,7 +170,7 @@ library LeanVmWhir {
         uint256[] memory queryValues
     ) internal pure returns (Constraints memory constraints, uint256 out) {
         (constraints, out) = combine(state, statements, 0, queryValues);
-        out = EF.add(target, Packed.mul(constraints.gamma, out));
+        out = EF.mulAdd(constraints.gamma, out, target);
     }
 
     /// @dev base^exponents[i] for exponents below 2^bits, from a fixed-base table with
@@ -400,7 +400,7 @@ library LeanVmWhir {
             uint256 secondary =
                 foldLeaf(openings, secondaryOffset + rowOffset, width, foldPoint, true, weightsPtr);
             queries.points[i] = powBase(params.generator, indices[i]);
-            queries.values[i] = EF.add(primary, Packed.mul(polynomialRandomness, secondary));
+            queries.values[i] = EF.mulAdd(polynomialRandomness, secondary, primary);
         }
     }
 
@@ -604,23 +604,19 @@ library LeanVmWhir {
         initial.theta = state.sample();
         uint256 thetaPower = ONE;
         for (uint256 i; i < oodCount; ++i) {
-            initial.target = EF.add(initial.target, Packed.mul(thetaPower, oodAnswers[i]));
+            initial.target = EF.mulAdd(thetaPower, oodAnswers[i], initial.target);
             thetaPower = Packed.mul(thetaPower, initial.theta);
         }
-        initial.target = EF.add(
-            initial.target,
-            Packed.mul(
-                thetaPower,
-                EF.add(primarySum, Packed.mul(initial.polynomialRandomness, crossValues[0]))
-            )
+        initial.target = EF.mulAdd(
+            thetaPower,
+            EF.add(primarySum, Packed.mul(initial.polynomialRandomness, crossValues[0])),
+            initial.target
         );
         thetaPower = Packed.mul(thetaPower, initial.theta);
-        initial.target = EF.add(
-            initial.target,
-            Packed.mul(
-                thetaPower,
-                EF.add(crossValues[1], Packed.mul(initial.polynomialRandomness, secondarySum))
-            )
+        initial.target = EF.mulAdd(
+            thetaPower,
+            EF.add(crossValues[1], Packed.mul(initial.polynomialRandomness, secondarySum)),
+            initial.target
         );
     }
 
@@ -636,7 +632,7 @@ library LeanVmWhir {
             for (uint256 j = basePoints.length; j != 0;) {
                 unchecked { --j; }
                 uint256 w = Arithmetic.evaluateBaseEq(cache, point.length, U.at(basePoints, j));
-                contribution = EF.add(Packed.mul(contribution, constraints.gamma), w);
+                contribution = EF.mulAdd(contribution, constraints.gamma, w);
             }
         }
         Weight.Cache memory selectorCache = weightCache(constraints.statements, point);
@@ -644,7 +640,7 @@ library LeanVmWhir {
             uint256[] memory weights =
                 weightWithCache(constraints.statements[j - 1], point, selectorCache);
             for (uint256 k = weights.length; k != 0; --k) {
-                contribution = EF.add(Packed.mul(contribution, constraints.gamma), weights[k - 1]);
+                contribution = EF.mulAdd(contribution, constraints.gamma, weights[k - 1]);
             }
         }
         if (continuation) contribution = Packed.mul(constraints.gamma, contribution);
@@ -663,14 +659,14 @@ library LeanVmWhir {
             for (uint256 j = basePoints.length; j != 0;) {
                 unchecked { --j; }
                 uint256 w = Arithmetic.evaluateBaseEq(cache, point.length, U.at(basePoints, j));
-                contribution = EF.add(Packed.mul(contribution, constraints.gamma), w);
+                contribution = EF.mulAdd(contribution, constraints.gamma, w);
             }
         }
         // Every statement comes from parse(), which constructs one dense OOD claim.
         for (uint256 j = constraints.statements.length; j != 0; --j) {
             require(constraints.statements[j - 1].variables == point.length, "WEIGHT_DIM");
             uint256 w = statementCommon(constraints.statements[j - 1], point);
-            contribution = EF.add(Packed.mul(contribution, constraints.gamma), w);
+            contribution = EF.mulAdd(contribution, constraints.gamma, w);
         }
         contribution = Packed.mul(constraints.gamma, contribution);
     }
@@ -786,17 +782,17 @@ library LeanVmWhir {
                 );
             } else {
                 for (uint256 j = count; j != 0; --j) {
-                    inner = EF.add(
-                        Packed.mul(inner, gamma),
+                    inner = EF.mulAdd(
+                        inner,
+                        gamma,
                         Weight.selector(selectorCache, point, statement.selectors[j - 1], depth)
                     );
                 }
             }
-            contribution = EF.add(
-                contribution,
-                Packed.mul(
-                    runningGamma, Packed.mul(inner, commonWithCache(statement, point, commonCache))
-                )
+            contribution = EF.mulAdd(
+                runningGamma,
+                Packed.mul(inner, commonWithCache(statement, point, commonCache)),
+                contribution
             );
             for (uint256 k; count != 0; ++k) {
                 if (count & 1 != 0) runningGamma = Packed.mul(runningGamma, gammaSquares[k]);
@@ -885,8 +881,8 @@ library LeanVmWhir {
         value = Weight.selector(context.selectorCache, point, first >> 4, depth - 4);
         for (uint256 i; i < 4; ++i) {
             uint256 exponent = i == 0 ? 0 : 4 - i;
-            uint256 factor = EF.add(
-                ONE, Packed.mul(point[depth - 4 + i], EF.sub(context.gammaSquares[exponent], ONE))
+            uint256 factor = EF.mulAdd(
+                point[depth - 4 + i], EF.sub(context.gammaSquares[exponent], ONE), ONE
             );
             value = Packed.mul(value, factor);
         }
@@ -928,17 +924,15 @@ library LeanVmWhir {
                 inner = interleavedWeight(context, point, statement.selectors[0], depth);
             } else {
                 for (uint256 j = count; j != 0; --j) {
-                    inner = EF.add(
-                        Packed.mul(inner, gamma),
-                        Weight.selector(
+                    inner = EF.mulAdd(inner, gamma, Weight.selector(
                             context.selectorCache, point, statement.selectors[j - 1], depth
-                        )
-                    );
+                        ));
                 }
             }
-            contribution = EF.add(
-                contribution,
-                Packed.mul(runningGamma, Packed.mul(inner, sharedCommon(statement, point, context)))
+            contribution = EF.mulAdd(
+                runningGamma,
+                Packed.mul(inner, sharedCommon(statement, point, context)),
+                contribution
             );
             // count < 256 (required above), so k <= 7 < gammaSquares.length.
             unchecked {
@@ -990,9 +984,8 @@ library LeanVmWhir {
                 Packed.mul(context.gammaSquares[k - 1], context.gammaSquares[k - 1]);
         }
         for (uint256 group; group < 3; ++group) {
-            contribution = EF.add(
-                contribution,
-                Packed.mul(thetaPower, groupWeightShared(groups[group], gamma, point, context))
+            contribution = EF.mulAdd(
+                thetaPower, groupWeightShared(groups[group], gamma, point, context), contribution
             );
             thetaPower = Packed.mul(thetaPower, theta);
         }
@@ -1210,26 +1203,23 @@ library LeanVmWhir {
         {
             uint256 thetaPower = ONE;
             for (uint256 i; i < initial.oodStatements.length; ++i) {
-                evaluatedWeights = EF.add(
-                    evaluatedWeights,
-                    Packed.mul(thetaPower, statementCommon(initial.oodStatements[i], allPoint))
+                evaluatedWeights = EF.mulAdd(
+                    thetaPower,
+                    statementCommon(initial.oodStatements[i], allPoint),
+                    evaluatedWeights
                 );
                 thetaPower = Packed.mul(thetaPower, initial.theta);
             }
-            evaluatedWeights = EF.add(
-                evaluatedWeights,
-                Packed.mul(
-                    thetaPower,
-                    evaluateGammaStatementWeights(primaryStatements, initial.gamma, allPoint)
-                )
+            evaluatedWeights = EF.mulAdd(
+                thetaPower,
+                evaluateGammaStatementWeights(primaryStatements, initial.gamma, allPoint),
+                evaluatedWeights
             );
             thetaPower = Packed.mul(thetaPower, initial.theta);
-            evaluatedWeights = EF.add(
-                evaluatedWeights,
-                Packed.mul(
-                    thetaPower,
-                    evaluateGammaStatementWeights(secondaryStatements, initial.gamma, allPoint)
-                )
+            evaluatedWeights = EF.mulAdd(
+                thetaPower,
+                evaluateGammaStatementWeights(secondaryStatements, initial.gamma, allPoint),
+                evaluatedWeights
             );
         }
         uint256 skipped = folding[0].length;
@@ -1280,7 +1270,7 @@ library LeanVmWhir {
         initial.theta = state.sample();
         uint256 thetaPower = ONE;
         for (uint256 i; i < oodCount; ++i) {
-            initial.target = EF.add(initial.target, Packed.mul(thetaPower, oodAnswers[i]));
+            initial.target = EF.mulAdd(thetaPower, oodAnswers[i], initial.target);
             thetaPower = Packed.mul(thetaPower, initial.theta);
         }
         uint256 at;
@@ -1288,9 +1278,9 @@ library LeanVmWhir {
             uint256 combined;
             for (uint256 j; j < 3; ++j) {
                 uint256 value = i == j ? diagonal[i] : crossValues[at++];
-                combined = EF.add(combined, Packed.mul(scalars[j], value));
+                combined = EF.mulAdd(scalars[j], value, combined);
             }
-            initial.target = EF.add(initial.target, Packed.mul(thetaPower, combined));
+            initial.target = EF.mulAdd(thetaPower, combined, initial.target);
             thetaPower = Packed.mul(thetaPower, initial.theta);
         }
     }
@@ -1338,9 +1328,8 @@ library LeanVmWhir {
                 foldLeaf(openings, secondaryOffset + offset, width, foldPoint, true, weightsPtr);
             uint256 helper =
                 foldLeaf(openings, helperOffset + offset, width, foldPoint, true, weightsPtr);
-            queries.values[i] = EF.add(
-                EF.add(primary, Packed.mul(polynomialRandomness, secondary)),
-                Packed.mul(lambdaSquared, helper)
+            queries.values[i] = EF.mulAdd(
+                lambdaSquared, helper, EF.add(primary, Packed.mul(polynomialRandomness, secondary))
             );
         }
     }
@@ -1483,9 +1472,10 @@ library LeanVmWhir {
         uint256 evaluatedWeights = reduced.continuationWeights;
         uint256 thetaPower = ONE;
         for (uint256 i; i < initial.oodStatements.length; ++i) {
-            evaluatedWeights = EF.add(
-                evaluatedWeights,
-                Packed.mul(thetaPower, statementCommon(initial.oodStatements[i], reduced.point))
+            evaluatedWeights = EF.mulAdd(
+                thetaPower,
+                statementCommon(initial.oodStatements[i], reduced.point),
+                evaluatedWeights
             );
             thetaPower = Packed.mul(thetaPower, initial.theta);
         }

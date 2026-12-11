@@ -50,50 +50,54 @@ library KoalaBearExt5 {
         }
     }
 
+    /// @dev Lane-wise canonical a + b. Branchless and small, so solc inlines it at most call
+    /// sites; KoalaBearExt5Shared.add is the same function kept out of line.
     function add(uint256 a, uint256 b) internal pure returns (uint256 out) {
         assembly ("memory-safe") {
-            // solc never inlines a function containing `leave`. One shared copy costs a
-            // call but saves about 3 KiB of runtime, which pays for the optimizer setting
-            // in foundry.toml.
-            function addLanes(x, y) -> z {
-                let sum := add(x, y)
-                let highBits :=
-                    and(
-                        add(sum, 0x00ffffff00ffffff00ffffff00ffffff00ffffff000000000000000000000000),
-                        0x8000000080000000800000008000000080000000000000000000000000000000
+            let sum := add(a, b)
+            // Lanes that reached the modulus have their top bit set after adding 2^24 - 1;
+            // shr(31, .) turns each into a 1 at its lane's lowest bit, i.e. one p to subtract.
+            out := and(
+                sub(
+                    sum,
+                    mul(
+                        shr(
+                            31,
+                            and(
+                                add(sum, 0x00ffffff00ffffff00ffffff00ffffff00ffffff000000000000000000000000),
+                                0x8000000080000000800000008000000080000000000000000000000000000000
+                            )
+                        ),
+                        0x7f000001
                     )
-                z := and(sum, 0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000)
-                // No lane reached the modulus.
-                if iszero(highBits) { leave }
-                z := and(
-                    sub(sum, mul(shr(31, highBits), 0x7f000001)),
-                    0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000
-                )
-            }
-            out := addLanes(a, b)
+                ),
+                0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000
+            )
         }
     }
 
+    /// @dev Lane-wise canonical a - b, branchless; KoalaBearExt5Shared.sub is the out-of-line copy.
     function sub(uint256 a, uint256 b) internal pure returns (uint256 out) {
         assembly ("memory-safe") {
-            // Kept out of line by `leave`, as in add.
-            function subLanes(x, y) -> z {
-                let tmp :=
-                    sub(add(x, 0x7f0000017f0000017f0000017f0000017f000001000000000000000000000000), y)
-                let highBits :=
-                    and(
-                        add(tmp, 0x00ffffff00ffffff00ffffff00ffffff00ffffff000000000000000000000000),
-                        0x8000000080000000800000008000000080000000000000000000000000000000
+            let tmp :=
+                sub(add(a, 0x7f0000017f0000017f0000017f0000017f000001000000000000000000000000), b)
+            // Lanes that did not borrow are >= p: subtract p from exactly those.
+            out := and(
+                sub(
+                    tmp,
+                    mul(
+                        shr(
+                            31,
+                            and(
+                                add(tmp, 0x00ffffff00ffffff00ffffff00ffffff00ffffff000000000000000000000000),
+                                0x8000000080000000800000008000000080000000000000000000000000000000
+                            )
+                        ),
+                        0x7f000001
                     )
-                z := and(tmp, 0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000)
-                // Every lane borrowed.
-                if iszero(highBits) { leave }
-                z := and(
-                    sub(tmp, mul(shr(31, highBits), 0x7f000001)),
-                    0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000
-                )
-            }
-            out := subLanes(a, b)
+                ),
+                0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000
+            )
         }
     }
 
@@ -296,7 +300,60 @@ library KoalaBearExt5 {
             let c3 := and(shr(128, cross), laneMask)
             let c4 := add(and(shr(128, even), laneMask), and(shr(64, odd), laneMask))
             let c5 := and(shr(64, cross), laneMask)
-            let c6 := add(and(shr(64, even), laneMask), and(odd, laneMask))
+            let c6 := and(add(shr(64, even), odd), laneMask)
+            let c7 := and(cross, laneMask)
+            let c8 := and(even, laneMask)
+            let bias := shl(35, M)
+            out := or(
+                or(
+                    or(
+                        shl(224, mod(add(add(c0, c5), sub(bias, c8)), M)),
+                        shl(192, mod(add(c1, c6), M))
+                    ),
+                    or(
+                        shl(160, mod(add(add(add(c2, sub(bias, c5)), c7), c8), M)),
+                        shl(128, mod(add(add(c3, sub(bias, c6)), c8), M))
+                    )
+                ),
+                shl(96, mod(add(c4, sub(bias, c7)), M))
+            )
+        }
+    }
+
+    /// @dev add(c, mul(a, b)) for canonical c, with the addition folded into the reduction.
+    /// c's lanes are added into lanes of the unreduced product that already hold the
+    /// coefficient of the same power: c1, c3 into the top two 64-bit lanes of cross,
+    /// c2, c4 into the top two lanes of odd, c0 into the separate c0 product. Each of
+    /// those lanes is at most 4*(p-1)^2 < 2^64 - 2^57 (cross) or 2*(p-1)^2 (odd) before,
+    /// so adding c_i < 2^31 cannot carry. Every output lane is then reduced by MOD,
+    /// hence canonical and equal to the canonical add of the canonical product and c.
+    function mulAdd(uint256 a, uint256 b, uint256 c) internal pure returns (uint256 out) {
+        assembly ("memory-safe") {
+            let M := 0x7f000001
+            let mask := 0xffffffff00000000ffffffff00000000ffffffff
+            let ae := and(shr(96, a), mask)
+            let ao := and(shr(128, a), mask)
+            let be := and(shr(96, b), mask)
+            let bo := and(shr(128, b), mask)
+            let even := mul(ae, be)
+            let odd :=
+                add(
+                    mul(ao, bo),
+                    and(shr(32, c), 0x000000000000000000000000ffffffff00000000ffffffff0000000000000000)
+                )
+            let cross :=
+                add(
+                    add(mul(ae, bo), mul(ao, be)),
+                    and(c, 0x00000000ffffffff00000000ffffffff00000000000000000000000000000000)
+                )
+            let c0 := add(mul(shr(224, a), shr(224, b)), shr(224, c))
+            let laneMask := 0xffffffffffffffff
+            let c1 := shr(192, cross)
+            let c2 := add(shr(192, even), shr(128, odd))
+            let c3 := and(shr(128, cross), laneMask)
+            let c4 := add(and(shr(128, even), laneMask), and(shr(64, odd), laneMask))
+            let c5 := and(shr(64, cross), laneMask)
+            let c6 := and(add(shr(64, even), odd), laneMask)
             let c7 := and(cross, laneMask)
             let c8 := and(even, laneMask)
             let bias := shl(35, M)
@@ -335,7 +392,7 @@ library KoalaBearExt5 {
             let c3 := and(shr(128, cross), laneMask)
             let c4 := add(and(shr(128, even), laneMask), and(shr(64, odd), laneMask))
             let c5 := and(shr(64, cross), laneMask)
-            let c6 := add(and(shr(64, even), laneMask), and(odd, laneMask))
+            let c6 := and(add(shr(64, even), odd), laneMask)
             let c7 := and(cross, laneMask)
             let c8 := and(even, laneMask)
             let bias := shl(35, M)

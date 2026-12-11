@@ -432,15 +432,13 @@ library LeanVmTwoCommitmentExecution {
         uint256 initial;
         uint256 alphaOffset;
         for (uint256 t; t < 3; ++t) {
-            initial = EF.add(
-                initial,
-                Packed.mul(
-                    alphas[alphaOffset],
-                    t == 0 ? logup.numerators[t] : EF.sub(0, logup.numerators[t])
-                )
+            initial = EF.mulAdd(
+                alphas[alphaOffset],
+                t == 0 ? logup.numerators[t] : EF.sub(0, logup.numerators[t]),
+                initial
             );
-            initial = EF.add(
-                initial, Packed.mul(alphas[alphaOffset + 1], EF.sub(gamma, logup.denominators[t]))
+            initial = EF.mulAdd(
+                alphas[alphaOffset + 1], EF.sub(gamma, logup.denominators[t]), initial
             );
             alphaOffset += constraints(t);
         }
@@ -466,7 +464,7 @@ library LeanVmTwoCommitmentExecution {
                 product(Poly.slice(airPoint, 0, airPoint.length - layout.heights[t])),
                 PackedPoly.eqPolynomial(suffix(logup.point, layout.heights[t]), airPoints[t])
             );
-            actualAir = EF.add(actualAir, Packed.mul(factor, evaluation));
+            actualAir = EF.mulAdd(factor, evaluation, actualAir);
         }
         require(actualAir == airValue, "AIR_EVALUATION");
         uint256[] memory publicPoint = state.sampleMany(3);

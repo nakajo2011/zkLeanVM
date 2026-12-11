@@ -70,7 +70,7 @@ library LeanVmPolynomial {
                 at := sub(at, 32)
                 value := mload(at)
             }
-            acc = EF.add(value, Packed.mul(acc, x));
+            acc = EF.mulAdd(acc, x, value);
         }
         return acc;
     }
@@ -186,7 +186,7 @@ library LeanVmPolynomial {
             uint256 xy = Packed.mul(x[i], y[i]);
             uint256 xOnly = EF.sub(x[i], xy);
             uint256 yOnly = EF.sub(y[i], xy);
-            out = EF.add(Packed.mul(xOnly, out), Packed.mul(prefix, yOnly));
+            out = EF.mulAdd(prefix, yOnly, Packed.mul(xOnly, out));
             prefix = Packed.mul(prefix, EF.sub(ONE, EF.add(xOnly, yOnly)));
             product = Packed.mul(product, xy);
         }
@@ -213,7 +213,7 @@ library LeanVmPolynomial {
             uint256 xy = Packed.mul(xi, yi);
             uint256 xOnly = EF.sub(xi, xy);
             uint256 yOnly = EF.sub(yi, xy);
-            out = EF.add(Packed.mul(xOnly, out), Packed.mul(equality, yOnly));
+            out = EF.mulAdd(equality, yOnly, Packed.mul(xOnly, out));
             equality = Packed.mul(equality, EF.sub(ONE, EF.add(xOnly, yOnly)));
             product = Packed.mul(product, xy);
             unchecked { ++i; }
@@ -246,7 +246,7 @@ library LeanVmPolynomial {
                     low := mload(at)
                     high := mload(add(at, half))
                 }
-                low = EF.add(low, Packed.mul(high, x));
+                low = EF.mulAdd(high, x, low);
                 assembly ("memory-safe") {
                     mstore(at, low)
                     at := add(at, 32)
