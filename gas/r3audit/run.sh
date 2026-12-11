@@ -11,7 +11,7 @@ cd "$(dirname "$0")/../.."
 C="docker compose -f docker-compose.gas.yml run --rm -T gas"
 mkdir -p gas/r3audit/out
 FX='$(ls testdata/*/calldata.bin testdata/*/*/calldata.bin ../gas/holdout/*/calldata.bin)'
-$C "forge test --offline --gas-limit 9000000000000000000 --match-path 'test/r3*/*' 2>&1 | grep -E '^\[|Suite|tests passed'" > gas/r3audit/out/forge.txt
+$C "R3AUDIT_FULL=1 forge test --offline --gas-limit 9000000000000000000 --match-path 'test/r3*/*' 2>&1 | grep -E '^\[|Suite|tests passed'" > gas/r3audit/out/forge.txt
 $C "FOUNDRY_PROFILE=deploy forge build --offline >/dev/null 2>&1
 python3 -I ../gas/audit/shape_fuzz.py ../gas/harness/baseline out-deploy out-deploy/LeanVmGroupedTerminalVerifier.sol/LeanVmGroupedTerminalVerifier.json 31 2500 ../gas/r3audit/out/shape_fuzz_full.json $FX
 python3 -I ../gas/r3audit/shape_fuzz_stmt.py ../gas/harness/baseline out-deploy out-deploy/LeanVmGroupedTerminalVerifier.sol/LeanVmGroupedTerminalVerifier.json 32 6000 ../gas/r3audit/out/shape_fuzz_stmt.json $FX" > gas/r3audit/out/shape_fuzz.txt 2>&1
