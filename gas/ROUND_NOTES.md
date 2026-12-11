@@ -26,3 +26,22 @@ Lessons every worker must apply:
   "too deep in the stack" while the default profile builds. Always run the deploy build.
 - Audit harnesses to re-run when you touch audited code: gas/audit/merkle_unit.sh, gas/audit/r2fold/run.sh,
   gas/r2t_audit/*.sh, gas/audit/ext5/run.sh, gas/audit/run.sh (shape fuzz).
+
+## State after round 3 (10 adopted, audited changes) — supersedes the numbers above
+tx gas on `gasopt`: GroupedLogupKeccakPow28T6 6,090,218 (baseline 7,992,346, -23.8%), xmss_terminal 6,853,562
+(baseline 8,953,053, -23.5%). Runtime sizes: Verifier 21,709 / Constraints 23,707 / ExecutionClaims 17,853 /
+WhirRounds 23,797 (EIP-170 limit 24,576: Constraints 869 B and WhirRounds 779 B spare — any change must report bytes).
+Compiler config is now per-contract (verifier/foundry.toml: constantOptimizer=false, custom Yul steps, deploy profile
+skips tests, runs V 2000 / C 900 / E 5000 / W 900). The DEPLOY bytecode differs from what unit tests exercise
+(default profile), so end-to-end gates on the deploy build are mandatory. Solc output depends on what shares a compile
+job: measure only with the real `FOUNDRY_PROFILE=deploy forge build` in the worktree.
+Added since: ext5 kernels rewritten (exact for lanes < 2^31; c4 lane carries by design — keep the grid/boundary tests in
+verifier/test/R3MulAudit.t.sol passing); initial weights (rangeSumFrom, per-depth suffix table); Constraints (hoisted
+shape checks via U.inBounds + unchecked reads, LogUp running sums, bus reuse, Karatsuba quintic product).
+The gate now runs forge with --gas-limit 9e18 (audit suites run thousands of cases per test); it takes ~5 minutes.
+Random testing is NOT enough for lane arithmetic: an injected dropped-carry fault survived 5,000 random cases and was
+caught only by structured grids. Use exhaustive small grids + boundary-constructed operands + an independent reference.
+Ruled out by measurement so far: optimizer runs beyond the values above (size), solc 0.8.29-0.8.39, evm_version,
+hand-encoding the WhirRounds call, Kronecker/80-bit-lane products, scratch-memory spills in kernels, derived constants,
+ext-row matrix fold kernel, A3 flag factoring in the AIR (+27k), branchless Merkle side selection, sentinel insertion
+sort, sizing the transcript buffer from transcript.length, lowering the Verifier memory peak by rewind (no dead region).
