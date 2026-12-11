@@ -1,0 +1,4 @@
+reads orig 5607 cand 5580
+distinct (depth, offset) orig 4926 cand 4926  same set: True
+orig-only extra reads: [('1:36', 20), ('1:3300', 1), ('1:3364', 1), ('2:356', 4), ('2:452', 1), ('2:24388', 1)]
+cand-only extra reads: [('2:23876', 1)]
