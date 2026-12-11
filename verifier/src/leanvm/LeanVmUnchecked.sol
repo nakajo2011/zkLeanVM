@@ -10,6 +10,18 @@ library LeanVmUnchecked {
         }
     }
 
+    /// @dev Reverts with solc's own out-of-bounds Panic(0x32) unless `inRange`: a length check
+    /// hoisted from the checked reads it stands in for, with the same revert data.
+    function inBounds(bool inRange) internal pure {
+        if (!inRange) {
+            assembly ("memory-safe") {
+                mstore(0, shl(224, 0x4e487b71))
+                mstore(4, 0x32)
+                revert(0, 0x24)
+            }
+        }
+    }
+
     function put(uint256[] memory values, uint256 index, uint256 value) internal pure {
         assembly ("memory-safe") {
             mstore(add(add(values, 32), shl(5, index)), value)
