@@ -245,8 +245,8 @@ library LeanVmWhir {
         queries.points = new uint256[](params.queries);
         queries.values = new uint256[](params.queries);
         uint256 weightsPtr;
-        if (params.fold == 4) weightsPtr = Folding.prepare16(foldPoint, baseLeaf);
-        else if (params.fold == 5) weightsPtr = Folding.prepare32(foldPoint, baseLeaf);
+        if (params.fold == 4) weightsPtr = Folding.prepareTable16(foldPoint, baseLeaf);
+        else if (params.fold == 5) weightsPtr = Folding.prepareTable32(foldPoint, baseLeaf);
         if (cursor.codec == 1) {
             uint256[] memory leafOffsets;
             (leafOffsets, cursor.offset) = Merkle.openBatch(
@@ -311,8 +311,11 @@ library LeanVmWhir {
         queries.points = powBaseMany(params.generator, height, indices);
         queries.values = new uint256[](params.queries);
         uint256 weightsPtr;
-        if (params.fold == 4) weightsPtr = Folding.prepare16(foldPoint, baseLeaf);
-        else if (params.fold == 5) weightsPtr = Folding.prepare32(foldPoint, baseLeaf);
+        // The folding weights and everything allocated after them are dropped at the end.
+        assembly ("memory-safe") { weightsPtr := mload(0x40) }
+        uint256 scratch = weightsPtr;
+        if (params.fold == 4) weightsPtr = Folding.prepareTable16(foldPoint, baseLeaf);
+        else if (params.fold == 5) weightsPtr = Folding.prepareTable32(foldPoint, baseLeaf);
         if (batchCodec) {
             uint256[] memory leafOffsets;
             (leafOffsets, cursor.offset) = Merkle.openBatch(
@@ -343,6 +346,7 @@ library LeanVmWhir {
                 queries.values[i] = value;
             }
         }
+        assembly ("memory-safe") { mstore(0x40, scratch) }
     }
 
     /// @dev The first C1 STIR query set authenticates two base-field trees.
@@ -375,9 +379,9 @@ library LeanVmWhir {
         }
         uint256 weightsPtr;
         if (params.fold == 4) {
-            weightsPtr = Folding.prepare16(foldPoint, true);
+            weightsPtr = Folding.prepareTable16(foldPoint, true);
         } else if (params.fold == 5) {
-            weightsPtr = Folding.prepare32(foldPoint, true);
+            weightsPtr = Folding.prepareTable32(foldPoint, true);
         }
         uint256 primaryOffset = cursor.offset;
         uint256[] memory rowNumbers;
@@ -414,10 +418,10 @@ library LeanVmWhir {
         uint256 weightsPtr
     ) private pure returns (uint256 value) {
         if (width == 16) {
-            return Folding.fold16(openings, offset, weightsPtr, baseLeaf);
+            return Folding.tableFold16(openings, offset, weightsPtr, baseLeaf);
         }
         if (width == 32) {
-            return Folding.fold32(openings, offset, weightsPtr, baseLeaf, foldPoint[0]);
+            return Folding.tableFold32(openings, offset, weightsPtr, baseLeaf);
         }
         uint256 scratch;
         assembly ("memory-safe") { scratch := mload(0x40) }
@@ -1307,8 +1311,8 @@ library LeanVmWhir {
             indices[i] = state.sampleIndex(height);
         }
         uint256 weightsPtr;
-        if (params.fold == 4) weightsPtr = Folding.prepare16(foldPoint, true);
-        else if (params.fold == 5) weightsPtr = Folding.prepare32(foldPoint, true);
+        if (params.fold == 4) weightsPtr = Folding.prepareTable16(foldPoint, true);
+        else if (params.fold == 5) weightsPtr = Folding.prepareTable32(foldPoint, true);
         uint256 primaryOffset = cursor.offset;
         uint256[] memory rowNumbers;
         uint256 batchBytes;
