@@ -1,0 +1,2 @@
+GroupedLogupKeccakPow28T6 LeanVmExecutionClaims:-3424 42 41
+GroupedLogupKeccakPow28T6 LeanVmWhirRounds:-224 1 12
