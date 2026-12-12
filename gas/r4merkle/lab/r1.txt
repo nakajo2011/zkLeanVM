@@ -1,0 +1,55 @@
+r1_c0.sol size 23842 merkle 532759 656981 sum 1189740 tx 6081965 6842969
+r1_cond.sol size 23795 merkle 527687 652024 sum 1179711 tx 6075996 6837232
+r1_cont.sol size 23836 merkle 523729 648324 sum 1172053 tx 6072038 6833532
+r1_contpost.sol size 24407 merkle 531078 655133 sum 1186211 tx 6079387 6840341
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/work/verifier/../tools/verifier-gas/txgas.py", line 37, in <module>
+    addr = deploy(art, claims, deploy(parts["LeanVmWhirRounds"]))
+  File "/work/verifier/../tools/verifier-gas/txgas.py", line 35, in deploy
+    return send({"data": a["bytecode"]["object"] + "".join(x[2:].rjust(64, "0") for x in args)})["contractAddress"]
+  File "/work/verifier/../tools/verifier-gas/txgas.py", line 32, in send
+    assert int(r["status"], 16) == 1, "reverted"
+AssertionError: reverted
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/work/verifier/../tools/verifier-gas/txgas.py", line 37, in <module>
+    addr = deploy(art, claims, deploy(parts["LeanVmWhirRounds"]))
+  File "/work/verifier/../tools/verifier-gas/txgas.py", line 35, in deploy
+    return send({"data": a["bytecode"]["object"] + "".join(x[2:].rjust(64, "0") for x in args)})["contractAddress"]
+  File "/work/verifier/../tools/verifier-gas/txgas.py", line 32, in send
+    assert int(r["status"], 16) == 1, "reverted"
+AssertionError: reverted
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+r1_der.sol size 24663 merkle   sum 0 tx  
+r1_let.sol size 23795 merkle 527687 652024 sum 1179711 tx 6075996 6837232
+r1_odd1.sol size 23797 merkle 529775 653914 sum 1183689 tx 6078084 6839122
+r1_odd2.sol size 23797 merkle 529775 653914 sum 1183689 tx 6078084 6839122
+r1_odd3.sol size 23795 merkle 527687 652024 sum 1179711 tx 6075996 6837232
+r1_odd4.sol size 23797 merkle 529775 653914 sum 1183689 tx 6078084 6839122
+r1_odd5.sol size 23795 merkle 527687 652024 sum 1179711 tx 6075996 6837232
+r1_off.sol size 23795 merkle 527687 652024 sum 1179711 tx 6075996 6837232
+r1_p1.sol size 23803 merkle 533716 657660 sum 1191376 tx 6082025 6842868
+r1_px.sol size 23834 merkle 527732 651868 sum 1179600 tx 6083147 6843954
+r1_store.sol size 23799 merkle 533992 657888 sum 1191880 tx 6082301 6843096

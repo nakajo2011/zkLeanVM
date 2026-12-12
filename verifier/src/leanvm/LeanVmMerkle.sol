@@ -6,11 +6,14 @@ pragma solidity ^0.8.28;
 ///
 /// Batch openings keep their frontier interleaved: entry k holds the node number
 /// followed by its digest(s), at a fixed stride (64 bytes for one tree, 128 for
-/// three). Node hashes use a 65-byte buffer in unallocated memory just above the
+/// three). Node hashes use a 65-byte buffer in unallocated memory 32 bytes above the
 /// free memory pointer (which is never written by a walk): its first byte holds the
 /// 0x01 domain byte, followed by the left and the right digest slot. Both digest slots
 /// only ever receive masked digests or 30-byte calldata copies, so their last two
-/// bytes stay zero.
+/// bytes stay zero. Each level stores an all-ones sentinel in the node word just past
+/// its live entries (at most at the free memory pointer, below the hash buffer). Node
+/// numbers are below 2^30, so no node + 1 equals the sentinel, and the sibling test
+/// needs no bounds comparison.
 library LeanVmMerkle {
     uint256 internal constant MODULUS = 2_130_706_433;
     uint256 internal constant DIGEST_MASK = type(uint256).max << 16;
@@ -167,43 +170,13 @@ library LeanVmMerkle {
                 if iszero(levels) { leave }
                 let treeBytes2 := add(treeBytes, treeBytes)
                 for { } levels { levels := sub(levels, 1) } {
+                    mstore(lastEnd, not(0))
                     let write := first
                     // Outputs never pass the inputs still to be read.
                     for { let read := first } lt(read, lastEnd) { write := add(write, 128) } {
                         let node := mload(read)
                         mstore(write, shr(1, node))
-                        switch and(node, 1)
-                        case 0 {
-                            let next := add(read, 128)
-                            switch and(lt(next, lastEnd), eq(mload(next), add(node, 1)))
-                            case 0 {
-                                mstore(hL, mload(add(read, 32)))
-                                calldatacopy(hR, lastCursor, 30)
-                                mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
-                                mstore(hL, mload(add(read, 64)))
-                                calldatacopy(hR, add(lastCursor, treeBytes), 30)
-                                mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
-                                mstore(hL, mload(add(read, 96)))
-                                calldatacopy(hR, add(lastCursor, treeBytes2), 30)
-                                mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
-                                lastCursor := add(lastCursor, 30)
-                                read := next
-                            }
-                            default {
-                                // The next live node is the right sibling; its digests follow.
-                                mstore(hL, mload(add(read, 32)))
-                                mstore(hR, mload(add(read, 160)))
-                                mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
-                                mstore(hL, mload(add(read, 64)))
-                                mstore(hR, mload(add(read, 192)))
-                                mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
-                                mstore(hL, mload(add(read, 96)))
-                                mstore(hR, mload(add(read, 224)))
-                                mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
-                                read := add(read, 256)
-                            }
-                        }
-                        default {
+                        if and(node, 1) {
                             mstore(hR, mload(add(read, 32)))
                             calldatacopy(hL, lastCursor, 30)
                             mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
@@ -215,13 +188,41 @@ library LeanVmMerkle {
                             mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
                             lastCursor := add(lastCursor, 30)
                             read := add(read, 128)
+                            continue
+                        }
+                        switch eq(mload(add(read, 128)), add(node, 1))
+                        case 0 {
+                            mstore(hL, mload(add(read, 32)))
+                            calldatacopy(hR, lastCursor, 30)
+                            mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
+                            mstore(hL, mload(add(read, 64)))
+                            calldatacopy(hR, add(lastCursor, treeBytes), 30)
+                            mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
+                            mstore(hL, mload(add(read, 96)))
+                            calldatacopy(hR, add(lastCursor, treeBytes2), 30)
+                            mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
+                            lastCursor := add(lastCursor, 30)
+                            read := add(read, 128)
+                        }
+                        default {
+                            mstore(hL, mload(add(read, 32)))
+                            mstore(hR, mload(add(read, 160)))
+                            mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
+                            mstore(hL, mload(add(read, 64)))
+                            mstore(hR, mload(add(read, 192)))
+                            mstore(add(write, 64), and(keccak256(hS, 65), not(0xffff)))
+                            mstore(hL, mload(add(read, 96)))
+                            mstore(hR, mload(add(read, 224)))
+                            mstore(add(write, 96), and(keccak256(hS, 65), not(0xffff)))
+                            read := add(read, 256)
                         }
                     }
                     lastEnd := write
                 }
             }
-            // Node hashes use 65 bytes of unallocated memory above the free pointer.
-            let buffer := mload(0x40)
+            // Node hashes use 65 bytes of unallocated memory 32 bytes above the free pointer;
+            // the word at the free pointer may receive the first level's sentinel.
+            let buffer := add(mload(0x40), 32)
             mstore(buffer, 1)
             mstore(add(buffer, 32), 0)
             mstore(add(buffer, 64), 0)
@@ -281,13 +282,18 @@ library LeanVmMerkle {
                     value := mload(add(source, shl(5, i)))
                     inRange_ := and(inRange_, lt(value, limit))
                     let key := or(shl(16, value), i)
-                    let slot := add(base, shl(5, i))
-                    for { } gt(slot, base) { slot := sub(slot, 32) } {
-                        let previous := mload(sub(slot, 32))
-                        if lt(previous, key) { break }
-                        mstore(slot, previous)
+                    // Keys are distinct (their low 16 bits are the query number): binary search
+                    // for the first slot holding a larger key, then shift the tail up by one word.
+                    let end := add(base, shl(5, i))
+                    let lo := base
+                    for { let hi := end } lt(lo, hi) { } {
+                        let mid := add(lo, shl(5, shr(6, sub(hi, lo))))
+                        switch lt(mload(mid), key)
+                        case 0 { hi := mid }
+                        default { lo := add(mid, 32) }
                     }
-                    mstore(slot, key)
+                    mcopy(add(lo, 32), lo, sub(end, lo))
+                    mstore(lo, key)
                 }
             }
             function writeUnique(at, keysEnd, out, stride_, rowsData, row, rowScale_) -> unique_ {
@@ -338,21 +344,14 @@ library LeanVmMerkle {
                 // each lane to 31 bits prevents carries into an adjacent lane; the bias
                 // then carries into a lane's top bit exactly when its low 31 bits are at
                 // least p. Lanes with the top bit set are also >= p.
-                // Literal constants keep the loop state to three stack slots.
+                // Literal constants keep the loop state to three stack slots; 16 words per block.
                 let total := mul(count_, leafScalars_)
                 let at := rowPointer
                 let acc := 0
-                for { let blockEnd := add(at, shl(7, shr(5, total))) } lt(at, blockEnd) { at := add(at, 128) } {
-                    let w0 := calldataload(at)
-                    let w1 := calldataload(add(at, 32))
-                    let w2 := calldataload(add(at, 64))
-                    let w3 := calldataload(add(at, 96))
-                    acc := or(
-                        or(or(acc, or(w0, add(and(w0, 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(w1, add(and(w1, 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))),
-                        or(or(w2, add(and(w2, 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff)), or(w3, add(and(w3, 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff)))
-                    )
+                for { let blockEnd := add(at, shl(9, shr(7, total))) } lt(at, blockEnd) { at := add(at, 512) } {
+                    acc := or(acc, or(or(or(or(or(or(or(or(or(or(or(or(or(or(or(or(calldataload(at), add(and(calldataload(at), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff)), or(calldataload(add(at, 32)), add(and(calldataload(add(at, 32)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 64)), add(and(calldataload(add(at, 64)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 96)), add(and(calldataload(add(at, 96)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 128)), add(and(calldataload(add(at, 128)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 160)), add(and(calldataload(add(at, 160)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 192)), add(and(calldataload(add(at, 192)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 224)), add(and(calldataload(add(at, 224)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 256)), add(and(calldataload(add(at, 256)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 288)), add(and(calldataload(add(at, 288)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 320)), add(and(calldataload(add(at, 320)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 352)), add(and(calldataload(add(at, 352)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 384)), add(and(calldataload(add(at, 384)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 416)), add(and(calldataload(add(at, 416)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 448)), add(and(calldataload(add(at, 448)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))), or(calldataload(add(at, 480)), add(and(calldataload(add(at, 480)), 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff))))
                 }
-                for { let wordsEnd := add(at, shl(5, and(shr(3, total), 3))) } lt(at, wordsEnd) { at := add(at, 32) } {
+                for { let wordsEnd := add(at, shl(5, and(shr(3, total), 15))) } lt(at, wordsEnd) { at := add(at, 32) } {
                     let word := calldataload(at)
                     acc := or(acc, or(word, add(and(word, 0x7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff7fffffff), 0x00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff00ffffff)))
                 }
@@ -409,28 +408,27 @@ library LeanVmMerkle {
                 lastCursor := cursor
                 if iszero(levels) { leave }
                 for { } levels { levels := sub(levels, 1) } {
+                    mstore(lastEnd, not(0))
                     let write := first
                     for { let read := first } lt(read, lastEnd) { write := add(write, 64) } {
                         let node_ := mload(read)
                         mstore(write, shr(1, node_))
-                        switch and(node_, 1)
-                        case 0 {
-                            mstore(hL, mload(add(read, 32)))
-                            let next := add(read, 64)
-                            switch and(lt(next, lastEnd), eq(mload(next), add(node_, 1)))
-                            case 0 {
-                                calldatacopy(hR, lastCursor, 30)
-                                lastCursor := add(lastCursor, 30)
-                                read := next
-                            }
-                            default {
-                                mstore(hR, mload(add(read, 96)))
-                                read := add(read, 128)
-                            }
-                        }
-                        default {
+                        if and(node_, 1) {
                             mstore(hR, mload(add(read, 32)))
                             calldatacopy(hL, lastCursor, 30)
+                            lastCursor := add(lastCursor, 30)
+                            read := add(read, 64)
+                            mstore(add(write, 32), and(keccak256(hS, 65), not(0xffff)))
+                            continue
+                        }
+                        mstore(hL, mload(add(read, 32)))
+                        switch sub(mload(add(read, 64)), add(node_, 1))
+                        case 0 {
+                            mstore(hR, mload(add(read, 96)))
+                            read := add(read, 128)
+                        }
+                        default {
+                            calldatacopy(hR, lastCursor, 30)
                             lastCursor := add(lastCursor, 30)
                             read := add(read, 64)
                         }
@@ -439,8 +437,9 @@ library LeanVmMerkle {
                     lastEnd := write
                 }
             }
-            // Node hashes use 65 bytes of unallocated memory above the free pointer.
-            let buffer := mload(0x40)
+            // Node hashes use 65 bytes of unallocated memory 32 bytes above the free pointer;
+            // the word at the free pointer may receive the first level's sentinel.
+            let buffer := add(mload(0x40), 32)
             mstore(buffer, 1)
             mstore(add(buffer, 32), 0)
             mstore(add(buffer, 64), 0)
