@@ -283,51 +283,59 @@ contract CanonProbe {
         G.Claims memory c;
         G.Challenges memory h;
         uint256[] memory p;
-            assembly ("memory-safe") {
-                // A dynamic array `relative` bytes past `base`, inside [.., end).
-                function array(base, relative, end) -> pointer {
-                    if gt(relative, 0xffffffffffffffff) { revert(0, 0) }
-                    pointer := add(base, relative)
-                    if gt(add(pointer, 0x20), end) { revert(0, 0) }
-                    let length := mload(pointer)
-                    if gt(length, 0xffffffffffffffff) { revert(0, 0) }
-                    if gt(add(add(pointer, 0x20), shl(5, length)), end) { revert(0, 0) }
+        assembly ("memory-safe") {
+            // A dynamic array `relative` bytes past `base`, inside [.., end).
+            function array(base, relative, end) -> pointer {
+                if gt(relative, 0xffffffffffffffff) { revert(0, 0) }
+                pointer := add(base, relative)
+                if gt(add(pointer, 0x20), end) { revert(0, 0) }
+                let length := mload(pointer)
+                if gt(length, 0xffffffffffffffff) { revert(0, 0) }
+                if gt(add(add(pointer, 0x20), shl(5, length)), end) { revert(0, 0) }
+            }
+            // A tuple head of `words` words `relative` bytes past `base`, inside [.., end).
+            function head(base, relative, words, end) -> pointer {
+                if gt(relative, 0xffffffffffffffff) { revert(0, 0) }
+                pointer := add(base, relative)
+                if gt(add(pointer, shl(5, words)), end) { revert(0, 0) }
+            }
+            let m := mload(0x40)
+            let size := sub(calldatasize(), 4)
+            calldatacopy(m, 4, size)
+            let end := add(m, size)
+            // Heads of l (8 words), c (2), its two groups (5 + 5) and h (5) lie past the copy,
+            // which is never written: what an array reads depends only on the calldata.
+            l := and(add(end, 31), not(31))
+            mstore(0x40, add(l, 0x320))
+            let base := add(m, sub(layout, 4))
+            mstore(l, base)
+            mstore(add(l, 0x20), add(base, 0xa0))
+            mstore(add(l, 0x40), add(base, 0x140))
+            mstore(add(l, 0x60), add(base, 0x1e0))
+            mstore(add(l, 0x80), mload(add(base, 0x240)))
+            mstore(add(l, 0xa0), mload(add(base, 0x260)))
+            mstore(add(l, 0xc0), mload(add(base, 0x280)))
+            mstore(add(l, 0xe0), mload(add(base, 0x2a0)))
+            // Claims {uint256[][5] values, uint256[][5] points}
+            let source := head(m, sub(claims, 4), 2, end)
+            c := add(l, 0x100)
+            for { let k := 0 } lt(k, 0x40) { k := add(k, 0x20) } {
+                let group := head(source, mload(add(source, k)), 5, end)
+                let table := add(add(c, 0x40), mul(k, 5))
+                mstore(add(c, k), table)
+                for { let i := 0 } lt(i, 0xa0) { i := add(i, 0x20) } {
+                    mstore(add(table, i), array(group, mload(add(group, i)), end))
                 }
-                // A tuple head of `words` words `relative` bytes past `base`, inside [.., end).
-                function head(base, relative, words, end) -> pointer {
-                    if gt(relative, 0xffffffffffffffff) { revert(0, 0) }
-                    pointer := add(base, relative)
-                    if gt(add(pointer, shl(5, words)), end) { revert(0, 0) }
-                }
-                let m := mload(0x40)
-                let size := sub(calldatasize(), 4)
-                calldatacopy(m, 4, size)
-                let end := add(m, size)
-                l := and(add(end, 31), not(31))
-                mstore(0x40, add(l, 0x100))
-                let base := add(m, sub(layout, 4))
-                mstore(l, base)
-                mstore(add(l, 0x20), add(base, 0xa0))
-                mstore(add(l, 0x40), add(base, 0x140))
-                mstore(add(l, 0x60), add(base, 0x1e0))
-                mstore(add(l, 0x80), mload(add(base, 0x240)))
-                mstore(add(l, 0xa0), mload(add(base, 0x260)))
-                mstore(add(l, 0xc0), mload(add(base, 0x280)))
-                mstore(add(l, 0xe0), mload(add(base, 0x2a0)))
-                // Claims {uint256[][5] values, uint256[][5] points}
-                c := head(m, sub(claims, 4), 2, end)
-                for { let k := 0 } lt(k, 0x40) { k := add(k, 0x20) } {
-                    let group := head(c, mload(add(c, k)), 5, end)
-                    mstore(add(c, k), group)
-                    for { let i := 0 } lt(i, 0xa0) { i := add(i, 0x20) } {
-                        mstore(add(group, i), array(group, mload(add(group, i)), end))
-                    }
-                }
-                // Challenges {gamma, betaEq, equality, alpha, balance}
-                h := head(m, sub(challenges, 4), 5, end)
-                mstore(add(h, 0x20), array(h, mload(add(h, 0x20)), end))
-                mstore(add(h, 0x40), array(h, mload(add(h, 0x40)), end))
-                p := sub(add(m, sub(point.offset, 4)), 0x20)
+            }
+            // Challenges {gamma, betaEq, equality, alpha, balance}
+            source := head(m, sub(challenges, 4), 5, end)
+            h := add(c, 0x180)
+            mstore(h, mload(source))
+            mstore(add(h, 0x20), array(source, mload(add(source, 0x20)), end))
+            mstore(add(h, 0x40), array(source, mload(add(source, 0x40)), end))
+            mstore(add(h, 0x60), mload(add(source, 0x60)))
+            mstore(add(h, 0x80), mload(add(source, 0x80)))
+            p := sub(add(m, sub(point.offset, 4)), 0x20)
         }
         l;
         bool ok = canon(h.gamma) && canon(h.alpha) && canon(h.balance) && all(h.betaEq) && all(h.equality) && all(p);
