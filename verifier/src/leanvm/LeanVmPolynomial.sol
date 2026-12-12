@@ -257,18 +257,30 @@ library LeanVmPolynomial {
             // The subtraction runs only when offset <= y.length.
             require(offset <= y.length && x.length == y.length - offset, "NEXT_DIM");
         }
+        // Per coordinate, with a = x(1-y), b = y(1-x), e = 1 - a - b:
+        //   out' = a*out + eq*b, eq' = eq*e, product' = product*xy.
+        // Since eq*b = eq - eq*a - eq', out' = a*(out - eq) + (eq - eq'): four products
+        // instead of five. Coordinate 0 starts from out = 0, eq = product = ONE, so
+        // out = b, eq = e, product = xy. All operands are canonical (sampled points).
         equality = ONE;
         uint256 product = ONE;
         // offset + i < offset + x.length = y.length (required above).
-        for (uint256 i; i < x.length;) {
+        if (x.length != 0) {
+            uint256 x0 = U.at(x, 0);
+            uint256 y0 = U.at(y, offset);
+            product = Packed.mul(x0, y0);
+            out = EF.sub(y0, product);
+            equality = Packed.eq(x0, y0);
+        }
+        for (uint256 i = 1; i < x.length;) {
             uint256 xi = U.at(x, i);
             uint256 yi;
             unchecked { yi = U.at(y, offset + i); }
             uint256 xy = Packed.mul(xi, yi);
             uint256 xOnly = EF.sub(xi, xy);
-            uint256 yOnly = EF.sub(yi, xy);
-            out = EF.mulAdd(equality, yOnly, Packed.mul(xOnly, out));
-            equality = Packed.mul(equality, EF.sub(ONE, EF.add(xOnly, yOnly)));
+            uint256 next = Packed.mul(equality, EF.sub(ONE, EF.add(xOnly, EF.sub(yi, xy))));
+            out = EF.mulAdd(xOnly, EF.sub(out, equality), EF.sub(equality, next));
+            equality = next;
             product = Packed.mul(product, xy);
             unchecked { ++i; }
         }

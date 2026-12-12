@@ -21,9 +21,9 @@ library LeanVmAirLinear {
     }
 
     /// @dev Two Poseidon full rounds in place: add the round constants, cube, apply the
-    /// circulant MDS. `state` holds canonical packed quintic values. Cubes are spread to
-    /// 40-bit lanes and stored twice, so row i reads sixteen consecutive words from i.
-    /// MDS rows sum to 371, so each lane stays below 371*(p-1) < 2^40.
+    /// circulant MDS. `state` holds canonical packed quintic values. The MDS is evaluated
+    /// as its two halves modulo x^8 - 1 and x^8 + 1 (8 + 8 scalar products per pair of
+    /// outputs instead of 32), exactly over the integers; see the bounds in the block.
     function fullRoundPair(uint256[16] memory state, bytes memory constants, uint256 offset)
         internal
         pure
@@ -67,66 +67,89 @@ library LeanVmAirLinear {
                 let c6 := and(0xffffffffffffffff, W)
                 out := or(shl(160, mod(add(add(add(sub(0x3f800000800000000, c5), c7), c8), c2), 0x7f000001)), or(or(shl(192, mod(add(c6, shr(192, X)), 0x7f000001)), or(mod(add(and(0xffffffffffffffff00000000000000000000000000000000, X), shl(128, add(sub(0x3f800000800000000, c6), c8))), 0x7f00000100000000000000000000000000000000), shl(224, mod(add(sub(0x3f800000800000000, c8), add(c5, c0)), 0x7f000001)))), shl(96, mod(add(sub(0x3f800000800000000, c7), sub(shr(64, W), shl(64, c2))), 0x7f000001))))
             }
-            let p := 0x7f000001
-            let m := 0xffffffff
-            let lane := 0xffffffffff
-            // 32 temporary words past the free pointer; nothing here outlives the block.
+            // state[i] + round constant (lane 0), cubed, spread to lanes at bits 128 (c0), 212 (c1),
+            // 64 (c2), 170 (c3), 0 (c4): the even lanes keep their 64-bit spacing, each lane has
+            // at least 42 bits of room, and the top one ends at bit 254.
+            function sbox(st, rcp, i) -> s {
+                let v := mload(add(st, shl(5, i)))
+                v := shr(96, cubeE(or(
+                    shl(224, mod(add(shr(224, v), shr(224, mload(add(rcp, shl(2, i))))), 0x7f000001)),
+                    and(v, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+                )))
+                s := or(
+                    and(v, 0xffffffff00000000ffffffff00000000ffffffff),
+                    or(shl(138, and(v, 0xffffffff00000000)), shl(116, and(v, 0xffffffff000000000000000000000000)))
+                )
+            }
+            // Twice a canonical output in that layout (each lane even, < 2^42) -> packed canonical.
+            function pack(w) -> out {
+                let p := 0x7f000001
+                let lane := 0x3ffffffffff
+                w := shr(1, w)
+                out := or(
+                    or(
+                        or(shl(224, mod(and(shr(128, w), lane), p)), shl(192, mod(shr(212, w), p))),
+                        or(shl(160, mod(and(shr(64, w), lane), p)), shl(128, mod(and(shr(170, w), lane), p)))
+                    ),
+                    shl(96, mod(and(w, lane), p))
+                )
+            }
+            // The circulant MDS y_i = sum_k c_k x_(i+k mod 16), first row
+            // c = 1,1,51,1,11,17,2,1,101,63,15,2,67,22,13,3, via x^16 - 1 = (x^8 - 1)(x^8 + 1):
+            // for i < 8, S_i = y_i + y_(i+8) = sum_k (c_k + c_(k+8)) u_(i+k mod 8) with u_j = x_j + x_(j+8),
+            // and D_i = y_i - y_(i+8) = sum_k (c_(k+8) - c_k) d_(i+k) with d_m = x_(m+8) - x_m
+            // (indices mod 16, d_(m+8) = -d_m). The slots hold T_m = d_m + p >= 1, and a negative
+            // coefficient (only k = 2: 15 - 51) reads T_(m+8) - p = -(T_m - p) instead, so
+            // N_i = sum_k |c_(k+8) - c_k| T_.. = D_i + 273 p (273 = sum of the moduli) per lane.
+            // Then 2 y_i = S_i + N_i - 273 p and 2 y_(i+8) = S_i + 273 p - N_i, exactly as integers.
+            // Lanes: x canonical, u <= 2p - 2, T <= 2p - 1, so S <= 371 (2p - 2) and N <= 273 (2p - 1),
+            // S + N <= 1288 p and S + 273 p <= 1015 p are below 2^42: no lane reaches the next one.
+            // The words are only added, subtracted and scaled by constants, so each final word is
+            // exactly sum_k 2 y_k 2^pos_k; what matters is that every final lane 2 y_k <= 742 (p - 1)
+            // lies in [0, 2^42) and the word below 2^256.
+            // p48 / p273 hold p / 273 p in every lane.
+            let p273 := 0x876f00011121dbc000444876f000111000000876f000111000000876f000111
+            let p48 := 0x7f000001001fc000004007f000001000000007f000001000000007f000001
+            // Temporary words past the free pointer, nothing here outlives the block:
+            // [0, 512) u_0..u_7 twice, [512, 1088) T_0..T_17 (T_16 = T_0, T_17 = T_1).
             let scratch := mload(0x40)
             let rc := add(add(constants, 32), shl(2, offset))
             for { let round := 0 } lt(round, 2) { round := add(round, 1) } {
-                for { let i := 0 } lt(i, 16) { i := add(i, 1) } {
-                    let v := mload(add(state, shl(5, i)))
-                    v := or(
-                        shl(224, mod(add(shr(224, v), shr(224, mload(add(rc, shl(2, i))))), p)),
-                        and(v, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
-                    )
-                    v := cubeE(v)
-                    v := or(
-                        or(
-                            or(shr(224, v), shl(40, and(shr(192, v), m))),
-                            or(shl(80, and(shr(160, v), m)), shl(120, and(shr(128, v), m)))
-                        ),
-                        shl(160, and(shr(96, v), m))
-                    )
-                    let dst := add(scratch, shl(5, i))
-                    mstore(dst, v)
-                    mstore(add(dst, 512), v)
+                for { let j := 0 } lt(j, 8) { j := add(j, 1) } {
+                    let a := sbox(state, rc, j)
+                    let b := sbox(state, rc, add(j, 8))
+                    let dst := add(scratch, shl(5, j))
+                    let u := add(a, b)
+                    mstore(dst, u)
+                    mstore(add(dst, 256), u)
+                    let t := sub(add(b, p48), a)
+                    mstore(add(dst, 512), t)
+                    mstore(add(dst, 1024), t)
+                    mstore(add(dst, 768), sub(add(a, p48), b))
                 }
                 rc := add(rc, 64)
-                for { let i := 0 } lt(i, 16) { i := add(i, 1) } {
-                    // First row 1,1,51,1,11,17,2,1,101,63,15,2,67,22,13,3; row i is its rotation.
+                for { let i := 0 } lt(i, 8) { i := add(i, 1) } {
                     let base := add(scratch, shl(5, i))
-                    let a := add(mload(base), mload(add(base, 32)))
-                    a := add(a, mul(51, mload(add(base, 64))))
-                    a := add(a, mload(add(base, 96)))
-                    a := add(a, mul(11, mload(add(base, 128))))
-                    a := add(a, mul(17, mload(add(base, 160))))
-                    a := add(a, shl(1, mload(add(base, 192))))
-                    a := add(a, mload(add(base, 224)))
-                    a := add(a, mul(101, mload(add(base, 256))))
-                    a := add(a, mul(63, mload(add(base, 288))))
-                    a := add(a, mul(15, mload(add(base, 320))))
-                    a := add(a, shl(1, mload(add(base, 352))))
-                    a := add(a, mul(67, mload(add(base, 384))))
-                    a := add(a, mul(22, mload(add(base, 416))))
-                    a := add(a, mul(13, mload(add(base, 448))))
-                    a := add(a, mul(3, mload(add(base, 480))))
-                    mstore(
-                        add(state, shl(5, i)),
-                        or(
-                            or(
-                                or(
-                                    shl(224, mod(and(a, lane), p)),
-                                    shl(192, mod(and(shr(40, a), lane), p))
-                                ),
-                                or(
-                                    shl(160, mod(and(shr(80, a), lane), p)),
-                                    shl(128, mod(and(shr(120, a), lane), p))
-                                )
-                            ),
-                            shl(96, mod(shr(160, a), p))
-                        )
-                    )
+                    // c_k + c_(k+8) = 102,64,66,3,78,39,15,4
+                    let s := add(mul(102, mload(base)), shl(6, mload(add(base, 32))))
+                    s := add(s, mul(66, mload(add(base, 64))))
+                    s := add(s, mul(3, mload(add(base, 96))))
+                    s := add(s, mul(78, mload(add(base, 128))))
+                    s := add(s, mul(39, mload(add(base, 160))))
+                    s := add(s, mul(15, mload(add(base, 192))))
+                    s := add(s, shl(2, mload(add(base, 224))))
+                    // c_(k+8) - c_k = 100,62,-36,1,56,5,11,2
+                    base := add(base, 512)
+                    let n := add(mul(100, mload(base)), mul(62, mload(add(base, 32))))
+                    n := add(n, mul(36, mload(add(base, 320))))
+                    n := add(n, mload(add(base, 96)))
+                    n := add(n, mul(56, mload(add(base, 128))))
+                    n := add(n, mul(5, mload(add(base, 160))))
+                    n := add(n, mul(11, mload(add(base, 192))))
+                    n := add(n, shl(1, mload(add(base, 224))))
+                    let dst := add(state, shl(5, i))
+                    mstore(dst, pack(sub(add(s, n), p273)))
+                    mstore(add(dst, 256), pack(sub(add(s, p273), n)))
                 }
             }
         }
@@ -219,18 +242,20 @@ library LeanVmAirLinear {
                 let xlo := or(or(x0, shl(80, and(shr(192, x), m))), shl(160, and(shr(160, x), m)))
                 let xhi := or(and(shr(128, x), m), shl(80, and(shr(96, x), m)))
                 let row := add(table, shl(2, add(firstRow, shl(4, r))))
-                let vrow := add(table, shl(2, add(sparseV, shl(4, r))))
+                // v_(i-1) of round r, addressed as vrow + 4i.
+                let vrow := add(table, shl(2, sub(add(sparseV, shl(4, r)), 1)))
                 let w := shr(224, mload(row))
                 let alo := mul(xlo, w)
                 let ahi := mul(xhi, w)
-                for { let i := 1 } lt(i, 16) { i := add(i, 1) } {
-                    let slot := add(scratch, shl(6, i))
+                for { let slot := add(scratch, 64) } lt(slot, add(scratch, 1024)) { slot := add(slot, 64) } {
+                    // slot = scratch + 64i; k = 4i.
+                    let k := shr(4, sub(slot, scratch))
                     let tlo := mload(slot)
                     let thi := mload(add(slot, 32))
-                    w := shr(224, mload(add(row, shl(2, i))))
+                    w := shr(224, mload(add(row, k)))
                     alo := add(alo, mul(tlo, w))
                     ahi := add(ahi, mul(thi, w))
-                    w := shr(224, mload(add(vrow, shl(2, sub(i, 1)))))
+                    w := shr(224, mload(add(vrow, k)))
                     tlo := add(tlo, mul(xlo, w))
                     thi := add(thi, mul(xhi, w))
                     mstore(
@@ -302,11 +327,22 @@ library LeanVmAirLinear {
             for { let i := 0 } lt(i, 16) { i := add(i, 1) } {
                 let a := 0
                 let b := 0
-                for { let j := 0 } lt(j, 16) { j := add(j, 1) } {
-                    let scalar := shr(224, mload(add(rows, shl(2, add(shl(4, i), j)))))
-                    let src := add(scratch, shl(6, j))
+                // rows walks the 256 scalars in row-major order, four bytes each.
+                // Four scalars per iteration.
+                for { let src := scratch } lt(src, add(scratch, 1024)) { src := add(src, 256) } {
+                    let scalar := shr(224, mload(rows))
                     a := add(a, mul(scalar, mload(src)))
                     b := add(b, mul(scalar, mload(add(src, 32))))
+                    scalar := shr(224, mload(add(rows, 4)))
+                    a := add(a, mul(scalar, mload(add(src, 64))))
+                    b := add(b, mul(scalar, mload(add(src, 96))))
+                    scalar := shr(224, mload(add(rows, 8)))
+                    a := add(a, mul(scalar, mload(add(src, 128))))
+                    b := add(b, mul(scalar, mload(add(src, 160))))
+                    scalar := shr(224, mload(add(rows, 12)))
+                    rows := add(rows, 16)
+                    a := add(a, mul(scalar, mload(add(src, 192))))
+                    b := add(b, mul(scalar, mload(add(src, 224))))
                 }
                 mstore(
                     add(output, shl(5, i)),
