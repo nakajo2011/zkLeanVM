@@ -1,0 +1,18 @@
+ Container r4-whir-gas-run-d1dddd85826e Creating 
+ Container r4-whir-gas-run-d1dddd85826e Created 
+eqStart: caught_by=11 :: testCompleteGroupedTerminal testContinuationSharing testEqCanonical testEqExhaustiveSmall testEqGrid testEqMalformed testEqRandomAndMalformed testEqRawAndMalformed testFuzzConstraintAndContinuationWeights testFuzzEq testNonVacuous 
+eqOdd: caught_by=10 :: testContinuationSharing testEqCanonical testEqExhaustiveSmall testEqGrid testEqMalformed testEqRandomAndMalformed testEqRawAndMalformed testFuzzConstraintAndContinuationWeights testFuzzEq testNonVacuous 
+eqPeel: caught_by=10 :: testCompleteGroupedTerminal testContinuationSharing testEqCanonical testEqExhaustiveSmall testEqGrid testEqMalformed testEqRandomAndMalformed testEqRawAndMalformed testFuzzConstraintAndContinuationWeights testFuzzEq 
+parity: caught_by=1 :: testContinuationSharing 
+pairOff: caught_by=2 :: testCompleteGroupedTerminal testContinuationSharing 
+concatEq: caught_by=2 :: testCompleteGroupedTerminal testConcatShapes 
+concatOver: caught_by=1 :: testConcatShapes 
+padZero: caught_by=1 :: testHornerAllShapes 
+padMask: caught_by=1 :: testHornerAllShapes 
+wrap: caught_by=3 :: testFuzzThreeGroupWeights testGroupWeights testNonVacuous 
+bias: caught_by=0 :: 
+common: caught_by=8 :: testCompleteGroupedTerminal testCorners testFuzzShapes testFuzzThreeGroupWeights testGroupWeights testPerturbEachInput testRandomShapes testRealistic 
+sumcheckPut: caught_by=7 :: testCompleteGroupedTerminal testRejectEveryOpeningBatch testRejectHelperInitialOpening testRejectPrimaryInitialOpening testRejectSecondaryInitialOpening testRejectTrailingOpenings testRejectTrailingTranscript 
+flatten: caught_by=9 :: testCompleteGroupedTerminal testRejectEveryOpeningBatch testRejectHelperInitialOpening testRejectPrimaryInitialOpening testRejectSecondaryCommitment testRejectSecondaryInitialOpening testRejectTrailingOpenings testRejectTrailingTranscript testRejectWrongTrustedRoot 
+stirRow: caught_by=4 :: testCompleteGroupedTerminal testRejectEveryOpeningBatch testRejectTrailingOpenings testRejectTrailingTranscript 
+squares: caught_by=10 :: testCompleteGroupedTerminal testCorners testFuzzShapes testFuzzThreeGroupWeights testGroupWeights testNonVacuous testPerturbEachInput testRandomShapes testRangeOnly testRealistic 

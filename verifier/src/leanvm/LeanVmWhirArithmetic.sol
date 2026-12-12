@@ -2,6 +2,7 @@
 pragma solidity ^0.8.28;
 import { KoalaBearExt5 as EF } from "../field/KoalaBearExt5.sol";
 import { KoalaBearPackedField as Packed } from "../field/KoalaBearPackedField.sol";
+import { LeanVmUnchecked as U } from "./LeanVmUnchecked.sol";
 
 /// @dev Prepared evaluation of eq([x,x^2,...], point), with x in the base field.
 library LeanVmWhirArithmetic {
@@ -15,8 +16,13 @@ library LeanVmWhirArithmetic {
         uint256 pairs = variables / 2;
         cache = new uint256[](5 * pairs + 1);
         for (uint256 i; i < pairs; ++i) {
-            uint256 r = point[offset + 2 * i];
-            uint256 s = point[offset + 2 * i + 1];
+            // offset + 2i + 1 < offset + variables <= point.length (required above).
+            uint256 r;
+            uint256 s;
+            unchecked {
+                r = U.at(point, offset + 2 * i);
+                s = U.at(point, offset + 2 * i + 1);
+            }
             uint256 rs = Packed.mul(r, s);
             uint256 twiceRs = EF.add(rs, rs);
             uint256 twiceR = EF.add(r, r);
@@ -44,25 +50,38 @@ library LeanVmWhirArithmetic {
     function evaluateBaseEq(uint256[] memory cache, uint256 variables, uint256 x)
         internal pure returns (uint256 out)
     {
-        require(x < MODULUS && cache.length == 5 * (variables / 2) + 1, "EQ_CACHE");
+        return evaluateBaseEqFrom(cache, 0, variables, x);
+    }
+
+    /// @dev evaluateBaseEq for the point suffix that starts `2 * pairs` coordinates into the
+    /// point `cache` was prepared for: its pair forms are the cache's from pair `pairs` on, and
+    /// the two points have the same last coordinate (the odd one, if `variables` is odd).
+    function evaluateBaseEqFrom(
+        uint256[] memory cache,
+        uint256 pairs,
+        uint256 variables,
+        uint256 x
+    ) internal pure returns (uint256 out) {
+        // Checked: with pairs = 0 it reverts exactly as evaluateBaseEq's formula did.
+        require(x < MODULUS && cache.length == 5 * (pairs + variables / 2) + 1, "EQ_CACHE");
         uint256 current = x;
-        // evaluatePair for every pair and mulForms of the running product, as one loop; the
-        // first pair's forms start the product. No pairs leaves the forms of one.
+        uint256 start;
+        // The pair forms used start at pair `pairs`; the odd coordinate, if any, follows them.
+        assembly ("memory-safe") { start := add(add(cache, 32), mul(pairs, 160)) }
+        uint256 r;
+        // evaluatePair for every pair and mulForms of the running product; the first pair's
+        // forms start the product. No pairs leaves the forms of one.
         // Canonical coefficients and x keep every cubic lane below 4*(p-1)^2 < 2^64; the
         // product uses the same canonical 64-bit-lane convolution bounds.
         assembly ("memory-safe") {
-            let M := 0x7f000001
-            let low := 1
-            let rev := 0
-            let ptr := add(cache, 32)
-            let end := add(ptr, mul(shr(1, variables), 160))
-            for { } lt(ptr, end) { ptr := add(ptr, 160) } {
-                // evaluatePair(ptr, current).
-                let x2 := mulmod(current, current, M)
-                let x3 := mulmod(x2, current, M)
+            // Returns the forms (bLow, bRev) of the pair at ptr evaluated at x = cur, and cur^4.
+            function evaluatePair(ptr, cur) -> bLow, bRev, next {
+                let M := 0x7f000001
+                let x2 := mulmod(cur, cur, M)
+                let x3 := mulmod(x2, cur, M)
                 let pairLow :=
                     add(
-                        add(mload(ptr), mul(mload(add(ptr, 32)), current)),
+                        add(mload(ptr), mul(mload(add(ptr, 32)), cur)),
                         add(mul(mload(add(ptr, 64)), x2), mul(mload(add(ptr, 96)), x3))
                     )
                 let last :=
@@ -70,26 +89,58 @@ library LeanVmWhirArithmetic {
                         192,
                         mul(
                             mload(add(ptr, 128)),
-                            or(or(x3, shl(64, x2)), or(shl(128, current), shl(192, 1)))
+                            or(or(x3, shl(64, x2)), or(shl(128, cur), shl(192, 1)))
                         )
                     )
-                current := mulmod(x2, x2, M)
+                next := mulmod(x2, x2, M)
                 let p1 := mod(and(shr(64, pairLow), 0xffffffffffffffff), M)
                 let p2 := mod(and(shr(128, pairLow), 0xffffffffffffffff), M)
                 let p3 := mod(shr(192, pairLow), M)
-                let bLow :=
+                bLow :=
                     or(
                         or(mod(and(pairLow, 0xffffffffffffffff), M), shl(64, p1)),
                         or(shl(128, p2), shl(192, p3))
                     )
-                let bRev := or(or(mod(last, M), shl(64, p3)), or(shl(128, p2), shl(192, p1)))
-                switch eq(ptr, add(cache, 32))
-                case 1 {
-                    low := bLow
-                    rev := bRev
+                bRev := or(or(mod(last, M), shl(64, p3)), or(shl(128, p2), shl(192, p1)))
+            }
+            let low := 1
+            let rev := 0
+            let ptr := start
+            let end := add(ptr, mul(shr(1, variables), 160))
+            if lt(ptr, end) {
+                {
+                    let M := 0x7f000001
+                    let x2 := mulmod(current, current, M)
+                    let x3 := mulmod(x2, current, M)
+                    let pairLow :=
+                        add(
+                            add(mload(ptr), mul(mload(add(ptr, 32)), current)),
+                            add(mul(mload(add(ptr, 64)), x2), mul(mload(add(ptr, 96)), x3))
+                        )
+                    let last :=
+                        shr(
+                            192,
+                            mul(
+                                mload(add(ptr, 128)),
+                                or(or(x3, shl(64, x2)), or(shl(128, current), shl(192, 1)))
+                            )
+                        )
+                    current := mulmod(x2, x2, M)
+                    let p1 := mod(and(shr(64, pairLow), 0xffffffffffffffff), M)
+                    let p2 := mod(and(shr(128, pairLow), 0xffffffffffffffff), M)
+                    let p3 := mod(shr(192, pairLow), M)
+                    low :=
+                        or(
+                            or(mod(and(pairLow, 0xffffffffffffffff), M), shl(64, p1)),
+                            or(shl(128, p2), shl(192, p3))
+                        )
+                    rev := or(or(mod(last, M), shl(64, p3)), or(shl(128, p2), shl(192, p1)))
                 }
-                default {
+                for { ptr := add(ptr, 160) } lt(ptr, end) { ptr := add(ptr, 160) } {
+                    let bLow, bRev
+                    bLow, bRev, current := evaluatePair(ptr, current)
                     // mulForms(low, rev, bLow, bRev).
+                    let M := 0x7f000001
                     let c4 :=
                         add(
                             shr(192, mul(low, or(shr(64, bLow), shl(192, and(bRev, 0xffffffff))))),
@@ -136,9 +187,9 @@ library LeanVmWhirArithmetic {
                 ),
                 shl(96, and(rev, 0xffffffff))
             )
+            r := mload(end)
         }
         if (variables & 1 != 0) {
-            uint256 r = cache[cache.length - 1];
             uint256 term = EF.add(
                 EF.sub(ONE, r), EF.mulBase(EF.sub(EF.add(r, r), ONE), current)
             );

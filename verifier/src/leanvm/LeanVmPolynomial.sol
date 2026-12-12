@@ -165,6 +165,13 @@ library LeanVmPolynomial {
                 mstore(dst, or(or(shr(224, c), shl(80, and(shr(192, c), mask))), shl(160, and(shr(160, c), mask))))
                 mstore(add(dst, 32), or(and(shr(128, c), mask), shl(80, and(shr(96, c), mask))))
             }
+            // Zero coefficients up to a multiple of eight (fresh memory may hold anything), so the
+            // loop below takes eight per step; they add nothing to the lanes, and n rounded up
+            // stays <= 1024, so the lane bound above still holds.
+            for { } and(shl(6, 7), sub(end, spread)) { end := add(end, 64) } {
+                mstore(end, 0)
+                mstore(add(end, 32), 0)
+            }
             ok := 1
             let count := mload(points)
             for { let k := 0 } lt(k, count) { k := add(k, 1) } {
@@ -173,9 +180,30 @@ library LeanVmPolynomial {
                 let lo := 0
                 let hi := 0
                 let power := 1
-                for { let at := spread } lt(at, end) { at := add(at, 64) } {
+                for { let at := spread } lt(at, end) { at := add(at, 512) } {
                     lo := add(lo, mul(mload(at), power))
                     hi := add(hi, mul(mload(add(at, 32)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 64)), power))
+                    hi := add(hi, mul(mload(add(at, 96)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 128)), power))
+                    hi := add(hi, mul(mload(add(at, 160)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 192)), power))
+                    hi := add(hi, mul(mload(add(at, 224)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 256)), power))
+                    hi := add(hi, mul(mload(add(at, 288)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 320)), power))
+                    hi := add(hi, mul(mload(add(at, 352)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 384)), power))
+                    hi := add(hi, mul(mload(add(at, 416)), power))
+                    power := mulmod(power, z, p)
+                    lo := add(lo, mul(mload(add(at, 448)), power))
+                    hi := add(hi, mul(mload(add(at, 480)), power))
                     power := mulmod(power, z, p)
                 }
                 let value := or(
@@ -201,10 +229,13 @@ library LeanVmPolynomial {
         point = new uint256[](rounds);
         // Nothing to reduce. The early return also keeps this loop out of line.
         if (rounds == 0) return (point, target);
+        // Every caller passes a constant degree (2 or 11), so degree + 1 cannot wrap; i < rounds
+        // = point.length.
         for (uint256 i; i < rounds; ++i) {
-            uint256[] memory coefficients = state.readExtension(transcript, degree + 1);
+            uint256[] memory coefficients;
+            unchecked { coefficients = state.readExtension(transcript, degree + 1); }
             // readExtension returned degree + 1 >= 1 values; j < coefficients.length.
-            uint256 sum = coefficients[0];
+            uint256 sum = U.at(coefficients, 0);
             unchecked {
                 for (uint256 j; j < coefficients.length; ++j) {
                     sum = EF.add(sum, U.at(coefficients, j));
@@ -212,8 +243,9 @@ library LeanVmPolynomial {
             }
             require(sum == target, "SUMCHECK_IDENTITY");
             state.checkPow(transcript, powBits);
-            point[i] = state.sample();
-            target = horner(coefficients, point[i]);
+            uint256 challenge = state.sample();
+            U.put(point, i, challenge);
+            target = horner(coefficients, challenge);
         }
         finalValue = target;
     }
@@ -298,7 +330,7 @@ library LeanVmPolynomial {
         uint256 half = values.length * 32;
         for (uint256 i; i < point.length; ++i) {
             half >>= 1;
-            uint256 x = point[i];
+            uint256 x = U.at(point, i); // i < point.length
             uint256 at;
             uint256 end;
             assembly ("memory-safe") {
@@ -324,9 +356,12 @@ library LeanVmPolynomial {
 
     function log2(uint256 value) internal pure returns (uint256 out) {
         require(value != 0 && (value & (value - 1)) == 0, "POWER_OF_TWO");
-        while (value > 1) {
-            value >>= 1;
-            out += 1;
+        // out < 256: value has one set bit.
+        unchecked {
+            while (value > 1) {
+                value >>= 1;
+                ++out;
+            }
         }
     }
 }

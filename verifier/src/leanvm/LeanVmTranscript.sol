@@ -47,7 +47,7 @@ library LeanVmTranscript {
     {
         values = new uint256[](count);
         for (uint256 i; i < count; ++i) {
-            values[i] = sample(state);
+            U.put(values, i, sample(state)); // i < count = values.length
         }
     }
 
