@@ -13,7 +13,9 @@ optimizer_runs = 2000
 # Tests deploy the build that keeps revert reasons, which is larger than the deployable one.
 code_size_limit = 1048576
 fs_permissions = [
-  { access = "read", path = "./testdata" }
+  { access = "read", path = "./testdata" },
+  # script/TerminalDemo.s.sol deploys the bytecode the deploy profile built.
+  { access = "read", path = "./out-deploy" }
 ]
 
 # Measured (tx gas -163,761 / -182,741 on the two fixtures).

@@ -1,6 +1,14 @@
 # Gas optimization of the terminal verifier
 
-This branch lowers the gas of `LeanVmGroupedTerminalVerifier.verify(program, proof)` by about 26% for the standard WHIR profiles. Only `verifier/` is changed. The calldata format, the return value and the set of accepted proofs are the same as on `main` (`e03a000`).
+This branch lowers the gas of `LeanVmGroupedTerminalVerifier.verify(program, proof)` by about 26% for the standard WHIR profiles. The calldata format, the return value and the set of accepted proofs are the same as on `main` (`e03a000`).
+
+What this branch changes:
+
+- **Code**: only inside `verifier/` — the contracts and libraries (`src/`), the compiler settings (`foundry.toml`) and the deployment script (`script/`).
+- **Tests**: five test files are added (26 tests). No existing test, reference implementation or fixture is modified.
+- **Outside `verifier/`**: this document and its Japanese version are added, and the gas figures and deployment steps in `README.md` are updated. `leanvm/`, `prover/`, `terminal/` and `tools/` are untouched.
+
+The full working history — each change as its own commit, the independent audit of each, 503 tests and the audit scripts — is on the [`gas-optimization-work`](https://github.com/nakajo2011/zkLeanVM/tree/gas-optimization-work) branch.
 
 One defect is known and is not reachable through `verify`; see [Known issues](#known-issues) before using this code.
 
@@ -136,7 +144,7 @@ The bytes absorbed, the order of absorbs and samples, and every sampled value ar
 - **Custom Yul optimizer steps.** The default simplification block plus a second SSA pass, iterated to a fixed point: a further 69k / 80k.
 - **Optimizer runs per contract** (Verifier 2000, Constraints 900, ExecutionClaims 5000, WhirRounds 900). The contracts now call each other through `ILeanVm*.sol` interfaces, so a setting on one file does not reach the others. Together with inlined `add`/`sub` everywhere: about 38k / 42k.
 
-The deploy profile skips `test/` and `script/`, because the tests import all four contracts and no single setting satisfies every restriction.
+The deploy profile skips `test/` and `script/`, because they import all four contracts and no single setting satisfies every restriction. For the same reason `script/TerminalDemo.s.sol` now runs under the default profile and deploys the creation code it reads from `out-deploy`: build with `FOUNDRY_PROFILE=deploy forge build`, then run `forge script` without that variable.
 
 ### 8. Multiply kernel (100-bit: −161k, XMSS: −164k)
 
@@ -242,7 +250,7 @@ Stack operations are still about 48% of execution gas, but most of that is the c
 
 Each change was implemented by one agent and then attacked by a separate one that received the code, not the author's conclusion. Several audits corrected the author's claims (for example "identical for all inputs" that held only for canonical operands, or "no lane carries" where one lane carries by design and the formula is still exact).
 
-- **Differential tests** against byte-identical copies of the pre-change source, comparing success, return data and revert data on valid, malformed and boundary inputs. These are the directories added under `verifier/test/` (503 tests in total, up from 46).
+- **Differential tests** against byte-identical copies of the pre-change source, comparing success, return data and revert data on valid, malformed and boundary inputs. The full set (503 tests, up from 46) is on the `gas-optimization-work` branch, where `gas/README.md` maps each change to its implementation commit, its audit commit and its tests. Most of those tests need copies of earlier versions of the source, so this branch carries only the five files that need none.
 - **Fault injection.** Each audit injected 8–33 faults and confirmed that the tests catch them or that a survivor is an equivalent mutant. Random inputs were not enough for lane arithmetic: an injected dropped carry survived 5,000 random cases and was caught only by exhaustive small grids, so the kernel tests use grids, boundary-constructed operands and an independent big-integer reference.
 - **End to end on the deploy bytecode.** `main` and this branch on one anvil, compared on accept/reject and return data over mutated calldata: byte level, ABI layouts, array lengths and counts.
 - **Instrumented builds** that revert with a marker if a non-canonical element reaches a kernel that needs canonical operands, or if released memory is read.
@@ -255,13 +263,12 @@ No input was found that `main` rejects and this branch accepts through `verify`.
 1. **`LeanVmConstraints.evaluate` decodes hostile ABI layouts differently from `main` when called directly.** The in-place decoder (change 1) rewrites head words of its calldata copy into memory pointers while later offsets are still read from the same copy. With misaligned or aliasing offsets a length can be read from the bytes of a rewritten pointer, so the result depends on where solc placed the copy. On 4,096 crafted inputs the two versions disagreed on accept versus revert in 8 cases, 4 each way, on the deploy bytecode as well.
    - Not reachable through `verify`: `LeanVmGroupedExecution.evaluate` builds this call itself with aligned, forward, non-overlapping offsets.
    - A prototype fix is in `verifier/gas-optimization/constraints-decoder-fix-prototype.diff`. It is not applied and not audited. Measured cost: +2,175 gas per verification, Constraints 24,142 → 24,511 bytes. On the same 4,096 inputs it showed no difference from `main`.
-   - The audit fuzz test `test/r3audit/R3AuditE2E.t.sol:testFuzzE2E` fails for seed 654 because of this. Forge's fuzz inputs vary with the bytecode, so the suite may pass or fail on this test from run to run.
+   - On the `gas-optimization-work` branch the audit fuzz test `test/r3audit/R3AuditE2E.t.sol:testFuzzE2E` fails for seed 654 because of this. Forge's fuzz inputs vary with the bytecode, so that suite may pass or fail on this test from run to run. The tests on this branch do not exercise it.
 2. **Canonical-operand preconditions.** `mulAdd`, `Packed.eq`, the cube, the fold kernels and several fused loops equal the code they replace only when operand lanes are in range. Every current call site gets its operands from range-checked reads, rejection-sampled challenges, Merkle-checked rows or reduced outputs. A new call site must establish the same.
 3. **Tests do not run the deployed bytecode.** Tests use the default profile (2000 runs everywhere, revert strings kept); the deploy profile uses per-contract runs and strips strings. Solc's output also depends on which files share a compile job. Measure only with `FOUNDRY_PROFILE=deploy forge build`.
 4. **Code size.** Constraints has 434 bytes left and WhirRounds 390. Some settings make the deploy profile fail with "too deep in the stack" while the default profile builds.
-5. **Test gas limit.** Some audit suites run thousands of cases in one test: use `forge test --gas-limit 9000000000000000000`. `tools/verifier-gas/measure.sh` uses the default limit and will report failures.
-6. **Trailing garbage.** The calldata is copied to memory more than once, so a proof padded with about 1 MB can run out of gas where `main` would not. This branch rejects more in that case, never accepts more.
-7. **Untested shapes.** No valid proof was available with a bytecode log size other than 17, other program dimensions or statement structures, 3–4 out-of-domain samples, or more than 27 variables.
+5. **Trailing garbage.** The calldata is copied to memory more than once, so a proof padded with about 1 MB can run out of gas where `main` would not. This branch rejects more in that case, never accepts more.
+6. **Untested shapes.** No valid proof was available with a bytecode log size other than 17, other program dimensions or statement structures, 3–4 out-of-domain samples, or more than 27 variables.
 
 Seen on `main` as well, unrelated to this work: the final round's `ood` and `foldingPow` are not read during verification, and a round `generator` still verifies after adding `p` or flipping a high bit. Each such change gives a different `programId`.
 
@@ -273,7 +280,7 @@ FOUNDRY_PROFILE=deploy forge build
 python3 ../tools/verifier-gas/txgas.py \
   "$PWD/out-deploy/LeanVmGroupedTerminalVerifier.sol/LeanVmGroupedTerminalVerifier.json" \
   "$PWD/testdata/leanvm_terminal/GroupedLogupKeccakPow28T6/calldata.bin" cancun
-forge test --gas-limit 9000000000000000000
+forge test
 ```
 
 Toolchain: forge 1.10.1, solc 0.8.28.

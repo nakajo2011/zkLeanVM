@@ -2,12 +2,12 @@
 pragma solidity ^0.8.28;
 
 import { Test } from "forge-std/Test.sol";
-import { KoalaBearExt5 as E } from "../../src/field/KoalaBearExt5.sol";
-import { KoalaBearExt5Shared as S } from "../../src/field/KoalaBearExt5Shared.sol";
+import { KoalaBearExt5 as E } from "../src/field/KoalaBearExt5.sol";
+import { KoalaBearExt5Shared as S } from "../src/field/KoalaBearExt5Shared.sol";
 
 /// Claim 6: the out-of-line add/sub LeanVmAir now uses equal KoalaBearExt5's for EVERY 256-bit input
 /// (canonical, lanes in [p, 2^32), garbage low bits), and doubling equals mulBase(2) on canonical input.
-contract R3AuditSharedTest is Test {
+contract Ext5SharedAddSubTest is Test {
     uint256 private constant P = 2_130_706_433;
 
     function shape(uint256 x, uint256 mode) internal pure returns (uint256 out) {
