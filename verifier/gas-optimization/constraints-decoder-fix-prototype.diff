@@ -1,0 +1,48 @@
+diff --git a/verifier/src/leanvm/LeanVmConstraints.sol b/verifier/src/leanvm/LeanVmConstraints.sol
+index 998e4de..b204286 100644
+--- a/verifier/src/leanvm/LeanVmConstraints.sol
++++ b/verifier/src/leanvm/LeanVmConstraints.sol
+@@ -41,8 +41,10 @@ contract LeanVmConstraints is ILeanVmConstraints {
+             let size := sub(calldatasize(), 4)
+             calldatacopy(m, 4, size)
+             let end := add(m, size)
++            // Heads of l (8 words), c (2), its two groups (5 + 5) and h (5) lie past the copy,
++            // which is never written: what an array reads depends only on the calldata.
+             l := and(add(end, 31), not(31))
+-            mstore(0x40, add(l, 0x100))
++            mstore(0x40, add(l, 0x320))
+             let base := add(m, sub(layout, 4))
+             mstore(l, base)
+             mstore(add(l, 0x20), add(base, 0xa0))
+@@ -53,18 +55,24 @@ contract LeanVmConstraints is ILeanVmConstraints {
+             mstore(add(l, 0xc0), mload(add(base, 0x280)))
+             mstore(add(l, 0xe0), mload(add(base, 0x2a0)))
+             // Claims {uint256[][5] values, uint256[][5] points}
+-            c := head(m, sub(claims, 4), 2, end)
++            let source := head(m, sub(claims, 4), 2, end)
++            c := add(l, 0x100)
+             for { let k := 0 } lt(k, 0x40) { k := add(k, 0x20) } {
+-                let group := head(c, mload(add(c, k)), 5, end)
+-                mstore(add(c, k), group)
++                let group := head(source, mload(add(source, k)), 5, end)
++                let table := add(add(c, 0x40), mul(k, 5))
++                mstore(add(c, k), table)
+                 for { let i := 0 } lt(i, 0xa0) { i := add(i, 0x20) } {
+-                    mstore(add(group, i), array(group, mload(add(group, i)), end))
++                    mstore(add(table, i), array(group, mload(add(group, i)), end))
+                 }
+             }
+             // Challenges {gamma, betaEq, equality, alpha, balance}
+-            h := head(m, sub(challenges, 4), 5, end)
+-            mstore(add(h, 0x20), array(h, mload(add(h, 0x20)), end))
+-            mstore(add(h, 0x40), array(h, mload(add(h, 0x40)), end))
++            source := head(m, sub(challenges, 4), 5, end)
++            h := add(c, 0x180)
++            mstore(h, mload(source))
++            mstore(add(h, 0x20), array(source, mload(add(source, 0x20)), end))
++            mstore(add(h, 0x40), array(source, mload(add(source, 0x40)), end))
++            mstore(add(h, 0x60), mload(add(source, 0x60)))
++            mstore(add(h, 0x80), mload(add(source, 0x80)))
+             p := sub(add(m, sub(point.offset, 4)), 0x20)
+         }
+         return Grouped.evaluate(l, c, h, p);
