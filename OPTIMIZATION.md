@@ -5,7 +5,7 @@ This branch lowers the gas of `LeanVmGroupedTerminalVerifier.verify(program, pro
 What this branch changes:
 
 - **Code**: only inside `verifier/` — the contracts and libraries (`src/`), the compiler settings (`foundry.toml`) and the deployment script (`script/`).
-- **Tests**: five test files are added (26 tests). No existing test, reference implementation or fixture is modified.
+- **Tests**: six test files and two helper files are added (44 tests). No existing test, reference implementation or fixture is modified.
 - **Outside `verifier/`**: this document and its Japanese version are added, and the gas figures and deployment steps in `README.md` are updated. `leanvm/`, `prover/`, `terminal/` and `tools/` are untouched.
 
 The full working history — each change as its own commit, the independent audit of each, 503 tests and the audit scripts — is on the [`gas-optimization-work`](https://github.com/nakajo2011/zkLeanVM/tree/gas-optimization-work) branch.
@@ -18,13 +18,13 @@ Transaction gas of one `verify` call: four contracts deployed on a local anvil, 
 
 | Proof | Before | After | Change |
 |---|---:|---:|---:|
-| `GroupedLogupKeccakPow28T6` (bundled, 100-bit) | 7,992,346 | 5,894,377 | −26.25% |
-| `xmss_terminal` (bundled, 90-bit) | 8,953,053 | 6,632,093 | −25.92% |
+| `GroupedLogupKeccakPow28T6` (bundled, 100-bit) | 7,992,346 | 5,896,552 | −26.22% |
+| `xmss_terminal` (bundled, 90-bit) | 8,953,053 | 6,634,268 | −25.90% |
 | 6 further proofs made with `prover/` (1–12 signatures, 5 profiles, recursive step path) | 7.96M–10.31M | 5.86M–7.68M | −25.53% to −26.38% |
 
-- Calldata gas (1,531,996 for the 100-bit proof) is unchanged, because the format is unchanged. Execution gas alone falls from 6,439,350 to 4,341,381 (−32.6%).
+- Calldata gas (1,531,996 for the 100-bit proof) is unchanged, because the format is unchanged. Execution gas alone falls from 6,439,350 to 4,343,556 (−32.5%).
 - The 26% figure holds for the fold schedule 5 then 4, which every bundled profile uses. Proofs with other schedules save between 12.6% and 27.9% (see [Fold schedules](#fold-schedules)).
-- Runtime sizes (EIP-170 limit 24,576 bytes): Verifier 21,250, Constraints 24,142, ExecutionClaims 17,781, WhirRounds 24,186.
+- Runtime sizes (EIP-170 limit 24,576 bytes): Verifier 21,250, Constraints 24,511, ExecutionClaims 17,781, WhirRounds 24,186.
 
 ## Where the gas went before
 
@@ -64,6 +64,7 @@ Thirteen changes were adopted one at a time. The table gives transaction gas aft
 | 11 | Poseidon AIR and `nextAndEq` | 6,041,167 | 6,804,755 |
 | 12 | Removing the remaining compiler-inserted checks; loops on the WHIR side | 5,926,431 | 6,685,504 |
 | 13 | Merkle, second pass | 5,894,377 | 6,632,093 |
+| fix | Decoder of `LeanVmConstraints.evaluate` (correctness, costs gas) | 5,896,552 | 6,634,268 |
 
 How to read the numbers in this section:
 
@@ -86,7 +87,7 @@ Verification is split over four contracts because of EIP-170. The three `STATICC
 
 The verifier's peak memory drops to 150,848 bytes. Checks that ran in the verifier before the call (`CARRIED_CLAIM_DIM`, `PUBLIC_INPUT_RANGE`, `PUBLIC_MEMORY_LAYOUT`, `PUBLIC_MEMORY_PROFILE`, `validatePacked`) moved into `claimProof` in the same order.
 
-The in-place decoder of `LeanVmConstraints.evaluate` is the source of the known defect.
+The in-place decoder of `LeanVmConstraints.evaluate` had a defect on direct calls; see "Correctness fix" after change 13.
 
 ### 2. Removing compiler-inserted checks (100-bit: −430k, XMSS: −434k)
 
@@ -206,6 +207,21 @@ The number of constraints per table and the power of `alpha` given to each are u
 - Odd and even nodes take separate paths; the three-tree walk computes the pairing test once per node.
 - Binary-insertion sort with one `mcopy` shift; the leaf range check unrolled to 16 words.
 
+### Correctness fix: decoder of `LeanVmConstraints.evaluate` (100-bit: +2k, XMSS: +2k)
+
+The in-place decoder of change 1 rewrote head words of its calldata copy into memory pointers while later offsets were still read from the same copy. With misaligned or aliasing ABI offsets in a direct call, a length or an offset could be read from the bytes of a rewritten pointer, so the result depended on where solc placed the copy. Compared with the ABI decoder of `main`, that version could revert where `main` accepts, accept where `main` reverts, or accept and return a different word. It was not reachable through `verify`: `LeanVmGroupedExecution.evaluate` builds the call itself with aligned, forward, non-overlapping offsets.
+
+The fix writes the pointer tables of `Claims` (2 + 5 + 5 words) and `Challenges` (5 words) to fresh memory after the copy, so the decoder never writes into the copy and what an array reads depends only on the calldata. Cost: +2,175 gas per verification and Constraints 24,142 → 24,511 bytes.
+
+How the fix was checked, by an agent other than the one that wrote it:
+
+- **Reading against solc's decoder**: every offset has the same base and the same bounds as in the Yul that solc emits for `main`.
+- **Aliasing after decoding**: `main` hands `Grouped.evaluate` disjoint copies, this branch hands it arrays inside one copy, which may overlap. `Grouped.evaluate` and its callees write only to memory they allocate or to local arrays, never through an input (by reading every write site).
+- **Differential fuzz on the deploy bytecode**: 400,000 structural mutations of the `evaluate` calldata of 8 valid proofs (offsets redirected to every structural position, shared and overlapping arrays, misalignment, truncation, trailing bytes); 75,441 accepted by both sides. No difference in success or in the returned word.
+- **Fault injection**: the original defect and five other decoder mistakes are each caught by `verifier/test/decoderfix/` (18 tests).
+
+Figures in the sections below were measured before this fix; it adds 2,175 gas to each.
+
 ## Fold schedules
 
 The verifier's control flow depends on shape parameters, not on the witness, and all bundled proofs share one shape (23 variables, 3 WHIR rounds, folds 5 then 4). To check that the changes are not fitted to that shape, 88 further valid proofs with 81 distinct shapes were generated with an extended prover:
@@ -250,7 +266,7 @@ Stack operations are still about 48% of execution gas, but most of that is the c
 
 Each change was implemented by one agent and then attacked by a separate one that received the code, not the author's conclusion. Several audits corrected the author's claims (for example "identical for all inputs" that held only for canonical operands, or "no lane carries" where one lane carries by design and the formula is still exact).
 
-- **Differential tests** against byte-identical copies of the pre-change source, comparing success, return data and revert data on valid, malformed and boundary inputs. The full set (503 tests, up from 46) is on the `gas-optimization-work` branch, where `gas/README.md` maps each change to its implementation commit, its audit commit and its tests. Most of those tests need copies of earlier versions of the source, so this branch carries only the five files that need none.
+- **Differential tests** against byte-identical copies of the pre-change source, comparing success, return data and revert data on valid, malformed and boundary inputs. The full set (503 tests, up from 46) is on the `gas-optimization-work` branch, where `gas/README.md` maps each change to its implementation commit, its audit commit and its tests. Most of those tests need copies of earlier versions of the source, so this branch carries only the files that need none: five from that set, and the decoder regression tests in `test/decoderfix/`.
 - **Fault injection.** Each audit injected 8–33 faults and confirmed that the tests catch them or that a survivor is an equivalent mutant. Random inputs were not enough for lane arithmetic: an injected dropped carry survived 5,000 random cases and was caught only by exhaustive small grids, so the kernel tests use grids, boundary-constructed operands and an independent big-integer reference.
 - **End to end on the deploy bytecode.** `main` and this branch on one anvil, compared on accept/reject and return data over mutated calldata: byte level, ABI layouts, array lengths and counts.
 - **Instrumented builds** that revert with a marker if a non-canonical element reaches a kernel that needs canonical operands, or if released memory is read.
@@ -260,13 +276,12 @@ No input was found that `main` rejects and this branch accepts through `verify`.
 
 ## Known issues
 
-1. **`LeanVmConstraints.evaluate` decodes hostile ABI layouts differently from `main` when called directly.** The in-place decoder (change 1) rewrites head words of its calldata copy into memory pointers while later offsets are still read from the same copy. With misaligned or aliasing offsets a length can be read from the bytes of a rewritten pointer, so the result depends on where solc placed the copy. On 4,096 crafted inputs the two versions disagreed on accept versus revert in 8 cases, 4 each way, on the deploy bytecode as well.
-   - Not reachable through `verify`: `LeanVmGroupedExecution.evaluate` builds this call itself with aligned, forward, non-overlapping offsets.
-   - A prototype fix is in `verifier/gas-optimization/constraints-decoder-fix-prototype.diff`. It is not applied and not audited. Measured cost: +2,175 gas per verification, Constraints 24,142 → 24,511 bytes. On the same 4,096 inputs it showed no difference from `main`.
-   - On the `gas-optimization-work` branch the audit fuzz test `test/r3audit/R3AuditE2E.t.sol:testFuzzE2E` fails for seed 654 because of this. Forge's fuzz inputs vary with the bytecode, so that suite may pass or fail on this test from run to run. The tests on this branch do not exercise it.
+1. **Direct calls to `LeanVmConstraints.evaluate`: revert data and gas.** After the decoder fix, a direct call succeeds exactly when it does on `main` and returns the same word, on every input tried. Two differences remain, neither reachable through `verify`:
+   - Where solc's decoder on `main` reverts with `Panic(0x41)` (an array length above 2^64 − 1, or an allocation past 2^64), this branch reverts with empty data.
+   - Memory use differs: this branch copies the calldata once, `main` copies each array. A call whose gas lies between the two costs can succeed on one side only (trailing bytes cost this branch more; one large array referenced many times costs `main` more). None of the 400,000 fuzz cases at 100M gas showed this; it was not tested at the out-of-gas edge.
 2. **Canonical-operand preconditions.** `mulAdd`, `Packed.eq`, the cube, the fold kernels and several fused loops equal the code they replace only when operand lanes are in range. Every current call site gets its operands from range-checked reads, rejection-sampled challenges, Merkle-checked rows or reduced outputs. A new call site must establish the same.
 3. **Tests do not run the deployed bytecode.** Tests use the default profile (2000 runs everywhere, revert strings kept); the deploy profile uses per-contract runs and strips strings. Solc's output also depends on which files share a compile job. Measure only with `FOUNDRY_PROFILE=deploy forge build`.
-4. **Code size.** Constraints has 434 bytes left and WhirRounds 390. Some settings make the deploy profile fail with "too deep in the stack" while the default profile builds.
+4. **Code size.** Constraints has 65 bytes left and WhirRounds 390. Some settings make the deploy profile fail with "too deep in the stack" while the default profile builds.
 5. **Trailing garbage.** The calldata is copied to memory more than once, so a proof padded with about 1 MB can run out of gas where `main` would not. This branch rejects more in that case, never accepts more.
 6. **Untested shapes.** No valid proof was available with a bytecode log size other than 17, other program dimensions or statement structures, 3–4 out-of-domain samples, or more than 27 variables.
 
