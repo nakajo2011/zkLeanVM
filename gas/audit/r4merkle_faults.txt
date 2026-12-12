@@ -1,0 +1,11 @@
+411s/mstore(lastEnd, not(0))/if iszero(eq(lastCursor, cursor)) { mstore(lastEnd, not(0)) }/
+173s/mstore(lastEnd, not(0))/if iszero(eq(lastCursor, cursor)) { mstore(lastEnd, not(0)) }/
+411s/mstore(lastEnd, not(0))/mstore(sub(lastEnd, 64), not(0))/
+173s/mstore(lastEnd, not(0))/mstore(sub(lastEnd, 128), not(0))/
+425s/add(node_, 1))/node_)/
+193s/add(node, 1))/node)/
+291s/switch lt(mload(mid), key)/switch iszero(gt(mload(mid), key))/
+295s/sub(end, lo))/add(sub(end, lo), 32))/
+354s/lt(at, wordsEnd)/lt(add(at, 32), wordsEnd)/
+354s/and(shr(3, total), 15)/and(shr(3, total), 14)/
+411s/not(0)/add(shl(30, 1), 1)/
