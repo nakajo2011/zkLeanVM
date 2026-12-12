@@ -6,7 +6,7 @@ import { LeanVmPolynomial as NP } from "../../src/leanvm/LeanVmPolynomial.sol";
 import { LeanVmWhirArithmetic as OA } from "../r4whir/orig/leanvm/LeanVmWhirArithmetic.sol";
 import { LeanVmPolynomial as OP } from "../r4whir/orig/leanvm/LeanVmPolynomial.sol";
 
-/// Batch entry points for gas/r4audit/eq_ref.py (big-integer reference driven over anvil).
+/// Batch entry points for gas/r4whiraudit/eq_ref.py (big-integer reference driven over anvil).
 contract R4EqBatch {
     uint256 internal constant CANARY = 0xc0ffee00c0ffee01c0ffee02c0ffee03c0ffee04c0ffee05c0ffee06c0ffee07;
 

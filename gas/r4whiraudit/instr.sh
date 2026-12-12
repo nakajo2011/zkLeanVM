@@ -5,7 +5,7 @@
 #   poison,live,release / poison,release : FAULT - cache released after prepare; fixtures MUST break
 N=${N:-4000}
 docker compose -f docker-compose.gas.yml run --rm -T gas '
-A=/work/gas/r4audit; FX="$(ls testdata/*/calldata.bin testdata/*/*/calldata.bin ../gas/holdout/*/calldata.bin)"
+A=/work/gas/r4whiraudit; FX="$(ls testdata/*/calldata.bin testdata/*/*/calldata.bin ../gas/holdout/*/calldata.bin)"
 for f in canon,poison,live canonlow,poison poison,live,release poison,release; do
   python3 -I $A/instrument.py . /tmp/i_$f/verifier $f >/dev/null && (cd /tmp/i_$f/verifier && FOUNDRY_PROFILE=deploy forge build --offline >/dev/null 2>&1)
   n=0; [ $f = canon,poison,live ] && n='$N'
