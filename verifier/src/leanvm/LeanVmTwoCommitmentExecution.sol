@@ -224,8 +224,10 @@ library LeanVmTwoCommitmentExecution {
         for (uint256 i; i < padding + 1; ++i) {
             at = appendExtension(encoded, at, 0);
         }
-        for (uint256 i; i < claims.sparkPoint.length; ++i) {
-            at = appendExtension(encoded, at, claims.sparkPoint[i]);
+        // i < the length of the array read, in this loop and the lift loop below.
+        uint256[] memory sparkPoint = claims.sparkPoint;
+        for (uint256 i; i < sparkPoint.length; ++i) {
+            at = appendExtension(encoded, at, U.at(sparkPoint, i));
         }
         encoded[at++] = 0;
         at = appendExtension(encoded, at, claims.sparkValue);
@@ -239,8 +241,9 @@ library LeanVmTwoCommitmentExecution {
         }
         at = appendExtension(encoded, at, ONE);
         at = appendExtension(encoded, at, 0);
-        for (uint256 i; i < claims.liftPoint.length; ++i) {
-            at = appendExtension(encoded, at, claims.liftPoint[i]);
+        uint256[] memory liftPoint = claims.liftPoint;
+        for (uint256 i; i < liftPoint.length; ++i) {
+            at = appendExtension(encoded, at, U.at(liftPoint, i));
         }
         encoded[at++] = 0;
         at = appendExtension(encoded, at, claims.liftValue);
@@ -292,14 +295,17 @@ library LeanVmTwoCommitmentExecution {
         FixedProgramClaims memory claims
     ) internal pure {
         uint256 at = twoCommitment.secondaryStatementPublicMemoryOffsets[0];
-        for (uint256 i; i < claims.sparkPoint.length; ++i) {
-            at = matchPublicMemoryExtension(publicMemory, at, claims.sparkPoint[i]);
+        // i < the length of the array read, here and in the lift loop below.
+        uint256[] memory sparkPoint = claims.sparkPoint;
+        for (uint256 i; i < sparkPoint.length; ++i) {
+            at = matchPublicMemoryExtension(publicMemory, at, U.at(sparkPoint, i));
         }
         matchPublicMemoryExtension(publicMemory, at, claims.sparkValue);
 
         at = twoCommitment.secondaryStatementPublicMemoryOffsets[1];
-        for (uint256 i; i < claims.liftPoint.length; ++i) {
-            at = matchPublicMemoryExtension(publicMemory, at, claims.liftPoint[i]);
+        uint256[] memory liftPoint = claims.liftPoint;
+        for (uint256 i; i < liftPoint.length; ++i) {
+            at = matchPublicMemoryExtension(publicMemory, at, U.at(liftPoint, i));
         }
         matchPublicMemoryExtension(publicMemory, at, claims.liftValue);
     }

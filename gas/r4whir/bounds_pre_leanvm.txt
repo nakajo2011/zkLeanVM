@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/work/verifier/../gas/profile/bounds.py", line 17, in <module>
+    cache = next(c for c in (json.loads(f.read_text()) for f in root.glob("*/solidity-files-cache.json")) if c["paths"]["artifacts"] == out.name)
+StopIteration

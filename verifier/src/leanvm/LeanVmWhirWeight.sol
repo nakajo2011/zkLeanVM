@@ -46,13 +46,19 @@ library LeanVmWhirWeight {
                 uint256[] memory nodes = cache.nodes;
                 assembly ("memory-safe") { nodesPtr := add(nodes, 32) }
             }
-            uint256 key = (uint256(1) << cached) + (index >> (count - cached));
+            // 1 <= cached <= count and index < 2^count (required above), so index >> (count -
+            // cached) < 2^cached and the key is below 2^(cached + 1) <= nodes.length.
+            uint256 key;
+            unchecked { key = (uint256(1) << cached) + (index >> (count - cached)); }
             uint256 node;
             assembly ("memory-safe") { node := mload(add(nodesPtr, shl(5, key))) }
             depth = cached;
+            // key has its top bit at position depth, so depth reaches 0 only at key 1, and node 1
+            // (ONE | 1, set by initialize) is never zero: stores below use keys >= 2. So the
+            // loop stops with depth >= 0 and --depth never wraps.
             while (node == 0) {
                 key >>= 1;
-                --depth;
+                unchecked { --depth; }
                 assembly ("memory-safe") { node := mload(add(nodesPtr, shl(5, key))) }
             }
             out = node & ~uint256(1);

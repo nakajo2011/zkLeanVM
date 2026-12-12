@@ -30,8 +30,13 @@ contract LeanVmExecutionClaims is ILeanVmExecutionClaims {
     {
         uint256 count = (point.length + 1) * 5;
         fields = new uint256[]((count + 7) & ~uint256(7));
-        for (uint256 i; i <= point.length; ++i) {
-            uint256 element = i == point.length ? value : point[i];
+        // i <= point.length < 2^64 (calldata), so ++i cannot wrap, and point is read only for
+        // i < point.length.
+        for (uint256 i; i <= point.length;) {
+            uint256 element = value;
+            if (i != point.length) {
+                assembly ("memory-safe") { element := calldataload(add(point.offset, shl(5, i))) }
+            }
             EF.validatePacked(element);
             // The allocation contains at least five fields for every point/value.
             assembly ("memory-safe") {
@@ -42,6 +47,7 @@ contract LeanVmExecutionClaims is ILeanVmExecutionClaims {
                 mstore(add(destination, 96), and(shr(128, element), 0xffffffff))
                 mstore(add(destination, 128), and(shr(96, element), 0xffffffff))
             }
+            unchecked { ++i; }
         }
     }
 
