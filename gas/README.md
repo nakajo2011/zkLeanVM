@@ -2,7 +2,7 @@
 
 This branch is the full working history behind the `gas-optimization` branch: every adopted change as its own commit, the independent audit of each change, the gate that decided adoption, the generated proofs, and the measurements. The summary for readers is `OPTIMIZATION.md` on the `gas-optimization` branch; this branch is for checking it in detail.
 
-Base: upstream `main` at `e03a000`. `verifier/` at the tip of this branch has the same sources as `gas-optimization` (which differs only in two comment-level edits made for publication and in the documents it adds).
+Base: upstream `main` at `e03a000`. `verifier/src` at the tip of this branch is the same as on `gas-optimization`, apart from two comment-level edits made for publication. That branch carries only the tests that need no copy of earlier sources, a reworked deployment script, one extra read permission in `foundry.toml`, and the documents.
 
 ## How a change was adopted
 
@@ -43,11 +43,12 @@ The merges on the first-parent history (`git log --first-parent`) show the order
 | `gas/round-1-profile.md`, `gas/round-3-profile.md`, `gas/profile/` | Dynamic gas profiles before the work and after six changes, with the trace scripts |
 | `gas/holdout/` | Six valid proofs generated with `prover/examples/holdout_*.rs`; the gate runs on them |
 | `gas/randproofs/` | Shape sweep: 88 valid proofs of 81 shapes (13 committed under `fixtures/`), generator, checker and `RESULTS.md` |
-| `gas/known-issues/` | The defect in the in-place decoder of `LeanVmConstraints.evaluate`: evidence and an unapplied prototype fix |
+| `gas/known-issues/` | The defect in the in-place decoder of `LeanVmConstraints.evaluate`: evidence and the prototype of the fix |
+| `gas/decoderfix_audit/`, `verifier/test/decoderfix/` | Audit of the decoder fix (fix `19fd6fd`, audit `e3a1d08`): differential fuzz against the ABI decoder, fault injection, regression tests |
 | `prover/examples/holdout_*.rs`, `randproof.rs` | Prover drivers added to generate those proofs; nothing else outside `verifier/` and `gas/` is changed |
 
 ## State of this branch
 
-- The gate does not pass reliably at the tip: the audit fuzz test `verifier/test/r3audit/R3AuditE2E.t.sol:testFuzzE2E` fails for seed 654 because of the decoder defect (`gas/known-issues/`). Whether a run hits that seed depends on forge's fuzzer.
+- The decoder defect is fixed at the tip (`19fd6fd`, +2,175 gas, Constraints 24,511 bytes) and the gate passes: 521 tests, no divergence from the upstream bytecode. `R3AuditE2E` failed on the fix at first, because its reference copy (`verifier/test/r3checks/orig`) and its canonicity probe still held the defective decoder; both now use the fixed decoder with the pre-round-3 evaluation body (`ceb517d`). Before the fix that test failed for some fuzz seeds (654, 1743).
 - Two pieces of work are not on this branch: a hand-scheduled-bytecode experiment for the multiply kernel (rejected: 3 gas per product), and a split-form Horner chain (audited, −25,586 gas, not adopted because the gate was failing for the reason above).
 - Some scripts expect to run from a worktree of this repository inside the gas container; a few reference sibling branches by name (`w/…`, `v/…`) that are not published.
