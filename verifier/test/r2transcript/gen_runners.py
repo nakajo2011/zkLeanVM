@@ -92,4 +92,4 @@ import { LeanVmTranscript as OrigT } from "./orig/leanvm/LeanVmTranscript.sol";
 import { KeccakChallenger as OrigC } from "./orig/transcript/KeccakChallenger.sol";
 '''
 out = HEAD + RUNNER.replace("__NAME__","New").replace("__T__","NewT").replace("__C__","NewC") + RUNNER.replace("__NAME__","Orig").replace("__T__","OrigT").replace("__C__","OrigC")
-open("/home/nakajo/work/contract_gas_optimization/tmp/zkLeanVM-wt/r2-transcript/verifier/test/r2transcript/Runners.sol","w").write(out)
+open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "Runners.sol"), "w").write(out)

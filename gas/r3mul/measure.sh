@@ -3,7 +3,7 @@
 # frozen: deploy build of this worktree. cand: the same src diff (vs HEAD) applied on an export of commit 9477802
 # (w/r3-config: constantOptimizer=false, optimizerSteps, per-contract runs) in $S/candbase, built in a scratch copy.
 # (During round 3 the worktree was still on the pre-config gasopt; 9477802 has since become gasopt.)
-S=/tmp/claude-1000/s/854762538704/scratchpad
+S=${S:-/tmp/r3mul-scratch}
 W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 2
 what=${1:-both}
 body='FOUNDRY_PROFILE=deploy forge build --offline >/tmp/b.log 2>&1 || { grep -E "Error" -A6 /tmp/b.log | head -20; echo BUILD FAIL; exit 1; }
