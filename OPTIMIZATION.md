@@ -44,7 +44,7 @@ Thirteen changes were adopted one at a time. The table gives transaction gas aft
 |---|---|---:|---:|
 | – | `main` | 7,992,346 | 8,953,053 |
 | 1 | Data flow between the contracts | 7,795,977 | 8,754,887 |
-| 2 | Compiler-inserted checks | 7,365,722 | 8,321,272 |
+| 2 | Removing compiler-inserted checks | 7,365,722 | 8,321,272 |
 | 3 | Extension-field arithmetic | 7,119,261 | 8,063,137 |
 | 4 | Merkle multi-opening | 6,961,656 | 7,872,430 |
 | 5 | WHIR fold kernel | 6,794,396 | 7,582,556 |
@@ -54,12 +54,16 @@ Thirteen changes were adopted one at a time. The table gives transaction gas aft
 | 9 | Initial weights | 6,223,118 | 6,986,519 |
 | 10 | Constraint evaluation | 6,090,218 | 6,853,562 |
 | 11 | Poseidon AIR and `nextAndEq` | 6,041,167 | 6,804,755 |
-| 12 | Remaining checks and loops on the WHIR side | 5,926,431 | 6,685,504 |
+| 12 | Removing the remaining compiler-inserted checks; loops on the WHIR side | 5,926,431 | 6,685,504 |
 | 13 | Merkle, second pass | 5,894,377 | 6,632,093 |
 
-Headings give the drop in the table above (100-bit / XMSS where they differ). Per-step figures are for the 100-bit proof unless two values are given. Steps were measured separately, some on an earlier state of the tree, so they do not add up exactly to the heading.
+How to read the numbers in this section:
 
-### 1. Data flow between the four contracts (−196k)
+- **In each heading**, the two figures are the drop in transaction gas caused by that change, for the two bundled proofs: "100-bit" is `GroupedLogupKeccakPow28T6` and "XMSS" is `xmss_terminal`. They are the differences between consecutive rows of the table above.
+- **In the step tables**, a single figure is for the 100-bit proof; where two are given they are 100-bit / XMSS.
+- Steps were measured separately, some on an earlier state of the tree, so they do not add up exactly to the heading.
+
+### 1. Data flow between the four contracts (100-bit: −196k, XMSS: −198k)
 
 Verification is split over four contracts because of EIP-170. The three `STATICCALL`s cost only 7,800 gas; the ABI encoding and decoding around them cost about 300k, and the verifier's memory peaked at 202,848 bytes.
 
@@ -76,7 +80,7 @@ The verifier's peak memory drops to 150,848 bytes. Checks that ran in the verifi
 
 The in-place decoder of `LeanVmConstraints.evaluate` is the source of the known defect.
 
-### 2. Compiler-inserted checks (−430k / −434k)
+### 2. Removing compiler-inserted checks (100-bit: −430k, XMSS: −434k)
 
 Solidity adds a bounds check to every array access and an overflow check to every addition. The profile counted 7,196 executed bounds checks and about 6,900 overflow checks, most through a shared helper at about 58 gas each.
 
@@ -84,7 +88,7 @@ Where an index is bounded by a check that already runs on the path, the access n
 
 `program` is caller-supplied, so "in range for honest programs" was not accepted as an invariant: each site names the check that enforces its bound.
 
-### 3. Extension-field arithmetic (−246k / −258k)
+### 3. Extension-field arithmetic (100-bit: −246k, XMSS: −258k)
 
 An extension element is five 31-bit coefficients packed in one word. Fusing operations avoids unpacking and re-packing between them.
 
@@ -96,7 +100,7 @@ An extension element is five 31-bit coefficients packed in one word. Fusing oper
 | Fused cube in the Poseidon AIR: the square feeds the second product without packing | 24.3k |
 | One mask fewer per product (the lane sum is exact because 3(p−1)² < 2^64) | 18.5k |
 
-### 4. Merkle multi-opening (−158k / −191k)
+### 4. Merkle multi-opening (100-bit: −158k, XMSS: −191k)
 
 Hashing was already at its floor; about 590k was the code around it.
 
@@ -107,7 +111,7 @@ Hashing was already at its floor; about 590k was the code around it.
 
 Combining this change with change 3 made the deploy profile fail with "too deep in the stack"; the sort and de-duplication loops were moved into two out-of-line Yul functions to fix it.
 
-### 5. WHIR fold kernel (−167k / −290k)
+### 5. WHIR fold kernel (100-bit: −167k, XMSS: −290k)
 
 - **Base-field rows of width 16 and 32** are folded with a new kernel: four scalars per 64-bit lane are multiplied by one table word holding four weights in reverse order, so the top lane of the product is a 4-term dot product. This takes 10 multiplications per 8 scalars instead of 20 and removes a function call per scalar: 145.7k / 259k.
 - **`evaluateBaseEq`** runs as one assembly loop: 19.6k / 28.8k.
@@ -115,7 +119,7 @@ Combining this change with change 3 made the deploy profile fail with "too deep 
 
 Other leaf widths still use the original generic path, which is why the saving depends on the fold schedule.
 
-### 6. Transcript (−189k)
+### 6. Transcript (100-bit: −189k, XMSS: −189k)
 
 | Step | Saving |
 |---|---:|
@@ -126,7 +130,7 @@ Other leaf widths still use the original generic path, which is why the saving d
 
 The bytes absorbed, the order of absorbs and samples, and every sampled value are unchanged.
 
-### 7. Compiler settings (−179k / −205k)
+### 7. Compiler settings (100-bit: −179k, XMSS: −205k)
 
 - **Constant optimizer off.** 32-byte constants stay `PUSH32` literals instead of computed sequences. Worth about 95k / 103k on `main` alone.
 - **Custom Yul optimizer steps.** The default simplification block plus a second SSA pass, iterated to a fixed point: a further 69k / 80k.
@@ -134,7 +138,7 @@ The bytes absorbed, the order of absorbs and samples, and every sampled value ar
 
 The deploy profile skips `test/` and `script/`, because the tests import all four contracts and no single setting satisfies every restriction.
 
-### 8. Multiply kernel (−161k / −164k)
+### 8. Multiply kernel (100-bit: −161k, XMSS: −164k)
 
 One product was traced opcode by opcode: 461 gas = arithmetic 153 + MUL/MOD 50 + PUSH 105 + DUP 75 + SWAP 69 + call 9. The PUSH and DUP count was already the minimum for this computation, so only operations and swaps could be cut.
 
@@ -149,7 +153,7 @@ One product was traced opcode by opcode: 461 gas = arithmetic 153 + MUL/MOD 50 +
 | `square` | 413 | 386 |
 | cube | 779 | 710 |
 
-### 9. Initial weights (−42k / −38k)
+### 9. Initial weights (100-bit: −42k, XMSS: −38k)
 
 The weights combine all opening claims with powers of a sampled `gamma`.
 
@@ -162,7 +166,7 @@ The weights combine all opening claims with powers of a sampled `gamma`.
 
 Every claim keeps exactly the same power of `gamma` and `theta`.
 
-### 10. Constraint evaluation (−133k)
+### 10. Constraint evaluation (100-bit: −133k, XMSS: −133k)
 
 | Step | Saving |
 |---|---:|
@@ -173,13 +177,13 @@ Every claim keeps exactly the same power of `gamma` and `theta`.
 
 The number of constraints per table and the power of `alpha` given to each are unchanged.
 
-### 11. Poseidon AIR and `nextAndEq` (−49k)
+### 11. Poseidon AIR and `nextAndEq` (100-bit: −49k, XMSS: −49k)
 
 - **Full-round MDS.** The 16×16 circulant is split into an 8-term cyclic sum and an 8-term negacyclic sum: 128 scalar products per round instead of 256 (17.8k).
 - **Linear layers** walk pointers instead of computing addresses, with unrolled loops (22.5k).
 - **`nextAndEq`** uses 4 products per coordinate instead of 5 (8.8k).
 
-### 12. Remaining checks and loops on the WHIR side (−115k / −119k)
+### 12. Removing the remaining compiler-inserted checks; loops on the WHIR side (100-bit: −115k, XMSS: −119k)
 
 | Step | Saving |
 |---|---:|
@@ -188,7 +192,7 @@ The number of constraints per table and the power of `alpha` given to each are u
 | The pair cache of `evaluateBaseEq` is shared between rounds at an even distance (3 caches → 1) | 27.7k |
 | The first pair of that loop is peeled out | 26.7k / 35.9k |
 
-### 13. Merkle, second pass (−32k / −53k)
+### 13. Merkle, second pass (100-bit: −32k, XMSS: −53k)
 
 - **Sentinel.** Each level writes an all-ones word just past its live entries, so the test "is my sibling the next frontier entry" is one comparison instead of two. Node numbers are below 2^30, so no node can match the sentinel.
 - Odd and even nodes take separate paths; the three-tree walk computes the pairing test once per node.
