@@ -1,0 +1,35 @@
+{
+ "23": {},
+ "24": {
+  "log_inv_rate": 1,
+  "security_bits": 120,
+  "grinding_bits": 16
+ },
+ "25": {
+  "first_folding_factor": 6,
+  "grinding_bits": 16,
+  "log_inv_rate": 5,
+  "max_num_variables_to_send_coeffs": 8,
+  "rs_domain_initial_reduction_factor": 6,
+  "security_bits": 120,
+  "subsequent_folding_factor": 9
+ },
+ "26": {
+  "first_folding_factor": 5,
+  "grinding_bits": 20,
+  "log_inv_rate": 2,
+  "max_num_variables_to_send_coeffs": 9,
+  "rs_domain_initial_reduction_factor": 5,
+  "security_bits": 120,
+  "subsequent_folding_factor": 9
+ },
+ "27": {
+  "log_inv_rate": 1,
+  "security_bits": 120,
+  "grinding_bits": 8,
+  "first_folding_factor": 9,
+  "subsequent_folding_factor": 9,
+  "rs_domain_initial_reduction_factor": 9,
+  "max_num_variables_to_send_coeffs": 8
+ }
+}
